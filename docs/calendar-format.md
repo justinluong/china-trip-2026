@@ -15,7 +15,7 @@ Design decisions:
 - **Everything is in the link.** There's no server or account. The part after `#` is never sent to GitHub, so their plans stay between them and whoever they share the link with.
 - **One personal calendar per phone.** A new link or paste replaces the old one completely. So the chatbot must always output the whole calendar, never just the changes.
 - **The chat is the master copy.** To change something, they go back to the same chat and get a new link. The phone's copy is a cache. If it's lost, they reopen the link.
-- **Which calendars start switched on.** With no personal calendar, only Justin's is on. Adding or replacing a personal calendar switches on only theirs, so opening their link always lands on their own calendar. Removing it goes back to only Justin's. Manual toggles are saved as the list of shown ids under `china-trip-2026-shown-calendars`. Unknown ids are ignored, and an empty result falls back to the defaults.
+- **Which calendars start switched on.** With no personal calendar, the public copy shows only the shared sheet, and Justin's private copy shows only his calendar. Adding or replacing a personal calendar switches on only theirs, so opening their link always lands on their own calendar. Removing it goes back to the default. Manual toggles are saved as the list of shown ids under `china-trip-2026-shown-calendars-v2`. Unknown ids are ignored, and an empty result falls back to the defaults.
 - **Shared calendars aren't in the link.** Justin's calendar and the shared sheet are built into the site.
 - Only the private copy has booking documents. Personal calendars never carry files.
 

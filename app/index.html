@@ -28,7 +28,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 [hidden]{display:none!important}
 .wrap{max-width:none;margin:0 auto;padding-left:max(16px,2vw,env(safe-area-inset-left,0px));padding-right:max(16px,2vw,env(safe-area-inset-right,0px))}
-@media (min-width:601px){.wrap{padding-right:max(24px,3vw,env(safe-area-inset-right,0px))}}
+@media (min-width:601px){.wrap{padding-right:max(48px,6vw,env(safe-area-inset-right,0px))}}
 header{padding-block:18px 10px}
 .top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
 h1{font:500 32px/1.05 var(--serif);letter-spacing:-.02em;margin:0}
@@ -241,8 +241,8 @@ footer{color:var(--muted);font-size:12px;padding-block:8px 24px}
 const T=__TRIP_JSON__;
 const BUILD="__BUILD__";
 const P=T.private||null;
-const ZKEY="china-trip-2026-tz",CKEY="china-trip-2026-shown-calendars";
-try{localStorage.removeItem("china-trip-2026-hidden-calendars")}catch(e){}
+const ZKEY="china-trip-2026-tz",CKEY="china-trip-2026-shown-calendars-v2";
+try{localStorage.removeItem("china-trip-2026-hidden-calendars");localStorage.removeItem("china-trip-2026-shown-calendars")}catch(e){}
 let CALS=T.calendars.slice();const CAL={};CALS.forEach((c)=>{CAL[c.id]=c});
 const PROMPT=__PROMPT__;
 const COLORS={xm:"#b0864f",hk:"#c2553a",sz:"#5c8c58",gz:"#b98a24",cq:"#a24d6b",cd:"#3f8a7d",sh:"#4a6fa5",bj:"#8a5a3c",tk:"#7559a6"};
@@ -291,9 +291,10 @@ function timeText(e,z){if(e.s===e.e){const own=e.tz!==z&&offsetMin(e.tz,e.s)!==o
   if(a||b)t+=" ("+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+" to "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.endTz||e.tz]+")";return t}
 
 /* ---------- state and routing ---------- */
-const state={view:"trip",date:T.start,zone:"Asia/Shanghai",sel:null,shown:["justin"]};
+const state={view:"trip",date:T.start,zone:"Asia/Shanghai",sel:null,shown:P?["justin"]:["sheet"]};
 try{const z=localStorage.getItem(ZKEY);if(z&&T.zones.some((x)=>x.id===z))state.zone=z}catch(e){}
-function defaultHash(){const t=deviceToday();return "week-"+(inTrip(t)?t:T.start)}
+/* Before the trip: the private copy opens on Justin's first week, the public copy on the week of 14 Dec, when the group plans start. */
+function defaultHash(){const t=deviceToday();return "week-"+(inTrip(t)?t:(P?T.start:"2026-12-14"))}
 function readHash(){const h=(location.hash||"").slice(1)||defaultHash();const m=/^(day|week)-(\d{4}-\d{2}-\d{2})$/.exec(h);
   if(m){state.view=m[1];state.date=m[2]}else state.view="trip"}
 function go(view,date){location.hash=view==="trip"?"trip":view+"-"+date}
@@ -416,12 +417,13 @@ function useMine(text){EV=EV.filter((e)=>e.cal!=="me");CALS=CALS.filter((c)=>c.i
   r.events.forEach((e)=>{e.cal="me";EV.push(prep(e))});MINE={text,name:r.name,count:r.events.filter((e)=>e.kind!=="checkin"&&e.kind!=="checkout").length};return r}
 function saveMine(text){try{if(text)localStorage.setItem(MKEY,text);else localStorage.removeItem(MKEY)}catch(e){}
   try{if(text&&navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
-function addFromText(raw){const text=decodeCal(raw),r=useMine(text);if(r&&r.events.length){saveMine(text);setShown(["me"])}else if(!r){saveMine(null);setShown(["justin"])}else{const old=localStorage.getItem(MKEY);if(old)useMine(old)}
+function addFromText(raw){const text=decodeCal(raw),r=useMine(text);if(r&&r.events.length){saveMine(text);setShown(["me"])}else if(!r){saveMine(null);setShown(defaultShown())}else{const old=localStorage.getItem(MKEY);if(old)useMine(old)}
   calButtons();$("createlbl").textContent=MINE?"Update your calendar":"Create your own calendar";return r}
 try{const saved=localStorage.getItem(MKEY);if(saved)useMine(saved)}catch(e){}
 /* Which calendars are switched on. Default: only Justin's, or only theirs once a friend has added one.
    Manual toggles are saved as the list of shown ids. Unknown ids are ignored. If none are valid, the default applies. */
-function defaultShown(){return MINE?["me"]:["justin"]}
+/* With no personal calendar: Justin's private copy shows his calendar, the public copy shows the shared sheet. */
+function defaultShown(){return MINE?["me"]:P?["justin"]:["sheet"]}
 function setShown(ids){state.shown=ids.filter((id)=>CAL[id]);try{localStorage.setItem(CKEY,JSON.stringify(state.shown))}catch(e){}}
 try{const h=JSON.parse(localStorage.getItem(CKEY)||"null");const ok=Array.isArray(h)?h.filter((id)=>typeof id==="string"&&CAL[id]):[];
   state.shown=ok.length?ok:defaultShown()}catch(e){state.shown=defaultShown()}
