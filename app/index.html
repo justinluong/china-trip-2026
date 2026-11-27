@@ -113,7 +113,7 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
 .empty{color:var(--muted)}
 /* calendars */
 .layout{display:grid;gap:16px;align-items:start}
-@media (min-width:1000px){.layout{grid-template-columns:220px minmax(0,1fr)}.side{position:sticky;top:12px}}
+@media (min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 220px}.side{position:sticky;top:12px;order:2}#view{order:1}}
 #view{min-width:0}
 .side{display:flex;flex-direction:column;gap:6px}
 .side h3{font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 2px 4px}
