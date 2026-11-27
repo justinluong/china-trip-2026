@@ -28,6 +28,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 [hidden]{display:none!important}
 .wrap{max-width:none;margin:0 auto;padding-left:max(16px,2vw,env(safe-area-inset-left,0px));padding-right:max(16px,2vw,env(safe-area-inset-right,0px))}
+@media (min-width:601px){.wrap{padding-right:max(24px,3vw,env(safe-area-inset-right,0px))}}
 header{padding-block:18px 10px}
 .top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
 h1{font:500 32px/1.05 var(--serif);letter-spacing:-.02em;margin:0}
@@ -36,6 +37,7 @@ h1{font:500 32px/1.05 var(--serif);letter-spacing:-.02em;margin:0}
 .seg a[aria-current=page],.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-block:10px}
 .nav{display:flex;align-items:center;gap:6px}
+.toggles{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
 .nav h2{font:500 20px/1.2 var(--serif);margin:0 6px;white-space:nowrap}
 .btn{font:inherit;font-size:14px;font-weight:500;min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .btn.icon{width:36px;justify-content:center;padding:0;font-size:18px}
@@ -209,12 +211,11 @@ footer{color:var(--muted);font-size:12px;padding-block:8px 24px}
 <body>
 <header class="wrap">
   <div class="top">
-    <div><h1 id="title">China 2026</h1></div>
-    <nav class="seg" id="views" aria-label="Calendar view"></nav>
+    <h1 id="title">China 2026</h1>
   </div>
   <div class="bar">
+    <div class="toggles"><nav class="seg" id="views" aria-label="Calendar view"></nav><div class="tz"><span>Times in</span><div class="seg" id="zone" role="group" aria-label="Time zone"></div></div></div>
     <div class="nav"><button class="btn icon" id="prev" type="button" aria-label="Previous">‹</button><h2 id="label"></h2><button class="btn icon" id="next" type="button" aria-label="Next">›</button><button class="btn" id="today" type="button">Today</button></div>
-    <div class="tz"><span>Times in</span><div class="seg" id="zone" role="group" aria-label="Time zone"></div></div>
   </div>
   <div class="hint" id="hint"></div>
 </header>
