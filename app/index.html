@@ -498,6 +498,8 @@ $("createlbl").textContent=MINE?"Update your calendar":"Create your own calendar
 render();
 
 /* ---------- offline ---------- */
+/* When a newer version takes over, reload once so it shows straight away. Not on the very first install. */
+if("serviceWorker" in navigator&&navigator.serviceWorker.controller){let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloaded)return;reloaded=true;location.reload()})}
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{$("foot").textContent="Works offline · Build "+BUILD}).catch(()=>{})}
 }
 </script>
