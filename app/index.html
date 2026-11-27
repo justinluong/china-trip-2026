@@ -31,7 +31,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);ov
 header{padding-block:18px 10px}
 .top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
 h1{font:500 32px/1.05 var(--serif);letter-spacing:-.02em;margin:0}
-.sub{color:var(--muted);font-size:14px;margin-top:4px}
 .seg{display:inline-flex;background:var(--sunk);border-radius:10px;padding:3px;gap:2px}
 .seg a,.seg button{font:inherit;border:0;background:none;cursor:pointer;padding:7px 14px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px}
 .seg a[aria-current=page],.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -210,7 +209,7 @@ footer{color:var(--muted);font-size:12px;padding-block:8px 24px}
 <body>
 <header class="wrap">
   <div class="top">
-    <div><h1 id="title">China 2026</h1><div class="sub" id="sub"></div></div>
+    <div><h1 id="title">China 2026</h1></div>
     <nav class="seg" id="views" aria-label="Calendar view"></nav>
   </div>
   <div class="bar">
@@ -241,7 +240,8 @@ footer{color:var(--muted);font-size:12px;padding-block:8px 24px}
 const T=__TRIP_JSON__;
 const BUILD="__BUILD__";
 const P=T.private||null;
-const ZKEY="china-trip-2026-tz",CKEY="china-trip-2026-hidden-calendars";
+const ZKEY="china-trip-2026-tz",CKEY="china-trip-2026-shown-calendars";
+try{localStorage.removeItem("china-trip-2026-hidden-calendars")}catch(e){}
 let CALS=T.calendars.slice();const CAL={};CALS.forEach((c)=>{CAL[c.id]=c});
 const PROMPT=__PROMPT__;
 const COLORS={xm:"#b0864f",hk:"#c2553a",sz:"#5c8c58",gz:"#b98a24",cq:"#a24d6b",cd:"#3f8a7d",sh:"#4a6fa5",bj:"#8a5a3c",tk:"#7559a6"};
@@ -278,7 +278,7 @@ function prep(e){const x=Object.assign({},e);
   return x}
 let EV=T.events.map(prep);
 function ownTag(e){const c=CAL[e.cal];return '<em class="own" style="--oc:'+c.color+'" title="'+esc(c.name)+'"><span class="full">'+esc(c.tag||c.name)+'</span><span class="ini">'+esc((c.tag||c.name).charAt(0))+"</span></em>"}
-function vis(e){return !state.hidden.includes(e.cal)}
+function vis(e){return state.shown.includes(e.cal)}
 function alldayOn(iso){return EV.filter((e)=>e.kind==="allday"&&vis(e)&&e.date<=iso&&iso<e.to)}
 function timedOn(iso){const w=windowOf(iso);return EV.filter((e)=>e.s!=null&&vis(e)&&(e.s===e.e?e.s>=w.ws&&e.s<w.we:e.s<w.we&&e.e>w.ws)).sort((a,b)=>a.s-b.s)}
 function priv(path){if(!P||!path)return null;const [k,id]=path.split(".");return P[k]&&P[k][id]}
@@ -290,10 +290,9 @@ function timeText(e,z){if(e.s===e.e){const own=e.tz!==z&&offsetMin(e.tz,e.s)!==o
   if(a||b)t+=" ("+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+" to "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.endTz||e.tz]+")";return t}
 
 /* ---------- state and routing ---------- */
-const state={view:"trip",date:T.start,zone:"Asia/Shanghai",sel:null,hidden:[]};
-try{const h=JSON.parse(localStorage.getItem(CKEY)||"[]");if(Array.isArray(h))state.hidden=h.filter((id)=>CAL[id])}catch(e){}
+const state={view:"trip",date:T.start,zone:"Asia/Shanghai",sel:null,shown:["justin"]};
 try{const z=localStorage.getItem(ZKEY);if(z&&T.zones.some((x)=>x.id===z))state.zone=z}catch(e){}
-function defaultHash(){const t=deviceToday();return inTrip(t)?"day-"+t:"trip"}
+function defaultHash(){const t=deviceToday();return "week-"+(inTrip(t)?t:T.start)}
 function readHash(){const h=(location.hash||"").slice(1)||defaultHash();const m=/^(day|week)-(\d{4}-\d{2}-\d{2})$/.exec(h);
   if(m){state.view=m[1];state.date=m[2]}else state.view="trip"}
 function go(view,date){location.hash=view==="trip"?"trip":view+"-"+date}
@@ -316,7 +315,7 @@ function column(iso,H,narrow){const w=windowOf(iso),pxMin=H/60,items=[];
   return '<div class="col'+(inTrip(iso)?"":" out")+'">'+html+"</div>"}
 function grid(dates,cls){const H=hourH(),narrow=dates.length>1&&innerWidth<600,today=deviceToday();
   const head=dates.map((d)=>{const s=segFor(d);return '<a href="#day-'+d+'" class="'+(d===today?"today":"")+'"><span class="wd">'+dfmt(d,{weekday:"short"})+'</span><span class="dn">'+dfmt(d,{day:"numeric"})+'</span><span class="ct" style="color:'+(s&&inTrip(d)?COLORS[s.id]:"var(--muted)")+'">'+(s&&inTrip(d)?esc(dates.length>1?s.abbr:s.city):"")+"</span></a>"}).join("");
-  const allday=dates.map((d)=>{if(!inTrip(d))return "<div></div>";const s=state.hidden.includes("justin")?null:SEG.find((x)=>x.status==="booked"&&x.from<=d&&d<x.to);
+  const allday=dates.map((d)=>{if(!inTrip(d))return "<div></div>";const s=!state.shown.includes("justin")?null:SEG.find((x)=>x.status==="booked"&&x.from<=d&&d<x.to);
     let c=s?'<a class="chip stay'+(s.status==="open"?" open":"")+'" href="#day-'+d+'" data-stay="'+esc(s.id)+'" data-d="'+d+'" style="--c:'+COLORS[s.id]+'" title="'+esc(s.stay+(s.status==="open"?", not booked":""))+'"><span class="ct">'+HOUSE+esc(narrow?s.abbr:s.stay)+"</span>"+ownTag({cal:"justin"})+"</a>":"";
     c+=alldayOn(d).map((e)=>'<a class="chip" href="#day-'+d+'" data-ev="'+esc(e.id)+'" data-d="'+d+'" style="--c:'+CAL[e.cal].color+'" title="'+esc(e.title)+'"><span class="ct">'+(e.house?HOUSE:"")+esc(e.title)+"</span>"+ownTag(e)+"</a>").join("");
     return "<div>"+c+"</div>"}).join("");
@@ -416,9 +415,15 @@ function useMine(text){EV=EV.filter((e)=>e.cal!=="me");CALS=CALS.filter((c)=>c.i
   r.events.forEach((e)=>{e.cal="me";EV.push(prep(e))});MINE={text,name:r.name,count:r.events.filter((e)=>e.kind!=="checkin"&&e.kind!=="checkout").length};return r}
 function saveMine(text){try{if(text)localStorage.setItem(MKEY,text);else localStorage.removeItem(MKEY)}catch(e){}
   try{if(text&&navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
-function addFromText(raw){const text=decodeCal(raw),r=useMine(text);if(r&&r.events.length){saveMine(text);state.hidden=state.hidden.filter((x)=>x!=="me")}else if(!r){saveMine(null)}else{const old=localStorage.getItem(MKEY);if(old)useMine(old)}
+function addFromText(raw){const text=decodeCal(raw),r=useMine(text);if(r&&r.events.length){saveMine(text);setShown(["me"])}else if(!r){saveMine(null);setShown(["justin"])}else{const old=localStorage.getItem(MKEY);if(old)useMine(old)}
   calButtons();$("createlbl").textContent=MINE?"Update your calendar":"Create your own calendar";return r}
 try{const saved=localStorage.getItem(MKEY);if(saved)useMine(saved)}catch(e){}
+/* Which calendars are switched on. Default: only Justin's, or only theirs once a friend has added one.
+   Manual toggles are saved as the list of shown ids. Unknown ids are ignored. If none are valid, the default applies. */
+function defaultShown(){return MINE?["me"]:["justin"]}
+function setShown(ids){state.shown=ids.filter((id)=>CAL[id]);try{localStorage.setItem(CKEY,JSON.stringify(state.shown))}catch(e){}}
+try{const h=JSON.parse(localStorage.getItem(CKEY)||"null");const ok=Array.isArray(h)?h.filter((id)=>typeof id==="string"&&CAL[id]):[];
+  state.shown=ok.length?ok:defaultShown()}catch(e){state.shown=defaultShown()}
 function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{t.hidden=true},4000)}
 function tripSummary(){return SEG.map((x)=>"- "+dfmt(x.from,{day:"numeric",month:"short"})+" to "+dfmt(x.to,{day:"numeric",month:"short"})+": "+x.city+(x.status==="booked"?"":" (accommodation not booked yet)")).join("\n")+
   "\n\nThe group's shared calendar also tracks Fi & Lubs, who travel separately for part of the trip."}
@@ -449,10 +454,10 @@ function takeLinkCalendar(){const h=location.hash||"";if(h.indexOf("cal=")<0)ret
 /* ---------- controls ---------- */
 function zoneButtons(){$("zone").innerHTML=T.zones.map((z)=>'<button type="button" data-z="'+esc(z.id)+'" aria-pressed="'+(state.zone===z.id)+'" title="'+esc(z.label+", "+utcLabel(z.id,toUTC(T.start+"T12:00",z.id)))+'">'+esc(z.short)+"</button>").join("")}
 zoneButtons();
-function calButtons(){$("cals").innerHTML=CALS.map((c)=>'<button type="button" data-cal="'+esc(c.id)+'" aria-pressed="'+!state.hidden.includes(c.id)+'" style="--c:'+c.color+'"><i></i>'+esc(c.name)+"</button>").join("")}
+function calButtons(){$("cals").innerHTML=CALS.map((c)=>'<button type="button" data-cal="'+esc(c.id)+'" aria-pressed="'+state.shown.includes(c.id)+'" style="--c:'+c.color+'"><i></i>'+esc(c.name)+"</button>").join("")}
 calButtons();
 $("cals").addEventListener("click",(ev)=>{const b=ev.target.closest("[data-cal]");if(!b)return;const id=b.getAttribute("data-cal");
-  state.hidden=state.hidden.includes(id)?state.hidden.filter((x)=>x!==id):state.hidden.concat(id);try{localStorage.setItem(CKEY,JSON.stringify(state.hidden))}catch(e){}calButtons();render()});
+  setShown(state.shown.includes(id)?state.shown.filter((x)=>x!==id):state.shown.concat(id));calButtons();render()});
 $("zone").addEventListener("click",(ev)=>{const b=ev.target.closest("[data-z]");if(!b)return;state.zone=b.getAttribute("data-z");try{localStorage.setItem(ZKEY,state.zone)}catch(e){}zoneButtons();render()});
 $("prev").addEventListener("click",()=>go(state.view,addDays(state.date,state.view==="week"?-7:-1)));
 $("next").addEventListener("click",()=>go(state.view,addDays(state.date,state.view==="week"?7:1)));
@@ -486,9 +491,7 @@ window.addEventListener("hashchange",()=>{if((location.hash||"").indexOf("cal=")
 let rw=innerWidth;window.addEventListener("resize",()=>{if((innerWidth<600)!==(rw<600)){rw=innerWidth;render()}});
 setInterval(()=>{if(state.view!=="trip")render()},300000);
 
-const nights=SEG.reduce((a,s)=>a+Math.round((Date.parse(s.to)-Date.parse(s.from))/864e5),0);
-$("sub").textContent=dfmt(T.start,{day:"numeric",month:"short",year:"numeric"})+" to "+dfmt(T.end,{day:"numeric",month:"short",year:"numeric"})+" · "+nights+" nights · "+SEG.map((s)=>s.city).join(", ")+(P?" · private copy":"");
-$("foot").textContent="Build "+BUILD;
+$("foot").textContent="Build "+BUILD+(P?" · private copy":"");
 takeLinkCalendar();
 $("createlbl").textContent=MINE?"Update your calendar":"Create your own calendar";
 render();
