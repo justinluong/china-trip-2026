@@ -1,0 +1,396 @@
+{
+ "title": "China 2026",
+ "start": "2026-12-12",
+ "end": "2027-01-07",
+ "zones": [
+  {
+   "id": "Australia/Sydney",
+   "label": "Sydney",
+   "short": "Sydney"
+  },
+  {
+   "id": "Asia/Shanghai",
+   "label": "China and Hong Kong",
+   "short": "China"
+  },
+  {
+   "id": "Asia/Tokyo",
+   "label": "Tokyo",
+   "short": "Tokyo"
+  }
+ ],
+ "segments": [
+  {
+   "id": "xm",
+   "city": "Xiamen",
+   "abbr": "XM",
+   "tz": "Asia/Shanghai",
+   "from": "2026-12-12",
+   "to": "2026-12-19",
+   "status": "open",
+   "stay": "Xiamen hotel"
+  },
+  {
+   "id": "hk",
+   "city": "Hong Kong",
+   "abbr": "HK",
+   "tz": "Asia/Hong_Kong",
+   "from": "2026-12-19",
+   "to": "2026-12-21",
+   "status": "booked",
+   "hotel": "The Harbourview (Chinese YMCA of Hong Kong)",
+   "zh": "灣景國際-香港中華基督教青年會",
+   "addr": "No. 4 Harbour Road, Wan Chai, Hong Kong",
+   "addrZh": "香港灣仔港灣道4號",
+   "phone": "+852 2802 0111",
+   "priv": "stays.hk",
+   "stay": "The Harbourview"
+  },
+  {
+   "id": "sz",
+   "city": "Shenzhen",
+   "abbr": "SZ",
+   "tz": "Asia/Shanghai",
+   "from": "2026-12-21",
+   "to": "2026-12-23",
+   "status": "booked",
+   "hotel": "Atour Hotel (Luohu Shuibei IBC)",
+   "zh": "深圳罗湖水贝IBC亚朵酒店",
+   "addr": "Tower A, Shuibei Jewelry Headquarters Building, No. 3008 Buxin Road, Luohu District, Shenzhen",
+   "addrZh": "广东深圳罗湖区东晓街道布心路3008号水贝珠宝总部大厦A座",
+   "phone": "+86 189 0248 3771",
+   "priv": "stays.sz",
+   "stay": "Atour Shenzhen"
+  },
+  {
+   "id": "gz",
+   "city": "Guangzhou",
+   "abbr": "GZ",
+   "tz": "Asia/Shanghai",
+   "from": "2026-12-23",
+   "to": "2026-12-26",
+   "status": "booked",
+   "hotel": "JI Hotel (Tianhe Sports Center)",
+   "zh": "全季酒店(广州天河体育中心店)",
+   "addr": "No. 365 Tianhe North Road, Tianhe District, Guangzhou",
+   "addrZh": "广东广州天河区天河北路365号",
+   "phone": "+86 20 2213 0666",
+   "priv": "stays.gz",
+   "stay": "JI Hotel Guangzhou"
+  },
+  {
+   "id": "cq",
+   "city": "Chongqing",
+   "abbr": "CQ",
+   "tz": "Asia/Shanghai",
+   "from": "2026-12-26",
+   "to": "2026-12-28",
+   "status": "booked",
+   "hotel": "DoubleTree by Hilton Chongqing North",
+   "zh": "重庆江北希尔顿逸林酒店",
+   "addr": "Building B, Sincere Center, No. 68 Yanghe Yi Road, Liangjiang New Area, Chongqing",
+   "addrZh": "重庆两江新区洋河一路68号协信中心B栋",
+   "phone": "+86 23 6771 6666",
+   "priv": "stays.cq",
+   "stay": "DoubleTree Chongqing"
+  },
+  {
+   "id": "cd",
+   "city": "Chengdu",
+   "abbr": "CD",
+   "tz": "Asia/Shanghai",
+   "from": "2026-12-28",
+   "to": "2026-12-30",
+   "status": "booked",
+   "hotel": "Wanda Reign Chengdu (Taikoo Li)",
+   "zh": "成都万达瑞华酒店(太古里店)",
+   "addr": "No. 9 Binjiang Middle Road, Jinjiang District, Chengdu",
+   "addrZh": "四川成都锦江区滨江中路9号",
+   "phone": "+86 28 8621 8888",
+   "priv": "stays.cd",
+   "stay": "Wanda Reign Chengdu"
+  },
+  {
+   "id": "sh",
+   "city": "Shanghai",
+   "abbr": "SH",
+   "tz": "Asia/Shanghai",
+   "from": "2026-12-30",
+   "to": "2027-01-02",
+   "status": "booked",
+   "hotel": "Homeinn Selected Hotel (Bund City God Temple)",
+   "zh": "如家商旅酒店(上海外滩城隍庙店)",
+   "addr": "No. 699 Fuxing East Road, Huangpu District, Shanghai",
+   "addrZh": "上海黄浦区复兴东路699号",
+   "phone": "+86 21 6334 5888",
+   "priv": "stays.sh",
+   "stay": "Homeinn Shanghai"
+  },
+  {
+   "id": "bj",
+   "city": "Beijing",
+   "abbr": "BJ",
+   "tz": "Asia/Shanghai",
+   "from": "2027-01-02",
+   "to": "2027-01-04",
+   "status": "open",
+   "stay": "Beijing hotel"
+  },
+  {
+   "id": "tk",
+   "city": "Tokyo",
+   "abbr": "TK",
+   "tz": "Asia/Tokyo",
+   "from": "2027-01-04",
+   "to": "2027-01-07",
+   "status": "open",
+   "stay": "Tokyo hotel"
+  }
+ ],
+ "events": [
+  {
+   "id": "fl-syd-xmn",
+   "kind": "flight",
+   "status": "booked",
+   "title": "Flight Sydney → Xiamen",
+   "short": "Sydney → Xiamen",
+   "start": "2026-12-12T12:35",
+   "tz": "Australia/Sydney",
+   "end": "2026-12-12T18:50",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "Sydney Airport T1 → Xiamen Gaoqi Airport T3",
+    "Meal included",
+    "Carry-on 8 kg, checked 23 kg",
+    "Be at the airport 3 hours before"
+   ],
+   "priv": "flights.syd-xmn"
+  },
+  {
+   "id": "to-hk",
+   "kind": "todo",
+   "date": "2026-12-19",
+   "short": "Book Xiamen → Hong Kong",
+   "title": "Book transport Xiamen → Hong Kong"
+  },
+  {
+   "id": "ci-hk",
+   "kind": "checkin",
+   "status": "booked",
+   "short": "Check in · The Harbourview",
+   "title": "Check in to The Harbourview, Hong Kong",
+   "at": "2026-12-19T15:00",
+   "tz": "Asia/Hong_Kong",
+   "label": "from 15:00",
+   "seg": "hk"
+  },
+  {
+   "id": "co-hk",
+   "kind": "checkout",
+   "status": "booked",
+   "short": "Check out · The Harbourview",
+   "title": "Check out of The Harbourview, Hong Kong",
+   "at": "2026-12-21T12:00",
+   "tz": "Asia/Hong_Kong",
+   "label": "by 12:00",
+   "seg": "hk"
+  },
+  {
+   "id": "hk-sz",
+   "kind": "todo",
+   "date": "2026-12-21",
+   "short": "Book train HK → Shenzhen",
+   "title": "Book train Hong Kong West Kowloon → Shenzhen Futian",
+   "meta": [
+    "About 14 minutes on the train. Allow 60 to 75 minutes door to door. Mainland entry happens inside West Kowloon."
+   ]
+  },
+  {
+   "id": "ci-sz",
+   "kind": "checkin",
+   "status": "booked",
+   "short": "Check in · Atour Shenzhen",
+   "title": "Check in to Atour Shenzhen, Shenzhen",
+   "at": "2026-12-21T14:00",
+   "tz": "Asia/Shanghai",
+   "label": "from 14:00",
+   "seg": "sz"
+  },
+  {
+   "id": "co-sz",
+   "kind": "checkout",
+   "status": "booked",
+   "short": "Check out · Atour Shenzhen",
+   "title": "Check out of Atour Shenzhen, Shenzhen",
+   "at": "2026-12-23T12:00",
+   "tz": "Asia/Shanghai",
+   "label": "by 12:00",
+   "seg": "sz"
+  },
+  {
+   "id": "sz-gz",
+   "kind": "todo",
+   "date": "2026-12-23",
+   "short": "Book train Shenzhen → Guangzhou",
+   "title": "Book train Shenzhen North → Guangzhou South",
+   "meta": [
+    "About 30 to 40 minutes. Guangzhou South is out in Panyu, so add 30 to 45 minutes on the metro."
+   ]
+  },
+  {
+   "id": "ci-gz",
+   "kind": "checkin",
+   "status": "booked",
+   "short": "Check in · JI Hotel Guangzhou",
+   "title": "Check in to JI Hotel Guangzhou, Guangzhou",
+   "at": "2026-12-23T14:00",
+   "tz": "Asia/Shanghai",
+   "label": "from 14:00",
+   "seg": "gz"
+  },
+  {
+   "id": "co-gz",
+   "kind": "checkout",
+   "status": "booked",
+   "short": "Check out · JI Hotel Guangzhou",
+   "title": "Check out of JI Hotel Guangzhou, Guangzhou",
+   "at": "2026-12-26T12:00",
+   "tz": "Asia/Shanghai",
+   "label": "by 12:00, but the flight is earlier",
+   "seg": "gz"
+  },
+  {
+   "id": "fl-can-ckg",
+   "kind": "flight",
+   "status": "booked",
+   "title": "Flight Guangzhou → Chongqing",
+   "short": "Guangzhou → Chongqing",
+   "start": "2026-12-26T09:55",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-26T12:20",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "Guangzhou Baiyun Airport T3 → Chongqing Jiangbei Airport T3",
+    "Carry-on 5 kg, less than the other flights. Checked 20 kg",
+    "Power banks need a clear 3C mark"
+   ],
+   "priv": "flights.can-ckg"
+  },
+  {
+   "id": "ci-cq",
+   "kind": "checkin",
+   "status": "booked",
+   "short": "Check in · DoubleTree Chongqing",
+   "title": "Check in to DoubleTree Chongqing, Chongqing",
+   "at": "2026-12-26T15:00",
+   "tz": "Asia/Shanghai",
+   "label": "from 15:00",
+   "seg": "cq"
+  },
+  {
+   "id": "co-cq",
+   "kind": "checkout",
+   "status": "booked",
+   "short": "Check out · DoubleTree Chongqing",
+   "title": "Check out of DoubleTree Chongqing, Chongqing",
+   "at": "2026-12-28T12:00",
+   "tz": "Asia/Shanghai",
+   "label": "by 12:00",
+   "seg": "cq"
+  },
+  {
+   "id": "cq-cd",
+   "kind": "todo",
+   "date": "2026-12-28",
+   "short": "Book train Chongqing → Chengdu",
+   "title": "Book train Chongqing North → Chengdu East",
+   "meta": [
+    "About 1 h 05 to 1 h 30. Chongqing North has two concourses far apart. Check the ticket."
+   ]
+  },
+  {
+   "id": "ci-cd",
+   "kind": "checkin",
+   "status": "booked",
+   "short": "Check in · Wanda Reign Chengdu",
+   "title": "Check in to Wanda Reign Chengdu, Chengdu",
+   "at": "2026-12-28T10:00",
+   "tz": "Asia/Shanghai",
+   "label": "from 10:00",
+   "seg": "cd"
+  },
+  {
+   "id": "co-cd",
+   "kind": "checkout",
+   "status": "booked",
+   "short": "Check out · Wanda Reign Chengdu",
+   "title": "Check out of Wanda Reign Chengdu, Chengdu",
+   "at": "2026-12-30T12:00",
+   "tz": "Asia/Shanghai",
+   "label": "by 12:00, but the flight is at 12:55",
+   "seg": "cd"
+  },
+  {
+   "id": "fl-ctu-pvg",
+   "kind": "flight",
+   "status": "booked",
+   "title": "Flight Chengdu → Shanghai",
+   "short": "Chengdu → Shanghai",
+   "start": "2026-12-30T12:55",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-30T15:25",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "Chengdu Shuangliu Airport T1 (CTU, not Tianfu) → Shanghai Pudong Airport T2 (not Hongqiao)",
+    "Carry-on 8 kg, checked 20 kg"
+   ],
+   "priv": "flights.ctu-pvg"
+  },
+  {
+   "id": "ci-sh",
+   "kind": "checkin",
+   "status": "booked",
+   "short": "Check in · Homeinn Shanghai",
+   "title": "Check in to Homeinn Shanghai, Shanghai",
+   "at": "2026-12-30T14:00",
+   "tz": "Asia/Shanghai",
+   "label": "from 14:00",
+   "seg": "sh"
+  },
+  {
+   "id": "co-sh",
+   "kind": "checkout",
+   "status": "booked",
+   "short": "Check out · Homeinn Shanghai",
+   "title": "Check out of Homeinn Shanghai, Shanghai",
+   "at": "2027-01-02T12:00",
+   "tz": "Asia/Shanghai",
+   "label": "by 12:00",
+   "seg": "sh"
+  },
+  {
+   "id": "sh-bj",
+   "kind": "todo",
+   "date": "2027-01-02",
+   "short": "Book train Shanghai → Beijing",
+   "title": "Book train Shanghai Hongqiao → Beijing South",
+   "meta": [
+    "About 4 h 20 on the fastest services."
+   ]
+  },
+  {
+   "id": "bj-tk",
+   "kind": "todo",
+   "date": "2027-01-04",
+   "short": "Book flight Beijing → Tokyo",
+   "title": "Book flight Beijing → Tokyo"
+  },
+  {
+   "id": "tk-home",
+   "kind": "todo",
+   "date": "2027-01-07",
+   "short": "Book flight Tokyo → Sydney",
+   "title": "Book flight Tokyo → Sydney"
+  }
+ ]
+}

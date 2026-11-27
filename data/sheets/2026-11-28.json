@@ -1,0 +1,705 @@
+{
+ "source": "Google Sheet \"China 26\", Sheet1, read 2026-11-28",
+ "calendar": {
+  "id": "sheet",
+  "name": "Shared Google Sheet (updated 2026-11-28)",
+  "color": "#5b6abf",
+  "tag": "Shared sheet"
+ },
+ "events": [
+  {
+   "id": "fl-sz",
+   "kind": "allday",
+   "title": "Fi & Lubs in Shenzhen",
+   "date": "2026-12-17",
+   "to": "2026-12-20"
+  },
+  {
+   "id": "fl-sz-hk",
+   "kind": "allday",
+   "title": "Fi & Lubs: Shenzhen → Hong Kong",
+   "date": "2026-12-20",
+   "to": "2026-12-21"
+  },
+  {
+   "id": "fl-hk-gz",
+   "kind": "allday",
+   "title": "Fi & Lubs: Hong Kong → Guangzhou",
+   "date": "2026-12-21",
+   "to": "2026-12-22"
+  },
+  {
+   "id": "fl-gz",
+   "kind": "allday",
+   "title": "Fi & Lubs in Guangzhou",
+   "date": "2026-12-22",
+   "to": "2026-12-25"
+  },
+  {
+   "id": "fl-gz-tw",
+   "kind": "allday",
+   "title": "Fi & Lubs: Guangzhou → Taiwan",
+   "date": "2026-12-25",
+   "to": "2026-12-26"
+  },
+  {
+   "id": "fl-tw",
+   "kind": "allday",
+   "title": "Fi & Lubs in Taiwan",
+   "date": "2026-12-26",
+   "to": "2026-12-28"
+  },
+  {
+   "id": "fl-tw-sh",
+   "kind": "allday",
+   "title": "Fi & Lubs: Taiwan → Shanghai",
+   "date": "2026-12-28",
+   "to": "2026-12-29"
+  },
+  {
+   "id": "fl-sh",
+   "kind": "allday",
+   "title": "Fi & Lubs in Shanghai",
+   "date": "2026-12-29",
+   "to": "2027-01-01"
+  },
+  {
+   "id": "fl-sh-hrb",
+   "kind": "allday",
+   "title": "Fi & Lubs: Shanghai → Harbin",
+   "date": "2027-01-01",
+   "to": "2027-01-02"
+  },
+  {
+   "id": "fl-hrb",
+   "kind": "allday",
+   "title": "Fi & Lubs in Harbin",
+   "date": "2027-01-02",
+   "to": "2027-01-06"
+  },
+  {
+   "id": "fl-fly-in",
+   "kind": "flight",
+   "status": "booked",
+   "who": "Fi & Lubs",
+   "title": "Fi & Lubs fly to Shenzhen",
+   "short": "Fi & Lubs fly to Shenzhen",
+   "at": "2026-12-17T09:20",
+   "tz": "Australia/Sydney",
+   "label": "departs",
+   "meta": [
+    "The sheet says Dep 9:20am. Assumed to leave from Sydney, Sydney time."
+   ]
+  },
+  {
+   "id": "fl-fly-tw",
+   "kind": "flight",
+   "status": "booked",
+   "who": "Fi & Lubs",
+   "title": "Fi & Lubs fly Guangzhou → Taiwan",
+   "short": "Fi & Lubs fly Guangzhou → Taiwan",
+   "at": "2026-12-25T12:15",
+   "tz": "Asia/Shanghai",
+   "label": "departs",
+   "meta": [
+    "The sheet says Dep 12:15pm."
+   ]
+  },
+  {
+   "id": "fl-fly-sh",
+   "kind": "flight",
+   "status": "booked",
+   "who": "Fi & Lubs",
+   "title": "Fi & Lubs fly Taiwan → Shanghai",
+   "short": "Fi & Lubs fly Taiwan → Shanghai",
+   "at": "2026-12-28T19:10",
+   "tz": "Asia/Taipei",
+   "label": "departs",
+   "meta": [
+    "The sheet says Dep 7:10pm, Taiwan time (same clock as China)."
+   ]
+  },
+  {
+   "id": "fl-fly-hrb",
+   "kind": "flight",
+   "status": "booked",
+   "who": "Fi & Lubs",
+   "title": "Fi & Lubs fly Shanghai → Harbin",
+   "short": "Fi & Lubs fly Shanghai → Harbin",
+   "at": "2027-01-01T13:00",
+   "tz": "Asia/Shanghai",
+   "label": "departs",
+   "meta": [
+    "The sheet says Dep 1:00pm."
+   ]
+  },
+  {
+   "id": "fl-fly-out",
+   "kind": "flight",
+   "status": "booked",
+   "who": "Fi & Lubs",
+   "title": "Fi & Lubs fly out of Harbin",
+   "short": "Fi & Lubs fly out of Harbin",
+   "at": "2027-01-05T16:00",
+   "tz": "Asia/Shanghai",
+   "label": "departs",
+   "meta": [
+    "The sheet says Dep 4:00pm. Destination not in the sheet."
+   ]
+  },
+  {
+   "id": "idea-01",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Fi & Lubs",
+   "title": "Shuibei",
+   "short": "Shuibei",
+   "start": "2026-12-18T10:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-18T12:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Shuibei"
+   ]
+  },
+  {
+   "id": "idea-02",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Dinner",
+   "short": "Dinner",
+   "start": "2026-12-19T19:00",
+   "tz": "Asia/Hong_Kong",
+   "end": "2026-12-19T20:30",
+   "endTz": "Asia/Hong_Kong",
+   "meta": [
+    "From the sheet: DINNER + LKF (All you can drink beer"
+   ]
+  },
+  {
+   "id": "idea-03",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Lan Kwai Fong, all-you-can-drink beer",
+   "short": "Lan Kwai Fong, all-you-can-drink beer",
+   "start": "2026-12-19T21:00",
+   "tz": "Asia/Hong_Kong",
+   "end": "2026-12-19T23:30",
+   "endTz": "Asia/Hong_Kong",
+   "meta": [
+    "From the sheet: DINNER + LKF (All you can drink beer"
+   ]
+  },
+  {
+   "id": "idea-04",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Ladies' Market and Sneaker Street",
+   "short": "Ladies' Market and Sneaker Street",
+   "start": "2026-12-20T11:00",
+   "tz": "Asia/Hong_Kong",
+   "end": "2026-12-20T13:00",
+   "endTz": "Asia/Hong_Kong",
+   "meta": [
+    "From the sheet: ladies market and sneaker st"
+   ]
+  },
+  {
+   "id": "idea-05",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Star Ferry across to Central (about $1)",
+   "short": "Star Ferry across to Central (about $1)",
+   "start": "2026-12-20T14:00",
+   "tz": "Asia/Hong_Kong",
+   "end": "2026-12-20T14:30",
+   "endTz": "Asia/Hong_Kong",
+   "meta": [
+    "From the sheet: ferry $1 across to central"
+   ]
+  },
+  {
+   "id": "idea-06",
+   "kind": "idea",
+   "status": "idea",
+   "who": [
+    "Sunset is about 17:45 in late December."
+   ],
+   "title": "Victoria Peak: day, sunset and dark",
+   "short": "Victoria Peak: day, sunset and dark",
+   "start": "2026-12-20T16:30",
+   "tz": "Asia/Hong_Kong",
+   "end": "2026-12-20T19:00",
+   "endTz": "Asia/Hong_Kong",
+   "meta": [
+    "From the sheet: Victoria peak (day, sunset, dark)"
+   ]
+  },
+  {
+   "id": "idea-07",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Temple Street night market or Jordan for food",
+   "short": "Temple Street night market or Jordan for food",
+   "start": "2026-12-20T19:30",
+   "tz": "Asia/Hong_Kong",
+   "end": "2026-12-20T21:30",
+   "endTz": "Asia/Hong_Kong",
+   "meta": [
+    "From the sheet: night markets (temple st) for food or Jordan"
+   ]
+  },
+  {
+   "id": "idea-08",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Lan Kwai Fong",
+   "short": "Lan Kwai Fong",
+   "start": "2026-12-20T22:00",
+   "tz": "Asia/Hong_Kong",
+   "end": "2026-12-20T23:30",
+   "endTz": "Asia/Hong_Kong",
+   "meta": [
+    "From the sheet: LKW"
+   ]
+  },
+  {
+   "id": "idea-09",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Coco Park for dinner and drinks",
+   "short": "Coco Park for dinner and drinks",
+   "start": "2026-12-21T19:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-21T22:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Coco park for dinner and drinks"
+   ]
+  },
+  {
+   "id": "idea-10",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Technology building",
+   "short": "Technology building",
+   "start": "2026-12-22T10:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-22T12:30",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: technology building"
+   ]
+  },
+  {
+   "id": "idea-11",
+   "kind": "idea",
+   "status": "idea",
+   "who": [
+    "Shuibei is where the Atour hotel is."
+   ],
+   "title": "Jewellery and diamond market (Shuibei)",
+   "short": "Jewellery and diamond market (Shuibei)",
+   "start": "2026-12-22T14:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-22T16:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: jewellery diamond place?"
+   ]
+  },
+  {
+   "id": "idea-12",
+   "kind": "idea",
+   "status": "idea",
+   "who": [
+    "Train day: Shenzhen check-out by 12:00, Guangzhou check-in from 14:00."
+   ],
+   "title": "Yum cha",
+   "short": "Yum cha",
+   "start": "2026-12-23T13:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-23T14:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Yum cha"
+   ]
+  },
+  {
+   "id": "idea-13",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Shopping at the real-life Taobao markets",
+   "short": "Shopping at the real-life Taobao markets",
+   "start": "2026-12-23T15:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-23T17:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: shopping (real life tao bao markets)"
+   ]
+  },
+  {
+   "id": "idea-14",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Spa",
+   "short": "Spa",
+   "start": "2026-12-23T17:30",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-23T19:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: spa thing"
+   ]
+  },
+  {
+   "id": "idea-15",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Pearl River night cruise",
+   "short": "Pearl River night cruise",
+   "start": "2026-12-23T20:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-23T21:30",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Pearl river night cruise"
+   ]
+  },
+  {
+   "id": "idea-16",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Yum cha",
+   "short": "Yum cha",
+   "start": "2026-12-24T09:30",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-24T11:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: YUMCHA"
+   ]
+  },
+  {
+   "id": "idea-17",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Beijing Road shopping",
+   "short": "Beijing Road shopping",
+   "start": "2026-12-24T11:30",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-24T13:30",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Beijing Rd shopping"
+   ]
+  },
+  {
+   "id": "idea-18",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Shangxiajiu pedestrian street",
+   "short": "Shangxiajiu pedestrian street",
+   "start": "2026-12-24T14:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-24T16:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: shangxiajiu pedesrian st"
+   ]
+  },
+  {
+   "id": "idea-19",
+   "kind": "idea",
+   "status": "idea",
+   "who": [
+    "Sunset is about 17:50."
+   ],
+   "title": "Canton Tower",
+   "short": "Canton Tower",
+   "start": "2026-12-24T17:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-24T19:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Canton Tower"
+   ]
+  },
+  {
+   "id": "idea-20",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Hotel banquet",
+   "short": "Hotel banquet",
+   "start": "2026-12-24T19:30",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-24T21:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Hotel Banquet?"
+   ]
+  },
+  {
+   "id": "idea-21",
+   "kind": "idea",
+   "status": "idea",
+   "who": [
+    "Fi & Lubs have it on this day too."
+   ],
+   "title": "Secret Santa",
+   "short": "Secret Santa",
+   "start": "2026-12-24T21:30",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-24T22:30",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Secret Santa"
+   ]
+  },
+  {
+   "id": "idea-22",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Yum cha",
+   "short": "Yum cha",
+   "start": "2026-12-25T09:30",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-25T11:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: YUMCHA"
+   ]
+  },
+  {
+   "id": "idea-23",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Baiyun Mountain hike and city views",
+   "short": "Baiyun Mountain hike and city views",
+   "start": "2026-12-25T12:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-25T16:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Baiyun mountain?? hike and city views"
+   ]
+  },
+  {
+   "id": "idea-24",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "More shopping",
+   "short": "More shopping",
+   "start": "2026-12-25T17:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-25T19:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: more shopping"
+   ]
+  },
+  {
+   "id": "idea-25",
+   "kind": "idea",
+   "status": "idea",
+   "who": [
+    "Clashes with the 09:55 flight to Chongqing. You would need to leave for the airport by about 07:30."
+   ],
+   "title": "Yum cha",
+   "short": "Yum cha",
+   "start": "2026-12-26T06:45",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-26T07:30",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: YUMCHA"
+   ]
+  },
+  {
+   "id": "idea-26",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Fabric market",
+   "short": "Fabric market",
+   "start": "2026-12-26T15:30",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-26T17:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: fabric market"
+   ]
+  },
+  {
+   "id": "idea-27",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Hongya Cave by day",
+   "short": "Hongya Cave by day",
+   "start": "2026-12-26T17:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-26T18:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Hongya cave - day and night"
+   ]
+  },
+  {
+   "id": "idea-28",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Hotpot",
+   "short": "Hotpot",
+   "start": "2026-12-26T18:30",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-26T20:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Hotpot"
+   ]
+  },
+  {
+   "id": "idea-29",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Hongya Cave at night",
+   "short": "Hongya Cave at night",
+   "start": "2026-12-26T20:30",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-26T21:30",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Hongya cave - day and night"
+   ]
+  },
+  {
+   "id": "idea-30",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Raffles City skybridge",
+   "short": "Raffles City skybridge",
+   "start": "2026-12-27T10:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-27T12:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Raffles city skybridge"
+   ]
+  },
+  {
+   "id": "idea-31",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Nanbin Road",
+   "short": "Nanbin Road",
+   "start": "2026-12-27T14:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-27T16:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Nanbin Rd"
+   ]
+  },
+  {
+   "id": "idea-32",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "River cruise",
+   "short": "River cruise",
+   "start": "2026-12-27T18:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-27T19:30",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: River cruise"
+   ]
+  },
+  {
+   "id": "idea-33",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Sichuan Opera",
+   "short": "Sichuan Opera",
+   "start": "2026-12-27T20:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-27T21:30",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Sichuan Opera"
+   ]
+  },
+  {
+   "id": "idea-34",
+   "kind": "idea",
+   "status": "idea",
+   "who": [
+    "The panda base opens 07:30. Pandas are most active in the morning."
+   ],
+   "title": "Pandas",
+   "short": "Pandas",
+   "start": "2026-12-29T07:30",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-29T11:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Panda Panda Panda?"
+   ]
+  },
+  {
+   "id": "idea-35",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Table at the club, New Year's Eve",
+   "short": "Table at the club, New Year's Eve",
+   "start": "2026-12-31T22:00",
+   "tz": "Asia/Shanghai",
+   "end": "2027-01-01T02:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Table at the clerb"
+   ]
+  },
+  {
+   "id": "idea-36",
+   "kind": "idea",
+   "status": "idea",
+   "who": "Everyone",
+   "title": "Disneyland, if we're bored",
+   "short": "Disneyland, if we're bored",
+   "start": "2027-01-01T10:00",
+   "tz": "Asia/Shanghai",
+   "end": "2027-01-01T18:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "From the sheet: Disneyland if we bored"
+   ]
+  }
+ ]
+}

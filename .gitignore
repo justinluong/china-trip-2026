@@ -1,0 +1,26 @@
+# --- Private trip details: booking numbers, PINs, names. Never commit. ---
+private/*
+!private/README.md
+
+# --- Build output ---
+dist/
+
+# --- Python ---
+__pycache__/
+*.py[oc]
+.ruff_cache/
+
+# --- Virtual environments ---
+.venv
+
+# --- Secrets ---
+.env
+.env.*
+
+# --- macOS ---
+.DS_Store
+
+# --- Editors & tools ---
+.vscode/
+.idea/
+.claude/settings.local.json
