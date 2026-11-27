@@ -167,13 +167,6 @@
    "priv": "flights.syd-xmn"
   },
   {
-   "id": "to-hk",
-   "kind": "todo",
-   "date": "2026-12-19",
-   "short": "Book Xiamen → Hong Kong",
-   "title": "Book transport Xiamen → Hong Kong"
-  },
-  {
    "id": "ci-hk",
    "kind": "checkin",
    "status": "booked",
@@ -196,16 +189,6 @@
    "seg": "hk"
   },
   {
-   "id": "hk-sz",
-   "kind": "todo",
-   "date": "2026-12-21",
-   "short": "Book train HK → Shenzhen",
-   "title": "Book train Hong Kong West Kowloon → Shenzhen Futian",
-   "meta": [
-    "About 14 minutes on the train. Allow 60 to 75 minutes door to door. Mainland entry happens inside West Kowloon."
-   ]
-  },
-  {
    "id": "ci-sz",
    "kind": "checkin",
    "status": "booked",
@@ -226,16 +209,6 @@
    "tz": "Asia/Shanghai",
    "label": "by 12:00",
    "seg": "sz"
-  },
-  {
-   "id": "sz-gz",
-   "kind": "todo",
-   "date": "2026-12-23",
-   "short": "Book train Shenzhen → Guangzhou",
-   "title": "Book train Shenzhen North → Guangzhou South",
-   "meta": [
-    "About 30 to 40 minutes. Guangzhou South is out in Panyu, so add 30 to 45 minutes on the metro."
-   ]
   },
   {
    "id": "ci-gz",
@@ -299,16 +272,6 @@
    "seg": "cq"
   },
   {
-   "id": "cq-cd",
-   "kind": "todo",
-   "date": "2026-12-28",
-   "short": "Book train Chongqing → Chengdu",
-   "title": "Book train Chongqing North → Chengdu East",
-   "meta": [
-    "About 1 h 05 to 1 h 30. Chongqing North has two concourses far apart. Check the ticket."
-   ]
-  },
-  {
    "id": "ci-cd",
    "kind": "checkin",
    "status": "booked",
@@ -367,30 +330,6 @@
    "tz": "Asia/Shanghai",
    "label": "by 12:00",
    "seg": "sh"
-  },
-  {
-   "id": "sh-bj",
-   "kind": "todo",
-   "date": "2027-01-02",
-   "short": "Book train Shanghai → Beijing",
-   "title": "Book train Shanghai Hongqiao → Beijing South",
-   "meta": [
-    "About 4 h 20 on the fastest services."
-   ]
-  },
-  {
-   "id": "bj-tk",
-   "kind": "todo",
-   "date": "2027-01-04",
-   "short": "Book flight Beijing → Tokyo",
-   "title": "Book flight Beijing → Tokyo"
-  },
-  {
-   "id": "tk-home",
-   "kind": "todo",
-   "date": "2027-01-07",
-   "short": "Book flight Tokyo → Sydney",
-   "title": "Book flight Tokyo → Sydney"
   }
  ]
 }

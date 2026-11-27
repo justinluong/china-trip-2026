@@ -7,7 +7,7 @@ The app never reads the sheet live. That needs a connection, and the app has to 
 ## Where snapshots live
 
 - One file per snapshot: `data/sheets/YYYY-MM-DD.json`, dated the day the sheet was read.
-- The build uses only the newest file. The calendar is named after it, for example "Shared Google Sheet (updated 2026-11-28)", so everyone can see how fresh it is.
+- The build uses only the newest file. The calendar is named after it, for example "Shared Google Sheet (updated 2026-11-28 09:34)", so everyone can see how fresh it is.
 - Keep older files. They show how the plan changed and cost nothing.
 - `data/` is public. Everything in a snapshot goes on the GitHub Pages site. Leave out anything personal, like phone numbers, passport details or booking codes.
 
@@ -15,7 +15,7 @@ The app never reads the sheet live. That needs a connection, and the app has to 
 
 1. Read the sheet. With Claude, use the Google Drive connector on the sheet's file id: `1TuKz0I8KExRPRkwVv3SV-YIg3FAmcloNIA3ybJ81VaI`. Without Claude, use File → Download → .xlsx.
 2. Copy the newest file in `data/sheets/` to a new file with today's date.
-3. Update the date in the `calendar.name` ("Shared Google Sheet (updated YYYY-MM-DD)") and `source` fields to today's date. Keep `calendar.id` as `"sheet"`. Keep `calendar.tag` as `"Shared sheet"`: it's the short label shown on every event box. People's on/off toggle is saved under that id.
+3. Update the date in the `calendar.name` ("Shared Google Sheet (updated YYYY-MM-DD HH:MM)", Sydney time, 24-hour) and `source` fields to today's date. Keep `calendar.id` as `"sheet"`. Keep `calendar.tag` as `"Shared sheet"`: it's the short label shown on every event box. People's on/off toggle is saved under that id.
 4. Go through the sheet row by row and update the events, following the rules below.
 5. Run `just build-private` and check it in `just dev-private`. The build fails if an event is malformed.
 6. Publish with `just publish-public`.

@@ -62,7 +62,6 @@ main{padding-bottom:48px}
 .lbl{font-size:11px;color:var(--muted);padding:6px 4px;text-align:right}
 .chip{font-size:12px;font-weight:500;padding:2px 6px;border-radius:5px;overflow:hidden;overflow-wrap:break-word;line-height:1.3;border-left:3px solid var(--c,var(--line));background:color-mix(in srgb,var(--c,var(--line)) 16%,var(--surface));color:var(--ink);text-decoration:none;display:block}
 .chip.stay.open{background:transparent;border:1px dashed color-mix(in srgb,var(--c) 60%,var(--line));border-left:3px dashed var(--c);color:var(--muted)}
-.chip.todo{--c:var(--muted);background:transparent;border:1px dashed var(--line);border-left:3px dashed var(--accent);color:var(--muted)}
 .body{scrollbar-width:none;overflow-y:auto;max-height:max(420px,calc(100svh - 270px));-webkit-overflow-scrolling:touch}
 .col{position:relative;border-left:1px solid var(--line);height:calc(24 * var(--h));background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--h) - 1px),var(--line) calc(var(--h) - 1px),var(--line) var(--h))}
 .col.out{background-color:var(--sunk)}
@@ -190,7 +189,6 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
 .cell.today .dn span:first-child{background:var(--accent);color:#fff;border-radius:999px;padding:0 6px}
 .cell .city{font-size:12px;font-weight:600;color:color-mix(in srgb,var(--c) 70%,var(--ink));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell .ln{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cell .ln.todo{color:var(--accent-ink)}
 .cell .glyphs{display:none;font-size:12px;color:var(--accent-ink)}
 footer{color:var(--muted);font-size:12px;padding-block:8px 24px}
 @media (max-width:600px){
@@ -283,7 +281,6 @@ function ownTag(e){const c=CAL[e.cal];return '<em class="own" style="--oc:'+c.co
 function vis(e){return !state.hidden.includes(e.cal)}
 function alldayOn(iso){return EV.filter((e)=>e.kind==="allday"&&vis(e)&&e.date<=iso&&iso<e.to)}
 function timedOn(iso){const w=windowOf(iso);return EV.filter((e)=>e.s!=null&&vis(e)&&(e.s===e.e?e.s>=w.ws&&e.s<w.we:e.s<w.we&&e.e>w.ws)).sort((a,b)=>a.s-b.s)}
-function todosOn(iso){return EV.filter((e)=>e.kind==="todo"&&vis(e)&&e.date===iso)}
 function priv(path){if(!P||!path)return null;const [k,id]=path.split(".");return P[k]&&P[k][id]}
 function psub(e){const p=priv(e.priv);return p&&p.sub?p.sub.join(" · "):""}
 function metaHtml(e){return e.meta?'<ul class="notes">'+e.meta.map((n)=>"<li>"+esc(n)+"</li>").join("")+"</ul>":""}
@@ -322,7 +319,7 @@ function grid(dates,cls){const H=hourH(),narrow=dates.length>1&&innerWidth<600,t
   const allday=dates.map((d)=>{if(!inTrip(d))return "<div></div>";const s=state.hidden.includes("justin")?null:SEG.find((x)=>x.status==="booked"&&x.from<=d&&d<x.to);
     let c=s?'<a class="chip stay'+(s.status==="open"?" open":"")+'" href="#day-'+d+'" data-stay="'+esc(s.id)+'" data-d="'+d+'" style="--c:'+COLORS[s.id]+'" title="'+esc(s.stay+(s.status==="open"?", not booked":""))+'"><span class="ct">'+HOUSE+esc(narrow?s.abbr:s.stay)+"</span>"+ownTag({cal:"justin"})+"</a>":"";
     c+=alldayOn(d).map((e)=>'<a class="chip" href="#day-'+d+'" data-ev="'+esc(e.id)+'" data-d="'+d+'" style="--c:'+CAL[e.cal].color+'" title="'+esc(e.title)+'"><span class="ct">'+(e.house?HOUSE:"")+esc(e.title)+"</span>"+ownTag(e)+"</a>").join("");
-    c+=todosOn(d).map((e)=>'<a class="chip todo" href="#day-'+d+'" data-ev="'+esc(e.id)+'" data-d="'+d+'" title="'+esc(e.title)+'"><span class="ct">'+(narrow?"○ book":esc(e.short))+"</span>"+ownTag(e)+"</a>").join("");return "<div>"+c+"</div>"}).join("");
+    return "<div>"+c+"</div>"}).join("");
   let hours="";for(let h=1;h<24;h++)hours+='<span style="top:'+h*H+'px">'+String(h).padStart(2,"0")+":00</span>";
   return '<div class="cal '+cls+'" style="--n:'+dates.length+';--h:'+H+'px"><div class="row head"><div></div>'+head+'</div>'+'<div class="row allday"><div class="lbl">All day</div>'+allday+'</div>'+'<div class="body" id="gridbody"><div class="row"><div class="hours">'+hours+"</div>"+dates.map((d)=>column(d,H,narrow)).join("")+"</div></div></div>"}
 function scrollGrid(dates){const b=$("gridbody");if(!b)return;const H=hourH();let first=7;
@@ -342,7 +339,6 @@ function stayCard(s,iso){if(!s)return "";const night=Math.round((Date.parse(iso)
 function srcLine(e){return '<div class="meta srcl">'+ownTag(e)+esc(CAL[e.cal].name+(e.who?" · for "+e.who:""))+"</div>"}
 function itemHtml(e,z){if(e.kind==="allday")return '<div class="item"><div class="t">All day</div><div><div class="what">'+esc(e.title)+"</div>"+srcLine(e)+'<div class="meta">'+esc(addDays(e.date,1)===e.to?dfmt(e.date,{weekday:"short",day:"numeric",month:"short"}):dfmt(e.date,{day:"numeric",month:"short"})+" to "+dfmt(addDays(e.to,-1),{day:"numeric",month:"short"}))+"</div>"+metaHtml(e)+"</div></div>";
   if(e.kind==="idea")return '<div class="item idea" id="item-'+esc(e.id)+'"><div class="t">'+hhmm(e.s,z)+"<small>to "+hhmm(e.e,z)+'<br>placeholder</small></div><div><div class="what">'+esc(e.title)+'<span class="tag idea">Idea · not locked in</span></div>'+srcLine(e)+'<div class="meta">No time set in the sheet. The time shown is a suggestion.</div>'+metaHtml(e)+"</div></div>";
-  if(e.kind==="todo")return '<div class="item"><div class="t">Any time</div><div><div class="what">'+esc(e.title)+'<span class="tag open">Not booked</span></div>'+metaHtml(e)+"</div></div>";
     const t=hhmm(e.s,z),sub=e.s===e.e?(e.label||""):"to "+hhmm(e.e,z);
     const tt=timeText(e,z),own=tt.indexOf("(")>=0?tt.slice(tt.indexOf("(")):"";
     return '<div class="item" id="item-'+esc(e.id)+'"><div class="t">'+t+"<small>"+esc(sub)+'</small></div><div><div class="what">'+esc(e.title)+(e.status==="open"?'<span class="tag open">Not booked</span>':e.cal!=="justin"?"":'<span class="tag ok">Booked</span>')+'</div>'+srcLine(e)+(psub(e)?'<div class="psub">'+esc(psub(e))+"</div>":"")+
@@ -350,7 +346,6 @@ function itemHtml(e,z){if(e.kind==="allday")return '<div class="item"><div class
 function dayItems(iso){const z=zoneFor(iso);let h="";
   alldayOn(iso).forEach((e)=>{h+=itemHtml(e,z)});
   timedOn(iso).forEach((e)=>{h+=itemHtml(e,z)});
-  todosOn(iso).forEach((e)=>{h+=itemHtml(e,z)});
   return h?'<div class="card">'+h+"</div>":'<div class="card"><div class="empty">Nothing booked or due today.</div></div>'}
 function renderDay(){const d=state.date;
   $("label").textContent=dfmt(d,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
@@ -362,18 +357,17 @@ function renderWeek(){const mon=mondayOf(state.date),dates=[0,1,2,3,4,5,6].map((
 function renderTrip(){$("label").textContent="12 Dec to 7 Jan";
   const nights=(s)=>Math.round((Date.parse(s.to)-Date.parse(s.from))/864e5);
   let h='<div class="ribbon">'+SEG.map((s)=>'<a href="#day-'+s.from+'" class="'+(s.status==="open"?"open":"")+'" style="--w:'+nights(s)+';--c:'+COLORS[s.id]+'" title="'+esc(s.city+", "+nights(s)+" nights")+'"><b>'+esc(s.city)+'</b><i>'+esc(s.abbr)+"</i><span>"+dfmt(s.from,{day:"numeric",month:"short"})+" · "+nights(s)+"n</span></a>").join("")+"</div>";
-  const flights=EV.filter((e)=>e.kind==="flight"&&e.cal==="justin").length,todos=EV.filter((e)=>e.kind==="todo").length,booked=SEG.filter((s)=>s.status==="booked").length;
-  h+='<div class="summary"><span><b>'+SEG.reduce((a,x)=>a+nights(x),0)+'</b> nights</span><span><b>'+SEG.length+"</b> cities</span><span><b>"+booked+"</b> of "+SEG.length+" stays booked</span><span><b>"+flights+"</b> flights booked</span><span><b>"+todos+"</b> things to book</span></div>";
+  const flights=EV.filter((e)=>e.kind==="flight"&&e.cal==="justin").length,booked=SEG.filter((s)=>s.status==="booked").length;
+  h+='<div class="summary"><span><b>'+SEG.reduce((a,x)=>a+nights(x),0)+'</b> nights</span><span><b>'+SEG.length+"</b> cities</span><span><b>"+booked+"</b> of "+SEG.length+" stays booked</span><span><b>"+flights+"</b> flights booked</span></div>";
   const first=mondayOf(T.start),last=addDays(mondayOf(T.end),6),today=deviceToday();
   h+='<div class="month"><div class="mhead">'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((x)=>"<div>"+x+"</div>").join("")+"</div>";
   for(let wk=first;wk<=last;wk=addDays(wk,7)){h+='<div class="mweek">';
     for(let i=0;i<7;i++){const d=addDays(wk,i);if(!inTrip(d)){h+='<div class="cell out"><div class="dn"><span>'+dfmt(d,{day:"numeric"})+"</span></div></div>";continue}
-      const s=segFor(d),z=zoneFor(d),fl=timedOn(d).filter((e)=>e.kind==="flight"),td=todosOn(d),first1=d.slice(8)==="01"||d===T.start;
+      const s=segFor(d),z=zoneFor(d),fl=timedOn(d).filter((e)=>e.kind==="flight"),first1=d.slice(8)==="01"||d===T.start;
       h+='<a class="cell'+(d===today?" today":"")+'" href="#day-'+d+'" style="--c:'+COLORS[s.id]+'"><div class="dn"><span>'+dfmt(d,first1?{day:"numeric",month:"short"}:{day:"numeric"})+"</span></div>"+
         '<div class="city">'+esc(s.abbr)+'<span class="long"> '+esc(s.city.replace(s.abbr,""))+"</span></div>"+
         fl.map((e)=>'<div class="ln">✈ '+hhmm(e.s,z)+" "+esc(e.short)+"</div>").join("")+
-        td.map((e)=>'<div class="ln todo">○ '+esc(e.short)+"</div>").join("")+
-        '<div class="glyphs">'+(fl.length?"✈":"")+(td.length?" ○"+(td.length>1?td.length:""):"")+"</div></a>"}
+        '<div class="glyphs">'+(fl.length?"✈":"")+"</div></a>"}
     h+="</div>"}
   $("view").innerHTML=h+"</div>"}
 function render(){readHash();

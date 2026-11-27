@@ -1,8 +1,8 @@
 {
- "source": "Google Sheet \"China 26\", Sheet1, read 2026-11-28",
+ "source": "Google Sheet \"China 26\", Sheet1, read 2026-11-28 09:34 Sydney time",
  "calendar": {
   "id": "sheet",
-  "name": "Shared Google Sheet (updated 2026-11-28)",
+  "name": "Shared Google Sheet (updated 2026-11-28 09:34)",
   "color": "#5b6abf",
   "tag": "Shared sheet"
  },
