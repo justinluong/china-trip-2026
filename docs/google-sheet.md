@@ -6,7 +6,7 @@ The app never reads the sheet live. That needs a connection, and the app has to 
 
 ## Where snapshots live
 
-- One file per snapshot: `data/sheets/YYYY-MM-DD.json`, dated the day the sheet was read.
+- One file per snapshot: `data/sheets/YYYY-MM-DD-HHMM.json`, dated the day the sheet was read.
 - The build uses only the newest file. The calendar is named after it, for example "Shared Google Sheet (updated 2026-11-28 09:34)", so everyone can see how fresh it is.
 - Keep older files. They show how the plan changed and cost nothing.
 - `data/` is public. Everything in a snapshot goes on the GitHub Pages site. Leave out anything personal, like phone numbers, passport details or booking codes.
