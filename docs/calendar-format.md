@@ -72,3 +72,7 @@ The app parses line by line (`parseCal` in `app/index.html`). Bad lines are skip
 - `app/prompt.md` teaches the format to the chatbot, and `parseCal` in `app/index.html` reads it. Change both together, and update this doc.
 - Keep old links working. Add fields at the end of a line, or new type letters. Don't change what existing fields mean. For a breaking change, use `CHINA26 v2`, and keep reading v1.
 - The prompt's `{{APP_URL}}` is filled with `publicUrl`, which the build derives from the `origin` git remote. `{{TRIP_SUMMARY}}` is filled with the city list. Both happen when the prompt is copied.
+
+## Compact form
+
+The reader trims spaces around every field, and treats missing fields at the end of a line as empty. So `H|2026-12-17|2026-12-20|Atour Hotel Shenzhen` is the same as `H | 2026-12-17 | 2026-12-20 | Atour Hotel Shenzhen |  |  | `. The prompt asks chatbots to use the compact form in links, because it makes them much shorter. Both forms are part of v1 and must keep working.
