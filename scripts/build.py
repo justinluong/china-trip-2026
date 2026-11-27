@@ -50,7 +50,7 @@ def load_trip() -> dict:
     trip = json.loads(TRIP.read_text())
     for event in trip["events"]:
         event["cal"] = "justin"
-    trip["calendars"] = [{"id": "justin", "name": "Justin", "tag": "Justin", "color": "#d97757"}]
+    trip["calendars"] = [{"id": "justin", "name": "Justin", "tag": "Justin", "color": "#e0291b"}]
     snapshots = sorted(SHEETS.glob("*.json"))
     if snapshots:
         sheet = json.loads(snapshots[-1].read_text())

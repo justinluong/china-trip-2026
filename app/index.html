@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>China 2026</title>
+<title>🏮 China 2026</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="China 2026">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
@@ -20,9 +20,12 @@
    COLOUR Claude's ivory ground, near-black ink, clay accent; one muted tint per city
    TYPE system serif for headings, system sans for everything else (no web fonts: must work offline)
    LAYOUT title and controls on top; the grid fills the rest. Day view puts details beside the grid on a laptop, below it on a phone */
-:root{--bg:#faf9f5;--surface:#ffffff;--sunk:#f0eee6;--line:#e5e2d8;--ink:#141413;--muted:#6b6a64;--accent:#d97757;--accent-ink:#b5502f;--accent-soft:#f7e4dc;--now:#d0402a;
+/* Signal palette: white, cool hairlines, black selected states, red as the one loud colour.
+   Calendars: Justin red, shared sheet blue, a friend's own calendar green. */
+:root{--bg:#ffffff;--surface:#ffffff;--sunk:#f4f5f7;--line:#e4e7eb;--ink:#0b0b0c;--muted:#5f6368;--accent:#e0291b;--accent-ink:#b81f13;--accent-soft:#fde7e5;--now:#e0291b;
+  --display:"Avenir Next","Futura","Helvetica Neue",-apple-system,"Segoe UI",sans-serif;--seal:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
   --serif:ui-serif,"New York",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#262624;--surface:#30302e;--sunk:#1f1e1d;--line:#45443f;--ink:#faf9f5;--muted:#a3a198;--accent:#d97757;--accent-ink:#e8957a;--accent-soft:#4a3229;--now:#f06a50;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0f11;--surface:#16181b;--sunk:#1d2024;--line:#2b2f35;--ink:#f5f6f7;--muted:#9aa0a6;--accent:#ff4b3e;--accent-ink:#ff7a70;--accent-soft:#3a1714;--now:#ff4b3e;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -31,22 +34,28 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);ov
 @media (min-width:601px){.wrap{padding-right:max(48px,6vw,env(safe-area-inset-right,0px))}}
 header{padding-block:18px 10px}
 .top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
-h1{font:500 32px/1.05 var(--serif);letter-spacing:-.02em;margin:0}
-.seg{display:inline-flex;background:var(--sunk);border-radius:10px;padding:3px;gap:2px}
+h1{font:800 34px/1 var(--display);letter-spacing:-.035em;margin:0;display:flex;align-items:center;gap:12px}
+h1 .seal{flex:none;width:38px;height:38px;border-radius:7px;background:var(--accent);color:#fff;font:700 25px/38px var(--seal);text-align:center;letter-spacing:0;transform:rotate(-5deg);box-shadow:0 2px 6px rgba(224,41,27,.3)}
+h1 .yr{font-weight:300;color:var(--accent)}
+.seg{display:inline-flex;background:#f1f2f4;border-radius:10px;padding:3px;gap:2px}
+@media (prefers-color-scheme:dark){.seg{background:var(--sunk)}}
 .seg a,.seg button{font:inherit;border:0;background:none;cursor:pointer;padding:7px 14px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px}
-.seg a[aria-current=page],.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg a[aria-current=page],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
 .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-block:10px}
 .nav{display:flex;align-items:center;gap:6px}
 .toggles{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
-.nav h2{font:500 20px/1.2 var(--serif);margin:0 6px;white-space:nowrap}
+.nav h2{font:600 19px/1.2 var(--display);letter-spacing:-.01em;margin:0 6px;white-space:nowrap}
 .btn{font:inherit;font-size:14px;font-weight:500;min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .btn.icon{width:36px;justify-content:center;padding:0;font-size:18px}
+/* Previous and next are the page's primary actions, so they get the most visual weight. */
+#prev,#next{width:40px;height:40px;min-height:40px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-size:22px;line-height:1;padding-bottom:2px}
+#prev:hover,#next:hover{background:color-mix(in srgb,var(--ink) 82%,var(--bg))}
+#prev:active,#next:active{transform:scale(.94)}
 .tz{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 .tz .seg a,.tz .seg button{padding:6px 11px}
 .ev i,.what+.psub{font-style:normal;color:var(--accent-ink);font-size:12px;display:block;overflow-wrap:anywhere}
 .what+.psub{font-size:14px;white-space:normal}
 select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
-.hint{font-size:13px;color:var(--muted);margin:-2px 0 10px}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 main{padding-bottom:48px}
 /* time grid */
@@ -63,7 +72,7 @@ main{padding-bottom:48px}
 .lbl{font-size:11px;color:var(--muted);padding:6px 4px;text-align:right}
 .chip{font-size:12px;font-weight:500;padding:2px 6px;border-radius:5px;overflow:hidden;overflow-wrap:break-word;line-height:1.3;border-left:3px solid var(--c,var(--line));background:color-mix(in srgb,var(--c,var(--line)) 16%,var(--surface));color:var(--ink);text-decoration:none;display:block}
 .chip.stay.open{background:transparent;border:1px dashed color-mix(in srgb,var(--c) 60%,var(--line));border-left:3px dashed var(--c);color:var(--muted)}
-.body{scrollbar-width:none;overflow-y:auto;max-height:max(420px,calc(100svh - 270px));-webkit-overflow-scrolling:touch}
+.body{scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .col{position:relative;border-left:1px solid var(--line);height:calc(24 * var(--h));background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--h) - 1px),var(--line) calc(var(--h) - 1px),var(--line) var(--h))}
 .col.out{background-color:var(--sunk)}
 .hours{position:relative;height:calc(24 * var(--h))}
@@ -113,11 +122,29 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
 .empty{color:var(--muted)}
 /* calendars */
 .layout{display:grid;gap:16px;align-items:start}
-@media (min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 220px}.side{position:sticky;top:12px;order:2}#view{order:1}}
+@media (min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 220px}.side{order:2}#view{order:1}}
+/* Laptop: the page never scrolls. The header stays, the layout fills the rest of the window, and only the calendar scrolls inside it. */
+@media (min-width:1000px){
+  html,body{height:100%;overflow:hidden}
+  body{box-sizing:border-box;display:flex;flex-direction:column}
+  body>header,body>.layout{width:100%;box-sizing:border-box}
+  body>header{flex:none}
+  .layout{flex:1;min-height:0;align-items:stretch;padding-bottom:16px}
+  .side{min-height:0;overflow-y:auto}
+  #view{min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin}
+  #view>*{flex-shrink:0}
+  #view>.cal,#view>.dayview{flex:1 1 0;min-height:0}
+  .cal{display:flex;flex-direction:column}
+  .cal>.row{flex:none}
+  .cal>.body{flex:1 1 0;min-height:0;overflow-y:auto}
+  .dayview{grid-template-rows:minmax(0,1fr);align-items:stretch}
+  .dayview>.cal{min-height:0}
+  .dayview>.details{position:static;min-height:0;overflow-y:auto;scrollbar-width:thin}
+}
 #view{min-width:0}
 .side{display:flex;flex-direction:column;gap:6px}
 .side h3{font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 2px 4px}
-.create{font:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.06);text-align:left}
+.create{font:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:16px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:none;text-align:left}
 .create span{font-size:26px;font-weight:300;line-height:1;color:var(--accent)}
 .cals{display:flex;flex-direction:column;gap:1px}
 .cals button{font:inherit;font-size:14px;display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;border:0;background:none;color:var(--ink);cursor:pointer;text-align:left}
@@ -191,7 +218,6 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
 .cell .city{font-size:12px;font-weight:600;color:color-mix(in srgb,var(--c) 70%,var(--ink));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell .ln{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cell .glyphs{display:none;font-size:12px;color:var(--accent-ink)}
-footer{color:var(--muted);font-size:12px;padding-block:8px 24px}
 @media (max-width:600px){
   h1{font-size:28px}
   .row{grid-template-columns:36px repeat(var(--n),minmax(0,1fr))}
@@ -211,13 +237,12 @@ footer{color:var(--muted);font-size:12px;padding-block:8px 24px}
 <body>
 <header class="wrap">
   <div class="top">
-    <h1 id="title">China 2026</h1>
+    <h1 id="title"><span class="seal" aria-hidden="true">中</span><span>China <span class="yr">2026</span></span></h1>
   </div>
   <div class="bar">
     <div class="toggles"><nav class="seg" id="views" aria-label="Calendar view"></nav><div class="tz"><span>Times in</span><div class="seg" id="zone" role="group" aria-label="Time zone"></div></div></div>
     <div class="nav"><button class="btn icon" id="prev" type="button" aria-label="Previous">‹</button><h2 id="label"></h2><button class="btn icon" id="next" type="button" aria-label="Next">›</button><button class="btn" id="today" type="button">Today</button></div>
   </div>
-  <div class="hint" id="hint"></div>
 </header>
 <div class="wrap layout">
   <aside class="side">
@@ -227,7 +252,6 @@ footer{color:var(--muted);font-size:12px;padding-block:8px 24px}
   </aside>
   <main id="view"></main>
 </div>
-<footer class="wrap" id="foot"></footer>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="panel" id="panel" hidden aria-label="Event details"></aside>
 <div class="viewer" id="viewer" hidden role="dialog" aria-label="Document"></div>
@@ -375,12 +399,10 @@ function render(){readHash();
   $("views").innerHTML=[["day","Day"],["week","Week"],["trip","Trip"]].map((v)=>{const d=state.view==="trip"?(inTrip(deviceToday())?deviceToday():T.start):state.date;
     return '<a href="#'+(v[0]==="trip"?"trip":v[0]+"-"+d)+'"'+(state.view===v[0]?' aria-current="page"':"")+">"+v[1]+"</a>"}).join("");
   $("prev").hidden=$("next").hidden=state.view==="trip";
-  const z=state.zone;
-  $("hint").textContent="All times are "+SHORT[z]+" time ("+utcLabel(z,toUTC(T.start+"T12:00",z))+"). China and Hong Kong share one time zone.";
   if(state.view==="day")renderDay();else if(state.view==="week")renderWeek();else renderTrip()}
 
 /* ---------- your own calendar, carried in a link (see docs/calendar-format.md) ---------- */
-const MKEY="china-trip-2026-my-calendar",MYCOLOR="#2f8f6b";
+const MKEY="china-trip-2026-my-calendar",MYCOLOR="#0f9d58";
 const TZC={CN:"Asia/Shanghai",HK:"Asia/Hong_Kong",TW:"Asia/Taipei",SYD:"Australia/Sydney",TYO:"Asia/Tokyo"};
 const APP_URL=T.publicUrl||(location.origin+location.pathname.replace(/index\.html$/,""));
 let MINE=null;
@@ -457,7 +479,9 @@ function takeLinkCalendar(){const h=location.hash||"";if(h.indexOf("cal=")<0)ret
 /* ---------- controls ---------- */
 function zoneButtons(){$("zone").innerHTML=T.zones.map((z)=>'<button type="button" data-z="'+esc(z.id)+'" aria-pressed="'+(state.zone===z.id)+'" title="'+esc(z.label+", "+utcLabel(z.id,toUTC(T.start+"T12:00",z.id)))+'">'+esc(z.short)+"</button>").join("")}
 zoneButtons();
-function calButtons(){$("cals").innerHTML=CALS.map((c)=>'<button type="button" data-cal="'+esc(c.id)+'" aria-pressed="'+state.shown.includes(c.id)+'" style="--c:'+c.color+'"><i></i>'+esc(c.name)+"</button>").join("")}
+/* Sidebar order: shared sheet first, then Justin, then a friend's own calendar. */
+const CALORDER={sheet:0,justin:1,me:2};
+function calButtons(){$("cals").innerHTML=CALS.slice().sort((a,b)=>(CALORDER[a.id]??9)-(CALORDER[b.id]??9)).map((c)=>'<button type="button" data-cal="'+esc(c.id)+'" aria-pressed="'+state.shown.includes(c.id)+'" style="--c:'+c.color+'"><i></i>'+esc(c.name)+"</button>").join("")}
 calButtons();
 $("cals").addEventListener("click",(ev)=>{const b=ev.target.closest("[data-cal]");if(!b)return;const id=b.getAttribute("data-cal");
   setShown(state.shown.includes(id)?state.shown.filter((x)=>x!==id):state.shown.concat(id));calButtons();render()});
@@ -489,12 +513,17 @@ function openDoc(path,i){const p=priv(path),d=p&&p.docs&&p.docs[+i];if(!d)return
 function closeDoc(){$("viewer").hidden=true;$("viewer").innerHTML=""}
 document.addEventListener("click",(ev)=>{const b=ev.target.closest("[data-doc]");if(b){ev.preventDefault();openDoc(b.getAttribute("data-doc"),b.getAttribute("data-i"));return}
   if(ev.target.closest("#vclose"))closeDoc()});
+/* Arrow keys and horizontal swipes step through days and weeks, like the ‹ › buttons. */
+function step(n){if(state.view!=="trip")go(state.view,addDays(state.date,(state.view==="week"?7:1)*n))}
+document.addEventListener("keydown",(ev)=>{if(ev.key!=="ArrowLeft"&&ev.key!=="ArrowRight")return;if(ev.metaKey||ev.ctrlKey||ev.altKey||!$("dlg").hidden||!$("viewer").hidden||!$("panel").hidden)return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""))return;ev.preventDefault();step(ev.key==="ArrowLeft"?-1:1)});
+let sx=null,sy=0;$("view").addEventListener("touchstart",(ev)=>{const t=ev.touches[0];sx=ev.touches.length===1?t.clientX:null;sy=t.clientY},{passive:true});
+$("view").addEventListener("touchend",(ev)=>{if(sx==null)return;const t=ev.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))step(dx>0?-1:1)},{passive:true});
 document.addEventListener("keydown",(ev)=>{if(ev.key!=="Escape")return;if(!$("dlg").hidden)closeCreate();else if(!$("viewer").hidden)closeDoc();else if(!$("panel").hidden)closePanel()});
 window.addEventListener("hashchange",()=>{if((location.hash||"").indexOf("cal=")>=0)takeLinkCalendar();closePanel();render();window.scrollTo(0,0)});
 let rw=innerWidth;window.addEventListener("resize",()=>{if((innerWidth<600)!==(rw<600)){rw=innerWidth;render()}});
 setInterval(()=>{if(state.view!=="trip")render()},300000);
 
-$("foot").textContent="Build "+BUILD+(P?" · private copy":"");
 takeLinkCalendar();
 $("createlbl").textContent=MINE?"Update your calendar":"Create your own calendar";
 render();
@@ -502,7 +531,7 @@ render();
 /* ---------- offline ---------- */
 /* When a newer version takes over, reload once so it shows straight away. Not on the very first install. */
 if("serviceWorker" in navigator&&navigator.serviceWorker.controller){let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloaded)return;reloaded=true;location.reload()})}
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{$("foot").textContent="Works offline · Build "+BUILD}).catch(()=>{})}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 }
 </script>
 </body>
