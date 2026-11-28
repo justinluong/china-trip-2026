@@ -319,7 +319,11 @@ function timeText(e,z){if(e.s===e.e){const own=e.tz!==z&&offsetMin(e.tz,e.s)!==o
 const state={view:"trip",date:T.start,zone:"Asia/Shanghai",sel:null,shown:P?["justin"]:["sheet"]};
 try{const z=localStorage.getItem(ZKEY);if(z&&T.zones.some((x)=>x.id===z))state.zone=z}catch(e){}
 /* Before the trip: the private copy opens on Justin's first week, the public copy on the week of 14 Dec, when the group plans start. */
-function defaultHash(){const t=deviceToday();return "week-"+(inTrip(t)?t:(P?T.start:"2026-12-14"))}
+/* Opening date: today during the trip, otherwise the first day with something on it in the shown calendars.
+   Desktop shows the Monday-to-Sunday week around it; phones put it in the left column. */
+function hasStuff(d){return alldayOn(d).length||timedOn(d).length||(state.shown.includes("justin")&&SEG.some((x)=>x.status==="booked"&&x.from<=d&&d<x.to))}
+function firstBusyDay(){for(let d=T.start;d<=T.end;d=addDays(d,1))if(hasStuff(d))return d;return T.start}
+function defaultHash(){const t=deviceToday();return "week-"+(inTrip(t)?t:firstBusyDay())}
 function readHash(){const h=(location.hash||"").slice(1)||defaultHash();const m=/^(day|week)-(\d{4}-\d{2}-\d{2})$/.exec(h);
   if(m){state.view=m[1];state.date=m[2]}else state.view="trip"}
 function go(view,date){location.hash=view==="trip"?"trip":view+"-"+date}
@@ -491,7 +495,7 @@ $("cals").addEventListener("click",(ev)=>{const b=ev.target.closest("[data-cal]"
 $("zone").addEventListener("click",(ev)=>{const b=ev.target.closest("[data-z]");if(!b)return;state.zone=b.getAttribute("data-z");try{localStorage.setItem(ZKEY,state.zone)}catch(e){}zoneButtons();render()});
 $("prev").addEventListener("click",()=>step(-1));
 $("next").addEventListener("click",()=>step(1));
-$("today").addEventListener("click",()=>{const t=deviceToday();go(state.view==="trip"?"day":state.view,inTrip(t)?t:T.start)});
+$("today").addEventListener("click",()=>{const t=deviceToday();go(state.view==="trip"?"day":state.view,inTrip(t)?t:firstBusyDay())});
 function closePanel(){$("panel").hidden=$("scrim").hidden=true;state.sel=null;document.querySelectorAll(".ev.sel").forEach((x)=>x.classList.remove("sel"))}
 function openPanel(id,d){const e=EV.find((x)=>x.id===id);if(!e)return;const z=zoneFor(d);
   const s=e.seg?SEG.find((x)=>x.id===e.seg):null;
