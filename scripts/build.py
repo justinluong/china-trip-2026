@@ -13,6 +13,7 @@ its values leaked into the output.
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -26,7 +27,9 @@ TRIP = ROOT / "data" / "trip.json"
 SHEETS = (
     ROOT / "data" / "sheets"
 )  # dated snapshots of the group Google Sheet, see docs/google-sheet.md
-PRIVATE = ROOT / "private" / "private.json"
+# The sheet-sync job builds from its own clone, which has no private/ folder. It points
+# CHINA_TRIP_PRIVATE at the real file so the leak check still runs, and fails without it.
+PRIVATE = Path(os.environ.get("CHINA_TRIP_PRIVATE") or ROOT / "private" / "private.json")
 DIST = ROOT / "dist"
 STATIC = ["icon-180.png", "icon-512.png"]
 DOC_CACHE = ROOT / "private" / ".doc-cache"  # gitignored with the rest of private/
@@ -150,6 +153,8 @@ def check_public() -> None:
     if docs:
         fail(f"booking documents found in the public build: {', '.join(docs)}")
     if not PRIVATE.exists():
+        if os.environ.get("CHINA_TRIP_PRIVATE"):
+            fail(f"CHINA_TRIP_PRIVATE is set but {PRIVATE} does not exist")
         print("check: no private/private.json, nothing to scan for")
         return
     values = secrets(json.loads(PRIVATE.read_text()))

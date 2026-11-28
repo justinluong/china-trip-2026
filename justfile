@@ -98,3 +98,47 @@ enable-github-pages:
 [group('publish')]
 show-site-url:
     @gh api "repos/{owner}/{repo}/pages" --jq .html_url
+
+# --- sheet sync: republish when the group Google Sheet changes (docs/sheet-sync.md) ----
+
+sync_dir := env_var('HOME') / "Library/Application Support/china-trip-sync"
+sync_plist := env_var('HOME') / "Library/LaunchAgents/local.china-trip.sheet-sync.plist"
+
+# Install or update the every-3-hours job. Copies the runner, so later edits need a reinstall.
+[group('sheet sync')]
+install-sheet-sync:
+    mkdir -p "{{sync_dir}}" "$HOME/Library/Logs/china-trip-sync"
+    cp scripts/sheet-sync.sh "{{sync_dir}}/sheet-sync.sh"
+    chmod +x "{{sync_dir}}/sheet-sync.sh"
+    sed "s#__HOME__#$HOME#g" launchd/local.china-trip.sheet-sync.plist > "{{sync_plist}}"
+    plutil -lint "{{sync_plist}}"
+    -launchctl bootout "gui/$(id -u)" "{{sync_plist}}" 2>/dev/null
+    launchctl bootstrap "gui/$(id -u)" "{{sync_plist}}"
+    @echo "Installed. Runs every 3 hours. Run it now with: just run-sheet-sync"
+
+# Run the sync now, even if the sheet looks unchanged.
+[group('sheet sync')]
+run-sheet-sync:
+    bash scripts/sheet-sync.sh --force; tail -3 "$HOME/Library/Logs/china-trip-sync/sync.log"
+
+# Show the last 20 runs, and the notes from the latest run that had any.
+[group('sheet sync')]
+show-sheet-sync-log:
+    @tail -20 "$HOME/Library/Logs/china-trip-sync/sync.log"
+    @n=$(ls -1t "{{sync_dir}}"/runs/*/notes.txt 2>/dev/null | head -1); [ -z "$n" ] || { echo; echo "Latest notes ($n):"; cat "$n"; }
+
+# Stop the job from running until resumed.
+[group('sheet sync')]
+pause-sheet-sync:
+    launchctl bootout "gui/$(id -u)" "{{sync_plist}}"
+
+# Start the job again after a pause.
+[group('sheet sync')]
+resume-sheet-sync:
+    launchctl bootstrap "gui/$(id -u)" "{{sync_plist}}"
+
+# Remove the job. Keeps its logs and work copy.
+[group('sheet sync')]
+uninstall-sheet-sync:
+    -launchctl bootout "gui/$(id -u)" "{{sync_plist}}"
+    rm -f "{{sync_plist}}"
