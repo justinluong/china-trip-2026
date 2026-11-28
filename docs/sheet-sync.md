@@ -1,6 +1,6 @@
 # Sheet sync: keeping the shared page up to date
 
-**Status: planned, not built yet.** This is the design. Update it to match once the scripts exist.
+**Status: built and installed (28 Nov 2026).** The contract tests in step 5 are still to come; until then the build's validation and leak check are the gate.
 
 A launchd job on Justin's MacBook checks the group's Google Sheet every 3 hours. When the sheet has changed, it writes a new snapshot, rebuilds the public site and publishes it. Nobody has to remember to do it, and nobody needs Claude open.
 
@@ -12,8 +12,8 @@ It's modelled on the other automations on this laptop: the mac-audit daily scan 
 launchd (every 3 h)
   └─ scripts/sheet-sync.sh
        1. download the sheet          curl, no login
-       2. fingerprint it              same as last time? log and stop
        3. refresh the work copy       clean checkout of origin/main
+       2. fingerprint it              same as last time? log and stop
        4. write the new snapshot      claude -p, locked down
        5. build and check             validate, contract tests, leak check
        6. commit and publish          push main, publish gh-pages
@@ -34,7 +34,7 @@ If the sheet is ever made private, this step fails. The job then sends a notific
 
 ### 2. Fingerprint it
 
-The script reads every tab's cell values, writes them out as plain text, and hashes that text. It doesn't hash the .xlsx file itself, because Google stamps each export with a new timestamp, so the file changes even when the sheet hasn't.
+`scripts/sheet_to_text.py` reads every tab's cell values, writes them out as plain text, and hashes that text. It runs from the work copy, so step 3 happens first in practice. It doesn't hash the .xlsx file itself, because Google stamps each export with a new timestamp, so the file changes even when the sheet hasn't.
 
 If the hash matches the last successful run, the job logs "no change" and stops. That's almost every run, and it costs nothing.
 
@@ -51,8 +51,10 @@ Turning the sheet into calendar events takes judgement: splitting cells into sep
 - **Prompt:** `docs/google-sheet.md` is the instruction set. The inputs are the sheet as plain text and the previous snapshot.
 - **Tools:** `Read` and `Write` only. `Write` is limited to `data/sheets/` in the work copy.
 - **No access to anything else:** `--strict-mcp-config` with no MCP servers, so no connectors, no web, no shell.
-- **Limits:** `--permission-mode dontAsk`, `--no-session-persistence`, a budget cap of about $1, and a 15-minute timeout.
-- **Output:** a JSON result with a short summary of what changed. The summary goes in the commit message and the log.
+- **Model:** Sonnet (`--model sonnet`).
+- **Limits:** `--permission-mode dontAsk`, `--no-session-persistence`, a budget cap of $1, and a 15-minute timeout.
+- **Output:** a JSON result: `changed`, a one-line `summary` for the commit message, and `notes` for Justin (clashes, cells it couldn't read). Notes trigger a notification and show in `just show-sheet-sync-log`.
+- If only parts of the sheet that don't affect the calendar changed, such as the Taobao tab, it writes nothing. The job records the new hash and stops.
 
 It writes `data/sheets/YYYY-MM-DD-HHMM.json`, Sydney time, since the sheet can change more than once a day. The calendar is named "Shared Google Sheet (updated YYYY-MM-DD HH:MM)". It keeps every event id that still refers to the same thing.
 
@@ -60,15 +62,16 @@ It writes `data/sheets/YYYY-MM-DD-HHMM.json`, Sydney time, since the sheet can c
 
 Plain scripts, not Claude, decide whether anything ships. In order:
 
+0. `git status` must show exactly one new file, the snapshot. Anything else fails the run. A small check confirms the calendar id, tag and name, and that event ids are unique.
 1. `scripts/build.py` validates the data. Malformed events, unknown calendars and bad dates fail the build.
-2. **The contract tests run** (see below). Every saved friend link must still open to the same calendar.
-3. The public build runs its leak check against `private/private.json`. The work copy has no `private/` folder, so the job points the check at the real one in `~/dev/china-trip-2026/private/`.
+2. **The contract tests run** (see below). Every saved friend link must still open to the same calendar. *Not built yet.*
+3. The public build runs its leak check against `private/private.json`. The work copy has no `private/` folder, so the job sets `CHINA_TRIP_PRIVATE` to the real one in `~/dev/china-trip-2026/private/`. With that variable set, a missing file fails the check instead of skipping it.
 
 Any failure stops the run before anything is pushed.
 
 ### 6. Commit and publish
 
-The job commits the new snapshot to `main` with a message like "Sheet sync 2026-12-03: 2 ideas added, Beijing dates changed", and pushes. Then it runs the same publish step as `just publish-public`, pushing the built site to `gh-pages`.
+The job commits the new snapshot to `main` as "China trip sheet sync", with a message like "Sheet sync 2026-12-03: 2 ideas added, Beijing dates changed", and pushes. Then it runs the same publish step as `just publish-public`, pushing the built site to `gh-pages`.
 
 It records the new hash only after the push succeeds. If the push fails, the next run tries again.
 
@@ -93,11 +96,12 @@ Friends' calendars live in their links and on their phones, not in this repo. So
 |---|---|
 | `scripts/sheet-sync.sh` | The runner launchd calls |
 | `scripts/sheet-sync-prompt.md` | Extra instructions for the headless Claude run, on top of `docs/google-sheet.md` |
+| `scripts/sheet_to_text.py` | Turns the .xlsx export into the text that's hashed and read |
 | `launchd/local.china-trip.sheet-sync.plist` | Template for the launchd job |
 | `~/Library/LaunchAgents/local.china-trip.sheet-sync.plist` | The installed job |
-| `~/Library/Application Support/china-trip-sync/` | The work copy, last hash, run folders |
+| `~/Library/Application Support/china-trip-sync/` | The installed runner, the work copy, last hash, and the last 30 run folders (sheet, Claude output, build log) |
 | `~/Library/Logs/china-trip-sync/sync.log` | One line per run |
-| `tests/links/` | Contract test links and their expected calendars |
+| `tests/links/` | Contract test links and their expected calendars (not built yet) |
 
 ## Day to day
 
@@ -109,6 +113,10 @@ Friends' calendars live in their links and on their phones, not in this repo. So
 | Pause it | `just pause-sheet-sync` |
 | Resume it | `just resume-sheet-sync` |
 | Remove it | `just uninstall-sheet-sync` |
+
+Install copies `scripts/sheet-sync.sh` into the job's folder, so the job never runs a half-edited script from `~/dev`. After changing the script, push it and run `just install-sheet-sync` again.
+
+Sync commits land on `origin/main`, so pull before working in `~/dev/china-trip-2026`.
 
 The job runs only while the MacBook is on and logged in. A run missed while the lid is shut happens the next time the Mac wakes.
 

@@ -116,6 +116,13 @@ def validate(trip: dict) -> None:
             fail(f"event {event['id']} has a start but no end")
         if "seg" in event and event["seg"] not in seg_ids:
             fail(f"event {event['id']} points at unknown segment {event['seg']!r}")
+        for key in ("id", "kind", "title", "short", "who", "status"):
+            if key in event and not isinstance(event[key], str):
+                fail(f"event {event['id']} field {key!r} must be text")
+        if "meta" in event and not (
+            isinstance(event["meta"], list) and all(isinstance(m, str) for m in event["meta"])
+        ):
+            fail(f"event {event['id']} field 'meta' must be a list of text")
         for key in ("tz", "endTz"):
             if key in event and not known_zone(event[key]):
                 fail(f"event {event['id']} uses unknown time zone {event[key]!r}")
