@@ -222,10 +222,11 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
   h1{font-size:28px}
   .row{grid-template-columns:36px repeat(var(--n),minmax(0,1fr))}
   .week .ev span,.week .ev i,.week .chip .long{display:none}
-  .week .chip,.week .ev b{white-space:nowrap;overflow:hidden;overflow-wrap:normal}.week .chip{flex-wrap:nowrap}.week .chip .ct{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:clip}.week .ev:not(.point) b{display:block}
-  .week .own{padding:2px 4px;margin-right:3px}.week .own .full{display:none}.week .own .ini,.week .ev .own .ini{display:inline}
-  .week .chip{font-size:11px;padding:1px 3px}
-  .week .ev{padding:2px 3px;font-size:11px}
+  .week .own{display:none}
+  .week .ev b{overflow-wrap:anywhere;hyphens:auto}
+  .week .ev.point{height:auto!important;min-height:20px;z-index:1}.week .ev:not(.point) b{display:block}
+  .week .chip{font-size:12px;padding:2px 4px}.week .chip .ct{overflow-wrap:anywhere}
+  .week .ev{padding:2px 4px;font-size:12px;line-height:1.25}
   .head .dn{font-size:15px;width:26px;height:26px}
   .cell{min-height:64px;padding:4px}
   .cell .ln,.cell .city .long{display:none}
@@ -342,7 +343,7 @@ function column(iso,H,narrow){const w=windowOf(iso),pxMin=H/60,items=[];
 function grid(dates,cls){const H=hourH(),narrow=dates.length>1&&innerWidth<600,today=deviceToday();
   const head=dates.map((d)=>{const s=segFor(d);return '<a href="#day-'+d+'" class="'+(d===today?"today":"")+'"><span class="wd">'+dfmt(d,{weekday:"short"})+'</span><span class="dn">'+dfmt(d,{day:"numeric"})+'</span><span class="ct" style="color:'+(s&&inTrip(d)?COLORS[s.id]:"var(--muted)")+'">'+(s&&inTrip(d)?esc(dates.length>1?s.abbr:s.city):"")+"</span></a>"}).join("");
   const allday=dates.map((d)=>{if(!inTrip(d))return "<div></div>";const s=!state.shown.includes("justin")?null:SEG.find((x)=>x.status==="booked"&&x.from<=d&&d<x.to);
-    let c=s?'<a class="chip stay'+(s.status==="open"?" open":"")+'" href="#day-'+d+'" data-stay="'+esc(s.id)+'" data-d="'+d+'" style="--c:'+COLORS[s.id]+'" title="'+esc(s.stay+(s.status==="open"?", not booked":""))+'"><span class="ct">'+HOUSE+esc(narrow?s.abbr:s.stay)+"</span>"+ownTag({cal:"justin"})+"</a>":"";
+    let c=s?'<a class="chip stay'+(s.status==="open"?" open":"")+'" href="#day-'+d+'" data-stay="'+esc(s.id)+'" data-d="'+d+'" style="--c:'+COLORS[s.id]+'" title="'+esc(s.stay+(s.status==="open"?", not booked":""))+'"><span class="ct">'+HOUSE+esc(s.stay)+"</span>"+ownTag({cal:"justin"})+"</a>":"";
     c+=alldayOn(d).map((e)=>'<a class="chip" href="#day-'+d+'" data-ev="'+esc(e.id)+'" data-d="'+d+'" style="--c:'+CAL[e.cal].color+'" title="'+esc(e.title)+'"><span class="ct">'+(e.house?HOUSE:"")+esc(e.title)+"</span>"+ownTag(e)+"</a>").join("");
     return "<div>"+c+"</div>"}).join("");
   let hours="";for(let h=1;h<24;h++)hours+='<span style="top:'+h*H+'px">'+String(h).padStart(2,"0")+":00</span>";
@@ -376,8 +377,10 @@ function renderDay(){const d=state.date;
   $("label").textContent=dfmt(d,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
   $("view").innerHTML='<div class="dayview">'+grid([d],"day")+'<div class="details">'+(inTrip(d)?stayCard(segFor(d),d):"")+(inTrip(d)?dayItems(d):'<div class="card"><div class="empty">Outside the trip.</div></div>')+"</div></div>";
   scrollGrid([d])}
-function renderWeek(){const mon=mondayOf(state.date),dates=[0,1,2,3,4,5,6].map((i)=>addDays(mon,i));
-  $("label").textContent=dfmt(dates[0],{day:"numeric",month:"short"})+" to "+dfmt(dates[6],{day:"numeric",month:"short"});
+function phone(){return innerWidth<600}
+function weekDates(){return phone()?[0,1,2].map((i)=>addDays(state.date,i)):[0,1,2,3,4,5,6].map((i)=>addDays(mondayOf(state.date),i))}
+function renderWeek(){const dates=weekDates(),last=dates[dates.length-1];
+  $("label").textContent=dfmt(dates[0],{day:"numeric",month:"short"})+" to "+dfmt(last,{day:"numeric",month:"short"});
   $("view").innerHTML=grid(dates,"week");scrollGrid(dates)}
 function renderTrip(){$("label").textContent="12 Dec to 7 Jan";
   const nights=(s)=>Math.round((Date.parse(s.to)-Date.parse(s.from))/864e5);
@@ -486,8 +489,8 @@ calButtons();
 $("cals").addEventListener("click",(ev)=>{const b=ev.target.closest("[data-cal]");if(!b)return;const id=b.getAttribute("data-cal");
   setShown(state.shown.includes(id)?state.shown.filter((x)=>x!==id):state.shown.concat(id));calButtons();render()});
 $("zone").addEventListener("click",(ev)=>{const b=ev.target.closest("[data-z]");if(!b)return;state.zone=b.getAttribute("data-z");try{localStorage.setItem(ZKEY,state.zone)}catch(e){}zoneButtons();render()});
-$("prev").addEventListener("click",()=>go(state.view,addDays(state.date,state.view==="week"?-7:-1)));
-$("next").addEventListener("click",()=>go(state.view,addDays(state.date,state.view==="week"?7:1)));
+$("prev").addEventListener("click",()=>step(-1));
+$("next").addEventListener("click",()=>step(1));
 $("today").addEventListener("click",()=>{const t=deviceToday();go(state.view==="trip"?"day":state.view,inTrip(t)?t:T.start)});
 function closePanel(){$("panel").hidden=$("scrim").hidden=true;state.sel=null;document.querySelectorAll(".ev.sel").forEach((x)=>x.classList.remove("sel"))}
 function openPanel(id,d){const e=EV.find((x)=>x.id===id);if(!e)return;const z=zoneFor(d);
@@ -514,7 +517,7 @@ function closeDoc(){$("viewer").hidden=true;$("viewer").innerHTML=""}
 document.addEventListener("click",(ev)=>{const b=ev.target.closest("[data-doc]");if(b){ev.preventDefault();openDoc(b.getAttribute("data-doc"),b.getAttribute("data-i"));return}
   if(ev.target.closest("#vclose"))closeDoc()});
 /* Arrow keys and horizontal swipes step through days and weeks, like the ‹ › buttons. */
-function step(n){if(state.view!=="trip")go(state.view,addDays(state.date,(state.view==="week"?7:1)*n))}
+function step(n){if(state.view!=="trip")go(state.view,addDays(state.view==="week"&&!phone()?mondayOf(state.date):state.date,(state.view==="week"?(phone()?3:7):1)*n))}
 document.addEventListener("keydown",(ev)=>{if(ev.key!=="ArrowLeft"&&ev.key!=="ArrowRight")return;if(ev.metaKey||ev.ctrlKey||ev.altKey||!$("dlg").hidden||!$("viewer").hidden||!$("panel").hidden)return;
   if(/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""))return;ev.preventDefault();step(ev.key==="ArrowLeft"?-1:1)});
 let sx=null,sy=0;$("view").addEventListener("touchstart",(ev)=>{const t=ev.touches[0];sx=ev.touches.length===1?t.clientX:null;sy=t.clientY},{passive:true});
