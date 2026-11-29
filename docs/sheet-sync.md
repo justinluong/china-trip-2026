@@ -75,6 +75,10 @@ The job commits the new snapshot to `main` as "China trip sheet sync", with a me
 
 It records the new hash only after the push succeeds. If the push fails, the next run tries again.
 
+## "Matches the sheet as of ..."
+
+Every successful check, including "no change", writes `sheet-checked.json` (check time and the snapshot it matched, Sydney time) and pushes just that file to `gh-pages`. The site itself isn't rebuilt, and no Claude runs. The app fetches the file when online, keeps it for offline use, and shows the time under "Shared Google Sheet". If the file names a newer snapshot than the app holds, it says to reload. `just publish-public` copies the latest file in, so a manual publish doesn't wipe it. A failed check leaves the old time in place, so a stale time means the job has stopped.
+
 ## Not breaking friends' links
 
 Friends' calendars live in their links and on their phones, not in this repo. So a bad code change could break every friend's calendar at once, and nobody would know until they opened the app. Three things prevent that.
