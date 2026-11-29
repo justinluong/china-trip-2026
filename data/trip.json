@@ -496,6 +496,23 @@
     "Saturday: check the Transport NSW trip planner for weekend trackwork on Thursday or Friday"
    ],
    "priv": "transfers.home-syd"
+  },
+  {
+   "id": "tx-xmn-hotel",
+   "kind": "transfer",
+   "status": "plan",
+   "title": "Getting to the hotel · Xiamen Airport → hotel",
+   "short": "To the hotel · XMN → hotel",
+   "start": "2026-12-12T18:50",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-12T20:50",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "Land 18:50 at Xiamen Gaoqi T3. Immigration, bags, then out",
+    "Hotel not booked yet. Details to come",
+    "Plan A: DiDi in Alipay to the hotel",
+    "To show a driver: 请带我去这个地址 (Please take me to this address)"
+   ]
   }
  ]
 }
