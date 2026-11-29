@@ -582,6 +582,39 @@
     "- Check out the night before, or drop the key at 07:00. Desk open 24 hours"
    ],
    "priv": "transfers.gz-can"
+  },
+  {
+   "id": "tx-ckg-hotel",
+   "kind": "transfer",
+   "status": "plan",
+   "title": "Getting to the hotel by DiDi · Chongqing Jiangbei T3 → DoubleTree",
+   "short": "DiDi · CKG T3 → DoubleTree",
+   "start": "2026-12-26T12:20",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-26T13:45",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "# Key info",
+    "- Land 12:20 at Jiangbei T3, out with bags by about 13:00",
+    "- About 30–40 min drive, at the hotel about 13:40",
+    "- Check-in from 15:00. Ask to leave bags or check in early",
+    "# Plan A · DiDi, 30–40 min",
+    "- Book in Alipay from 网约车上车点 · the ride-hailing pickup point",
+    "- To: 重庆江北希尔顿逸林酒店 · DoubleTree by Hilton Chongqing North",
+    "# Plan B · Taxi rank, 30–40 min",
+    "- Follow signs for 出租车 · Taxi outside arrivals",
+    "# Plan C · Metro, about 60 min",
+    "- Line 10 from T3, change to Line 3 for 观音桥 · Guanyinqiao",
+    "- Check the route in Alipay or Amap first",
+    "- 5–15 min walk from Guanyinqiao to the hotel",
+    "# Show the driver",
+    "> 请送我去重庆两江新区洋河一路68号协信中心B栋，希尔顿逸林酒店。 | Take me to the DoubleTree by Hilton, Building B, Sincere Center, 68 Yanghe Yi Road",
+    "# Show the front desk",
+    "> 我可以先寄存行李吗？可以提前入住吗？ | Can I leave my luggage first? Can I check in early?",
+    "# More",
+    "- Short walk to Guanyinqiao, a busy pedestrian shopping street",
+    "- Front desk: +86 23 6771 6666"
+   ]
   }
  ]
 }
