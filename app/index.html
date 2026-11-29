@@ -596,15 +596,18 @@ function closeDoc(){$("viewer").hidden=true;$("viewer").innerHTML=""}
 document.addEventListener("click",(ev)=>{const b=ev.target.closest("[data-doc]");if(b){ev.preventDefault();openDoc(b.getAttribute("data-doc"),b.getAttribute("data-i"));return}
   if(ev.target.closest("#vclose"))closeDoc()});
 /* Arrow keys and horizontal swipes step through days and weeks, like the ‹ › buttons. */
-function step(n){if(state.view!=="trip")go(state.view,addDays(state.view==="week"&&!phone()?mondayOf(state.date):state.date,(state.view==="week"?(phone()?3:7):1)*n))}
+/* Stepping keeps the vertical position (page and grid) so the hours don't jump between days. */
+let keepPos=false;
+function withPos(fn){const b=$("gridbody"),y=scrollY,t=b?b.scrollTop:0;fn();const nb=$("gridbody");if(nb)nb.scrollTop=t;scrollTo(0,y)}
+function step(n){if(state.view!=="trip"){keepPos=true;const h0=location.hash;go(state.view,addDays(state.view==="week"&&!phone()?mondayOf(state.date):state.date,(state.view==="week"?(phone()?3:7):1)*n));if(location.hash===h0)keepPos=false}}
 document.addEventListener("keydown",(ev)=>{if(ev.key!=="ArrowLeft"&&ev.key!=="ArrowRight")return;if(ev.metaKey||ev.ctrlKey||ev.altKey||!$("dlg").hidden||!$("viewer").hidden||!$("panel").hidden)return;
   if(/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""))return;ev.preventDefault();step(ev.key==="ArrowLeft"?-1:1)});
 let sx=null,sy=0;$("view").addEventListener("touchstart",(ev)=>{const t=ev.touches[0];sx=ev.touches.length===1?t.clientX:null;sy=t.clientY},{passive:true});
 $("view").addEventListener("touchend",(ev)=>{if(sx==null)return;const t=ev.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))step(dx>0?-1:1)},{passive:true});
 document.addEventListener("keydown",(ev)=>{if(ev.key!=="Escape")return;if(!$("dlg").hidden)closeCreate();else if(!$("viewer").hidden)closeDoc();else if(!$("panel").hidden)closePanel()});
-window.addEventListener("hashchange",()=>{if((location.hash||"").indexOf("cal=")>=0)takeLinkCalendar();closePanel();render();window.scrollTo(0,0)});
+window.addEventListener("hashchange",()=>{if((location.hash||"").indexOf("cal=")>=0)takeLinkCalendar();closePanel();if(keepPos){keepPos=false;withPos(render)}else{render();window.scrollTo(0,0)}});
 let rw=innerWidth;window.addEventListener("resize",()=>{if((innerWidth<600)!==(rw<600)){rw=innerWidth;render()}});
-setInterval(()=>{if(state.view!=="trip")render()},300000);
+setInterval(()=>{if(state.view!=="trip")withPos(render)},300000);
 
 takeLinkCalendar();
 $("createlbl").textContent=MINE?"Update your calendar":"Create your own calendar";
