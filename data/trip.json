@@ -149,8 +149,14 @@
    "tz": "Asia/Tokyo",
    "from": "2027-01-04",
    "to": "2027-01-07",
-   "status": "open",
-   "stay": "Tokyo hotel"
+   "status": "booked",
+   "hotel": "HOTEL LiVEMAX Shinjuku Kabukicho",
+   "zh": "ホテルリブマックス新宿歌舞伎町",
+   "addr": "2-33-3 Kabukicho, Shinjuku, Tokyo 160-0021",
+   "addrZh": "〒160-0021 東京都新宿区歌舞伎町2丁目33-3",
+   "phone": "+81 3 3207 0710",
+   "priv": "stays.tk",
+   "stay": "LiVEMAX Shinjuku"
   }
  ],
  "events": [
@@ -412,6 +418,45 @@
     "Pack gloves and a beanie, about −5 to −10 °C with wind",
     "Back in the city about 15:00"
    ]
+  },
+  {
+   "id": "fl-pek-hnd",
+   "kind": "flight",
+   "status": "booked",
+   "title": "Flight Beijing → Tokyo",
+   "short": "Beijing → Tokyo",
+   "start": "2027-01-04T08:30",
+   "tz": "Asia/Shanghai",
+   "end": "2027-01-04T12:55",
+   "endTz": "Asia/Tokyo",
+   "meta": [
+    "Beijing Capital Airport T3 (PEK, not Daxing) → Tokyo Haneda T3 (HND, not Narita)",
+    "Carry-on 10 kg total including personal item, checked 2 × 23 kg",
+    "Check-in closes 60 minutes before. Leave Wangfujing by about 05:45"
+   ],
+   "priv": "flights.pek-hnd"
+  },
+  {
+   "id": "ci-tk",
+   "kind": "checkin",
+   "status": "booked",
+   "short": "Check in · LiVEMAX Shinjuku",
+   "title": "Check in to LiVEMAX Shinjuku, Tokyo",
+   "at": "2027-01-04T15:00",
+   "tz": "Asia/Tokyo",
+   "label": "from 15:00",
+   "seg": "tk"
+  },
+  {
+   "id": "co-tk",
+   "kind": "checkout",
+   "status": "booked",
+   "short": "Check out · LiVEMAX Shinjuku",
+   "title": "Check out of LiVEMAX Shinjuku, Tokyo",
+   "at": "2027-01-07T10:00",
+   "tz": "Asia/Tokyo",
+   "label": "by 10:00",
+   "seg": "tk"
   }
  ]
 }
