@@ -831,6 +831,34 @@
     "- Flight not booked yet. Check the terminal once it is",
     "- Pay for trains with Suica in Apple Wallet"
    ]
+  },
+  {
+   "id": "tx-syd-home",
+   "kind": "transfer",
+   "status": "plan",
+   "title": "Getting home by train · Sydney International → Home",
+   "short": "Train · SYD → Home",
+   "start": "2027-01-08T10:35",
+   "tz": "Australia/Sydney",
+   "end": "2027-01-08T12:15",
+   "endTz": "Australia/Sydney",
+   "meta": [
+    "# Key info",
+    "- Land 10:35 at Sydney T1 International",
+    "- Immigration, bags and biosecurity, out by about 11:20",
+    "- Home about 12:15",
+    "# Plan A · Train, about 55 min",
+    "- T8 from International Airport station to Central",
+    "- Change to T1 or T2 for home",
+    "- Tap on with Opal or a card",
+    "# Plan B · Uber or taxi, 30–45 min",
+    "- Uber pickup in the P2 car park area. Taxi rank outside arrivals",
+    "- Easier if tired or carrying a lot",
+    "# More",
+    "- Declare any food bought in China or Japan on the incoming passenger card. Snacks count",
+    "- Check Transport NSW for trackwork"
+   ],
+   "priv": "transfers.syd-home"
   }
  ]
 }
