@@ -647,6 +647,37 @@
     "- Check out on the way out. Usual check-out is 12:00",
     "- Carry-on 8 kg, checked 20 kg"
    ]
+  },
+  {
+   "id": "tx-pvg-hotel",
+   "kind": "transfer",
+   "status": "plan",
+   "title": "Getting to the hotel by DiDi · Pudong T2 → Homeinn Shanghai",
+   "short": "DiDi · PVG T2 → Homeinn",
+   "start": "2026-12-30T15:25",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-30T17:15",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "# Key info",
+    "- Land 15:25 at Pudong T2, out with bags by about 16:05",
+    "- About 50–70 min drive, at the hotel about 17:15",
+    "- Check-in from 14:00, straight to your room",
+    "# Plan A · DiDi, 50–70 min",
+    "- Book in Alipay from 网约车上车点 · the ride-hailing pickup point",
+    "- To: 如家商旅酒店(上海外滩城隍庙店) · Homeinn Selected, Bund City God Temple",
+    "# Plan B · Taxi rank, 50–70 min",
+    "- Follow signs for 出租车 · Taxi outside arrivals. Metered and reliable",
+    "# Plan C · Metro, about 80 min",
+    "- Line 2 from 浦东国际机场 · Pudong Airport to 南京东路 · East Nanjing Road",
+    "- Change to Line 10 for 豫园 · Yuyuan Garden, then a short walk",
+    "- Check the route in Alipay or Amap first. Good at rush hour",
+    "# Show the driver",
+    "> 请送我去上海黄浦区复兴东路699号，如家商旅酒店。 | Take me to the Homeinn Selected hotel, 699 Fuxing East Road, Huangpu",
+    "# More",
+    "- Front desk: +86 21 6334 5888",
+    "- Near Yuyuan Garden and City God Temple, a walk from the Bund"
+   ]
   }
  ]
 }
