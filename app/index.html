@@ -87,6 +87,7 @@ main{padding-bottom:48px}
 .ev span{color:var(--muted);white-space:nowrap}
 .ev.point{padding-block:3px}
 .ev.point span{font-weight:400}
+.ev.transfer{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,var(--surface)) 0 6px,color-mix(in srgb,var(--c) 6%,var(--surface)) 6px 12px);border-left:3px solid var(--c)}
 .ev.open{background:transparent;border:1px dashed color-mix(in srgb,var(--c) 60%,var(--line));border-left:3px dashed var(--c);color:var(--muted)}
 .ico{width:.95em;height:.95em;vertical-align:-.1em;margin-right:.3em}
 .own{font-style:normal;font-size:10px;font-weight:600;line-height:1;padding:2px 5px;border-radius:999px;background:var(--oc);color:#fff;margin-right:5px;vertical-align:1px;display:inline-block}
@@ -115,6 +116,7 @@ main{padding-bottom:48px}
 .tag{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:1px}
 .tag.ok{background:color-mix(in srgb,#3f8f5f 18%,var(--surface));color:color-mix(in srgb,#3f8f5f 75%,var(--ink))}
 .tag.open{background:var(--accent-soft);color:var(--accent-ink)}
+.tag.plan{background:color-mix(in srgb,#4b5563 14%,var(--surface));color:color-mix(in srgb,#4b5563 80%,var(--ink))}
 ul.notes{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
 dl.rows{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:6px 0 0;font-size:14px}
 dl.rows dt{color:var(--muted)}
@@ -343,7 +345,7 @@ function timedOn(iso){const w=windowOf(iso);return EV.filter((e)=>e.s!=null&&vis
 function priv(path){if(!P||!path)return null;const [k,id]=path.split(".");return P[k]&&P[k][id]}
 function psub(e){const p=priv(e.priv);return p&&p.sub?p.sub.join(" · "):""}
 function metaHtml(e){return e.meta?'<ul class="notes">'+e.meta.map((n)=>"<li>"+esc(n)+"</li>").join("")+"</ul>":""}
-function evColor(e){return e.cal!=="justin"?CAL[e.cal].color:e.seg?COLORS[e.seg]:"var(--accent)"}
+function evColor(e){return e.kind==="transfer"?"#4b5563":e.cal!=="justin"?CAL[e.cal].color:e.seg?COLORS[e.seg]:"var(--accent)"}
 function timeText(e,z){if(e.s===e.e){const own=e.tz!==z&&offsetMin(e.tz,e.s)!==offsetMin(z,e.s);return hhmm(e.s,z)+(own?" ("+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+")":"")}
   let t=hhmm(e.s,z)+"–"+hhmm(e.e,z);const a=offsetMin(e.tz,e.s)!==offsetMin(z,e.s),b=offsetMin(e.endTz||e.tz,e.e)!==offsetMin(z,e.e);
   if(a||b)t+=" ("+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+" to "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.endTz||e.tz]+")";return t}
@@ -404,7 +406,7 @@ function itemHtml(e,z){if(e.kind==="allday")return '<div class="item"><div class
   if(e.kind==="idea")return '<div class="item idea" id="item-'+esc(e.id)+'"><div class="t">'+hhmm(e.s,z)+"<small>to "+hhmm(e.e,z)+'<br>placeholder</small></div><div><div class="what">'+esc(e.title)+'<span class="tag idea">Idea · not locked in</span></div>'+srcLine(e)+'<div class="meta">No time set in the sheet. The time shown is a suggestion.</div>'+metaHtml(e)+"</div></div>";
     const t=hhmm(e.s,z),sub=e.s===e.e?(e.label||""):"to "+hhmm(e.e,z);
     const tt=timeText(e,z),own=tt.indexOf("(")>=0?tt.slice(tt.indexOf("(")):"";
-    return '<div class="item" id="item-'+esc(e.id)+'"><div class="t">'+t+"<small>"+esc(sub)+'</small></div><div><div class="what">'+esc(e.title)+(e.status==="open"?'<span class="tag open">Not booked</span>':e.cal!=="justin"?"":'<span class="tag ok">Booked</span>')+'</div>'+srcLine(e)+(psub(e)?'<div class="psub">'+esc(psub(e))+"</div>":"")+
+    return '<div class="item" id="item-'+esc(e.id)+'"><div class="t">'+t+"<small>"+esc(sub)+'</small></div><div><div class="what">'+esc(e.title)+(e.status==="open"?'<span class="tag open">Not booked</span>':e.status==="plan"?'<span class="tag plan">Plan</span>':e.cal!=="justin"?"":'<span class="tag ok">Booked</span>')+'</div>'+srcLine(e)+(psub(e)?'<div class="psub">'+esc(psub(e))+"</div>":"")+
       (e.s!==e.e?'<div class="meta">Departs '+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+" time · Arrives "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.endTz||e.tz]+" time</div>":(own?'<div class="meta">'+esc(own.slice(1,-1))+" time</div>":""))+metaHtml(e)+privHtml(e.priv)+"</div></div>"}
 function dayItems(iso){const z=zoneFor(iso);let h="";
   alldayOn(iso).forEach((e)=>{h+=itemHtml(e,z)});

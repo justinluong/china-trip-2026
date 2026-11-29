@@ -171,6 +171,9 @@
    "end": "2026-12-12T18:50",
    "endTz": "Asia/Shanghai",
    "meta": [
+    "Departs 12:35 Sydney time (09:35 China time)",
+    "Arrives 18:50 China time (21:50 Sydney time)",
+    "China is 3 hours behind Sydney in December. Set your watch on the plane",
     "Sydney Airport T1 → Xiamen Gaoqi Airport T3",
     "Meal included",
     "Carry-on 8 kg, checked 23 kg",
@@ -475,6 +478,25 @@
     "17h40m door to door"
    ],
    "priv": "flights.nrt-syd"
+  },
+  {
+   "id": "tx-home-syd",
+   "kind": "transfer",
+   "status": "plan",
+   "title": "Getting to the airport · Home → Sydney International",
+   "short": "To the airport · Home → SYD",
+   "start": "2026-12-12T08:30",
+   "tz": "Australia/Sydney",
+   "end": "2026-12-12T09:35",
+   "endTz": "Australia/Sydney",
+   "meta": [
+    "Arrive at T1 International by 09:35, 3 hours before the 12:35 flight",
+    "Plan A: train to Central, change to the T8 Airport & South line to International Airport station. About 55 minutes. Tap on with Opal or a card. About A$20 with the airport station fee",
+    "Plan B: Uber or taxi, 30–45 minutes, about A$60–80. Use it if there's trackwork or you're running late. Leave by 08:45",
+    "Saturday: check the Transport NSW trip planner for weekend trackwork on Thursday or Friday",
+    "International check-in closes about 60 minutes before departure (11:35)"
+   ],
+   "priv": "transfers.home-syd"
   }
  ]
 }
