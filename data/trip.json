@@ -172,12 +172,10 @@
    "endTz": "Asia/Shanghai",
    "meta": [
     "# Key info",
-    "- Departs 12:35 Sydney / 09:35 China",
-    "- Arrives 18:50 China / 21:50 Sydney",
     "- Sydney T1 → Xiamen Gaoqi T3",
-    "- Be at the airport by 09:35, 3 hours before",
+    "- At the airport by 09:35",
+    "- Set your watch 3 hours back on the plane",
     "# More",
-    "- China is 3 hours behind Sydney in December. Set your watch on the plane",
     "- Meal included",
     "- Carry-on 8 kg, checked 23 kg"
    ],
@@ -261,12 +259,9 @@
    "endTz": "Asia/Shanghai",
    "meta": [
     "# Key info",
-    "- Departs 09:55, arrives 12:20",
     "- Guangzhou Baiyun T3 → Chongqing Jiangbei T3",
-    "- Carry-on only 5 kg",
+    "- Carry-on only 5 kg, checked 20 kg",
     "# More",
-    "- Carry-on 5 kg is less than the other flights",
-    "- Checked 20 kg",
     "- Power banks need a clear 3C mark"
    ],
    "priv": "flights.can-ckg"
@@ -327,8 +322,7 @@
    "endTz": "Asia/Shanghai",
    "meta": [
     "# Key info",
-    "- Departs 12:55, arrives 15:25",
-    "- Chengdu Shuangliu T1 (CTU, not Tianfu)",
+    "- Chengdu Shuangliu T1 (not Tianfu)",
     "- Shanghai Pudong T2 (not Hongqiao)",
     "# More",
     "- Carry-on 8 kg, checked 20 kg"
@@ -369,12 +363,9 @@
    "endTz": "Asia/Shanghai",
    "meta": [
     "# Key info",
-    "- 18:00 to 20:00",
-    "- Da Dong Roast Duck, 5/F Jinbao Place, 88 Jinbao Street, Dongcheng",
-    "- About 15–20 minutes' walk from the Atour",
-    "# When you arrive",
-    "- Ask for a private room",
-    "- Ask for the English menu",
+    "- Da Dong, 5/F Jinbao Place, 88 Jinbao Street, Dongcheng",
+    "- 15–20 min walk from the Atour",
+    "- Ask for a private room and the English menu",
     "# More",
     "- Book about 2 weeks ahead"
    ]
@@ -413,15 +404,12 @@
    "endTz": "Asia/Shanghai",
    "meta": [
     "# Key info",
-    "- Departs 10:10, arrives 14:40",
-    "- Shanghai Hongqiao → Beijing South",
-    "- Leave the Homeinn by about 08:55",
-    "- Passport is the ticket at the gate",
-    "# Getting to the station",
-    "- Metro Line 10 to Hongqiao Railway Station",
-    "- About 50 minutes",
+    "- Shanghai Hongqiao → Beijing South, first class",
+    "- Leave the Homeinn by 08:55",
+    "- Passport is the ticket",
+    "# Metro Line 10, about 50 min",
+    "- To Hongqiao Railway Station",
     "# More",
-    "- High-speed, first class",
     "- Sales open 05:00 on 19 Dec"
    ],
    "priv": "trains.sh-bj"
@@ -438,15 +426,12 @@
    "endTz": "Asia/Shanghai",
    "meta": [
     "# Key info",
-    "- Pickup 07:30 at the Atour",
-    "- Back in the city about 15:00",
+    "- Private car from the Atour, 1.5 hours each way",
     "- Bring your passport. Entry is real-name",
-    "# Plan",
-    "- Private car, about 1.5 hours each way",
-    "- Round-trip enclosed cable car to Tower 14",
+    "- Gloves and a beanie, −5 to −10 °C with wind",
     "# More",
-    "- About −5 to −10 °C with wind",
-    "- Pack gloves and a beanie"
+    "- Enclosed cable car both ways to Tower 14",
+    "- Back in the city about 15:00"
    ]
   },
   {
@@ -461,13 +446,12 @@
    "endTz": "Asia/Tokyo",
    "meta": [
     "# Key info",
-    "- Departs 08:30 China, arrives 12:55 Tokyo",
-    "- Beijing Capital T3 (PEK, not Daxing)",
-    "- Tokyo Haneda T3 (HND, not Narita)",
-    "- Leave Wangfujing by about 05:45",
+    "- Beijing Capital T3 (not Daxing)",
+    "- Tokyo Haneda T3 (not Narita)",
+    "- Leave Wangfujing by 05:45",
     "# More",
     "- Check-in closes 60 minutes before",
-    "- Carry-on 10 kg total, including personal item",
+    "- Carry-on 10 kg including personal item",
     "- Checked 2 × 23 kg"
    ],
    "priv": "flights.pek-hnd"
@@ -506,17 +490,12 @@
    "endTz": "Australia/Sydney",
    "meta": [
     "# Key info",
-    "- Departs 14:55 Tokyo, arrives 10:35 Sydney next day",
-    "- Tokyo Narita T1 (NRT, not Haneda)",
+    "- Tokyo Narita T1 (not Haneda)",
     "- Leave Shinjuku about 11:30 on the Narita Express",
-    "# Route",
-    "- Narita T1 → Xiamen Gaoqi T3",
     "- 3h35m connection in Xiamen",
-    "- Xiamen → Sydney T1",
     "# More",
-    "- One ticket, bag checked through",
+    "- One ticket, bag checked through to Sydney T1",
     "- Checked 23 kg",
-    "- Narita is about 90 minutes from Shinjuku",
     "- 17h40m door to door"
    ],
    "priv": "flights.nrt-syd"
@@ -534,19 +513,18 @@
    "meta": [
     "# Key info",
     "- Leave home 08:30",
-    "- At T1 International by 09:35",
-    "- Check-in closes 11:35, departs 12:35",
-    "# Plan A · Train, about 55 minutes",
+    "- At T1 International 09:35",
+    "- Check-in closes 11:35",
+    "# Plan A · Train, about 55 min",
     "- Train to Central",
     "- Change to the T8 Airport & South line",
     "- Get off at International Airport station",
-    "- Tap on with Opal or a card",
-    "# Plan B · Uber or taxi, 30–45 minutes",
-    "- Use it if there's trackwork or you're running late",
+    "# Plan B · Uber or taxi, 30–45 min",
+    "- If there's trackwork or you're running late",
     "- Leave by 08:45",
     "# More",
-    "- It's a Saturday",
-    "- On Thursday or Friday, check the Transport NSW trip planner for weekend trackwork"
+    "- Saturday. Check the Transport NSW trip planner for trackwork on Thu or Fri",
+    "- Tap on with Opal or a card"
    ],
    "priv": "transfers.home-syd"
   },
@@ -567,11 +545,8 @@
     "- Hotel not booked yet",
     "# Plan A · DiDi",
     "- Book in Alipay to the hotel",
-    "# To show a driver",
-    "- 请带我去这个地址",
-    "- Please take me to this address",
-    "# More",
-    "- Hotel details to come"
+    "# Show the driver",
+    "> 请带我去这个地址 | Please take me to this address"
    ]
   },
   {
@@ -587,31 +562,24 @@
    "meta": [
     "# Key info",
     "- Leave the hotel 07:00",
-    "- At Baiyun T3 by about 07:55, 2 hours before",
-    "- Check-in closes 09:10, departs 09:55",
-    "- Book the DiDi the night before",
-    "# Plan A · DiDi, 45–60 minutes",
-    "- Book in Alipay, scheduled for 07:00",
-    "- From: 全季酒店(广州天河体育中心店)",
-    "- To: 广州白云国际机场 T3",
-    "- About 35 km",
-    "# Plan B · Taxi from the front desk",
-    "- Show the desk: 请帮我叫一辆出租车，明天早上7:00去广州白云国际机场3号航站楼。",
-    "- Please call me a taxi for 7:00 tomorrow morning to Baiyun Airport Terminal 3",
-    "# Plan C · Metro, about 75 minutes",
+    "- At Baiyun T3 by 07:55",
+    "- Check-in closes 09:10",
+    "# Plan A · DiDi, 45–60 min",
+    "- Book in Alipay the night before, for 07:00",
+    "- From: 全季酒店(广州天河体育中心店) · JI Hotel, Tianhe Sports Center",
+    "- To: 广州白云国际机场 T3 · Baiyun Airport T3",
+    "# Plan B · Taxi, show the front desk",
+    "> 请帮我叫一辆出租车，明天早上7:00去广州白云国际机场3号航站楼。 | Please call me a taxi for 7:00 tomorrow morning to Baiyun Airport Terminal 3",
+    "# Plan C · Metro, about 75 min",
     "- Leave by 06:30. Line 3 opens 06:00",
-    "- Ask the desk for the nearest Line 3 station (likely 林和西 Linhexi)",
-    "- Line 3 to 机场北 Airport North (T2)",
-    "- Free shuttle bus from T2 to T3",
-    "- T3 has no metro station",
-    "# To show a driver",
-    "- 请送我去广州白云国际机场3号航站楼，国内出发。",
-    "- Baiyun Airport Terminal 3, domestic departures, please",
+    "- Line 3 from the nearest stop (likely 林和西 Linhexi) to 机场北 Airport North (T2)",
+    "- Free shuttle bus T2 → T3",
+    "# Show the driver",
+    "> 请送我去广州白云国际机场3号航站楼，国内出发。 | Take me to Baiyun Airport Terminal 3, domestic departures",
     "# More",
-    "- Carry-on is only 5 kg on this fare",
+    "- Carry-on only 5 kg on this fare",
     "- Power banks need a 3C mark",
-    "- Check out the night before, or drop the key at 07:00",
-    "- The desk is open 24 hours"
+    "- Check out the night before, or drop the key at 07:00. Desk open 24 hours"
    ],
    "priv": "transfers.gz-can"
   }
