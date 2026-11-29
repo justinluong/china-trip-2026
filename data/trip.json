@@ -491,8 +491,8 @@
    "endTz": "Australia/Sydney",
    "meta": [
     "08:30 leave home · 09:35 at T1 International · 11:35 check-in closes · 12:35 departs",
-    "Plan A: train to Central, change to the T8 Airport & South line to International Airport station. About 55 minutes. Tap on with Opal or a card. About A$20 with the airport station fee",
-    "Plan B: Uber or taxi, 30–45 minutes, about A$60–80. Use it if there's trackwork or you're running late. Leave by 08:45",
+    "Plan A: train to Central, change to the T8 Airport & South line to International Airport station. About 55 minutes. Tap on with Opal or a card",
+    "Plan B: Uber or taxi, 30–45 minutes. Use it if there's trackwork or you're running late. Leave by 08:45",
     "Saturday: check the Transport NSW trip planner for weekend trackwork on Thursday or Friday"
    ],
    "priv": "transfers.home-syd"
@@ -513,6 +513,26 @@
     "Plan A: DiDi in Alipay to the hotel",
     "To show a driver: 请带我去这个地址 (Please take me to this address)"
    ]
+  },
+  {
+   "id": "tx-gz-can",
+   "kind": "transfer",
+   "status": "plan",
+   "title": "Getting to the flight · JI Hotel Guangzhou → Baiyun T3",
+   "short": "To the flight · JI Hotel → CAN T3",
+   "start": "2026-12-26T07:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-26T09:55",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "07:00 leave hotel · ~07:55 at T3, 2 hours before · 09:10 check-in closes · 09:55 departs",
+    "Plan A: DiDi in Alipay. Book a scheduled ride the night before for 07:00, from 全季酒店(广州天河体育中心店) to 广州白云国际机场 T3. About 35 km, 45–60 minutes",
+    "Plan B: taxi from the front desk. Show them: 请帮我叫一辆出租车，明天早上7:00去广州白云国际机场3号航站楼。(Please call me a taxi for 7:00 tomorrow morning to Baiyun Airport Terminal 3.)",
+    "Plan C: metro, about 75 minutes. Leave by 06:30. Ask the desk for the nearest Line 3 station (likely 林和西 Linhexi). Line 3 to 机场北 Airport North (T2), then the free shuttle bus to T3. T3 has no metro station. Line 3 opens 06:00",
+    "To the driver: 请送我去广州白云国际机场3号航站楼，国内出发。(Baiyun Airport Terminal 3, domestic departures, please.)",
+    "Carry-on is only 5 kg on this fare. Power banks need a 3C mark. Check out the night before or drop the key at 07:00; the desk is 24 hours"
+   ],
+   "priv": "transfers.gz-can"
   }
  ]
 }
