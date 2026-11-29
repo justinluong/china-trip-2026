@@ -481,9 +481,9 @@
   {
    "id": "fl-nrt-syd",
    "kind": "flight",
-   "status": "open",
-   "title": "TO BE BOOKED · Flight Tokyo → Sydney, via Xiamen",
-   "short": "TO BE BOOKED · Tokyo → Sydney",
+   "status": "booked",
+   "title": "Flight Tokyo → Sydney, via Xiamen",
+   "short": "Tokyo → Sydney",
    "start": "2027-01-07T14:55",
    "tz": "Asia/Tokyo",
    "end": "2027-01-08T10:35",
@@ -492,11 +492,11 @@
     "# Key info",
     "- Tokyo Narita T1 (not Haneda)",
     "- Leave Shinjuku about 11:30 on the Narita Express",
-    "- 3h35m connection in Xiamen",
+    "- 3h35m connection at Xiamen Gaoqi T3, stay airside",
     "# More",
-    "- One ticket, bag checked through to Sydney T1",
-    "- Checked 23 kg",
-    "- 17h40m door to door"
+    "- One ticket, bag checked through to Sydney T1. No recheck",
+    "- Carry-on 8 kg, checked 1 × 23 kg",
+    "- Follow 国际中转 · International Transfer signs in Xiamen"
    ],
    "priv": "flights.nrt-syd"
   },
@@ -828,7 +828,7 @@
     "> 成田エクスプレスの乗り場はどこですか？ | Where is the Narita Express platform?",
     "# More",
     "- Front desk 08:00–23:00. Collect bags before 11:15",
-    "- Flight not booked yet. Check the terminal once it is",
+    "- Flight departs Narita T1. Airline suggests arriving 3 hours before",
     "- Pay for trains with Suica in Apple Wallet"
    ]
   },
