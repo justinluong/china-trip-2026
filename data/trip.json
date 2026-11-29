@@ -330,6 +330,23 @@
    "tz": "Asia/Shanghai",
    "label": "by 12:00",
    "seg": "sh"
+  },
+  {
+   "id": "act-bj-duck",
+   "kind": "activity",
+   "status": "open",
+   "title": "TO BE BOOKED · Peking duck dinner at Da Dong, Beijing",
+   "short": "TO BE BOOKED · Duck dinner, Da Dong",
+   "start": "2027-01-02T18:00",
+   "tz": "Asia/Shanghai",
+   "end": "2027-01-02T20:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "Da Dong Roast Duck, 5/F Jinbao Place, 88 Jinbao Street, Dongcheng",
+    "About 15–20 minutes' walk from Wangfujing",
+    "Group of 8. Ask for a private room and the English menu",
+    "Book about 2 weeks ahead"
+   ]
   }
  ]
 }
