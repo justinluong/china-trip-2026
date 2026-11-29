@@ -59,7 +59,9 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);bo
 a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 main{padding-bottom:48px}
 /* time grid */
-.cal{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.cal{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:clip}
+.stick{background:var(--surface)}
+@media (max-width:999px){.stick{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;box-shadow:0 1px 0 var(--line)}}
 .row{display:grid;grid-template-columns:48px repeat(var(--n),minmax(0,1fr))}
 .head{border-bottom:1px solid var(--line)}
 .head a{display:flex;flex-direction:column;align-items:center;padding:6px 2px;color:var(--ink);text-decoration:none;border-left:1px solid var(--line);gap:1px}
@@ -135,7 +137,7 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
   #view>*{flex-shrink:0}
   #view>.cal,#view>.dayview{flex:1 1 0;min-height:0}
   .cal{display:flex;flex-direction:column}
-  .cal>.row{flex:none}
+  .cal>.row,.cal>.stick{flex:none}
   .cal>.body{flex:1 1 0;min-height:0;overflow-y:auto}
   .dayview{grid-template-rows:minmax(0,1fr);align-items:stretch}
   .dayview>.cal{min-height:0}
@@ -382,7 +384,7 @@ function grid(dates,cls){const H=hourH(),narrow=dates.length>1&&innerWidth<600,t
     c+=alldayOn(d).map((e)=>'<a class="chip" href="#day-'+d+'" data-ev="'+esc(e.id)+'" data-d="'+d+'" style="--c:'+CAL[e.cal].color+'" title="'+esc(e.title)+'"><span class="ct">'+(e.house?HOUSE:"")+esc(e.title)+"</span>"+ownTag(e)+"</a>").join("");
     return "<div>"+c+"</div>"}).join("");
   let hours="";for(let h=1;h<24;h++)hours+='<span style="top:'+h*H+'px">'+String(h).padStart(2,"0")+":00</span>";
-  return '<div class="cal '+cls+'" style="--n:'+dates.length+';--h:'+H+'px"><div class="row head"><div></div>'+head+'</div>'+'<div class="row allday"><div class="lbl">All day</div>'+allday+'</div>'+'<div class="body" id="gridbody"><div class="row"><div class="hours">'+hours+"</div>"+dates.map((d)=>column(d,H,narrow)).join("")+"</div></div></div>"}
+  return '<div class="cal '+cls+'" style="--n:'+dates.length+';--h:'+H+'px"><div class="stick"><div class="row head"><div></div>'+head+'</div>'+'<div class="row allday"><div class="lbl">All day</div>'+allday+'</div></div>'+'<div class="body" id="gridbody"><div class="row"><div class="hours">'+hours+"</div>"+dates.map((d)=>column(d,H,narrow)).join("")+"</div></div></div>"}
 function scrollGrid(dates){const b=$("gridbody");if(!b)return;const H=hourH();let first=7;
   dates.forEach((d)=>{const w=windowOf(d);timedOn(d).forEach((e)=>{const m=(Math.max(e.s,w.ws)-w.ws)/36e5;first=Math.min(first,Math.max(0,Math.floor(m)-1))})});
   const now=Date.now(),w0=windowOf(dates[0]);if(dates.length===1&&now>=w0.ws&&now<w0.we)first=Math.max(0,(now-w0.ws)/36e5-2);
