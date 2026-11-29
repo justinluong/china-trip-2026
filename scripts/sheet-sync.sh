@@ -112,10 +112,11 @@ claude -p "$PROMPT" \
   --model sonnet --max-budget-usd 1 \
   --output-format json --json-schema "$SCHEMA" > "$RUN/claude.json" 2> "$RUN/claude.err" &
 CPID=$!
-( sleep 900; kill "$CPID" 2>/dev/null ) &
+# Detached from stdout so a finished run doesn't wait 15 min for the timer (just run-sheet-sync pipes into tail).
+( sleep 900; kill "$CPID" 2>/dev/null ) > /dev/null 2>&1 &
 WPID=$!
 wait "$CPID"; RC=$?
-kill "$WPID" 2>/dev/null
+pkill -P "$WPID" 2>/dev/null; kill "$WPID" 2>/dev/null
 
 CHANGED=$(plutil -extract structured_output.changed raw -o - "$RUN/claude.json" 2>/dev/null || true)
 SUMMARY=$(plutil -extract structured_output.summary raw -o - "$RUN/claude.json" 2>/dev/null | head -1 | cut -c1-100)
