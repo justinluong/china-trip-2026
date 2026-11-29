@@ -909,6 +909,28 @@
     "- 1–2pm is open training if you want to keep rolling",
     "- NYE is free either way"
    ]
+  },
+  {
+   "id": "act-sh-nye",
+   "kind": "activity",
+   "status": "plan",
+   "title": "NYE clubbing, Shanghai",
+   "short": "NYE clubbing",
+   "start": "2026-12-31T21:00",
+   "tz": "Asia/Shanghai",
+   "end": "2027-01-01T03:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "# Key info",
+    "- 21:00 to 03:00",
+    "- Venue not picked yet",
+    "# Getting home",
+    "- DiDi in Alipay. Expect a wait around midnight and closing",
+    "# Show the driver",
+    "> 请送我去上海黄浦区复兴东路699号，如家商旅酒店。 | Take me to the Homeinn Selected hotel, 699 Fuxing East Road, Huangpu",
+    "# More",
+    "- Carry your passport. Clubs and bars can ask for ID"
+   ]
   }
  ]
 }
