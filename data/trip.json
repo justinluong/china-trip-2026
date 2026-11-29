@@ -483,18 +483,17 @@
    "id": "tx-home-syd",
    "kind": "transfer",
    "status": "plan",
-   "title": "Getting to the airport · Home → Sydney International",
-   "short": "To the airport · Home → SYD",
+   "title": "Getting to the flight · Home → Sydney International",
+   "short": "To the flight · Home → SYD",
    "start": "2026-12-12T08:30",
    "tz": "Australia/Sydney",
-   "end": "2026-12-12T09:35",
+   "end": "2026-12-12T12:35",
    "endTz": "Australia/Sydney",
    "meta": [
-    "Arrive at T1 International by 09:35, 3 hours before the 12:35 flight",
+    "08:30 leave home · 09:35 at T1 International · 11:35 check-in closes · 12:35 departs",
     "Plan A: train to Central, change to the T8 Airport & South line to International Airport station. About 55 minutes. Tap on with Opal or a card. About A$20 with the airport station fee",
     "Plan B: Uber or taxi, 30–45 minutes, about A$60–80. Use it if there's trackwork or you're running late. Leave by 08:45",
-    "Saturday: check the Transport NSW trip planner for weekend trackwork on Thursday or Friday",
-    "International check-in closes about 60 minutes before departure (11:35)"
+    "Saturday: check the Transport NSW trip planner for weekend trackwork on Thursday or Friday"
    ],
    "priv": "transfers.home-syd"
   }

@@ -86,6 +86,7 @@ main{padding-bottom:48px}
 .body::-webkit-scrollbar{display:none}
 .ev span{color:var(--muted);white-space:nowrap}
 .ev.point{padding-block:3px}
+.ev .zl{display:block}.ev .zl em{display:block;font-style:normal;font-weight:600;color:var(--ink);margin-top:2px}
 .ev.point span{font-weight:400}
 .ev.transfer{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,var(--surface)) 0 6px,color-mix(in srgb,var(--c) 6%,var(--surface)) 6px 12px);border-left:3px solid var(--c)}
 .ev.open{background:transparent;border:1px dashed color-mix(in srgb,var(--c) 60%,var(--line));border-left:3px dashed var(--c);color:var(--muted)}
@@ -369,13 +370,18 @@ function layout(items){items.sort((a,b)=>a.top-b.top);let cluster=[],end=-1;cons
   function flush(){const lanes=[];cluster.forEach((it)=>{let i=lanes.findIndex((b)=>b<=it.top);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=it.bot;it.lane=i});
     cluster.forEach((it)=>{it.lanes=lanes.length;out.push(it)});cluster=[]}
   items.forEach((it)=>{if(it.top>=end&&cluster.length)flush();cluster.push(it);end=Math.max(end,it.bot)});if(cluster.length)flush();return out}
+/* A flight that changes time zone shows each end's local times on the block: city, then times, for both cities. */
+function zoneLines(e,tip){if(e.kind!=="flight"||!e.endTz||e.endTz===e.tz)return '<span>'+esc(tip)+'</span>';
+  const ends=e.short.replace(/^.*·\s*/,"").split(" → "),from=ends[0]||"",to=ends[ends.length-1]||"";
+  const line=(city,z)=>'<span class="zl"><em>'+esc(city)+'</em>'+hhmm(e.s,z)+"–"+hhmm(e.e,z)+"</span>";
+  return line(from,e.tz)+line(to,e.endTz)}
 function column(iso,H,narrow){const w=windowOf(iso),pxMin=H/60,items=[];
   timedOn(iso).forEach((e)=>{const s=Math.max(e.s,w.ws),en=Math.min(e.e,w.we),top=(s-w.ws)/6e4*pxMin;
     const h=Math.max((en-s)/6e4*pxMin,narrow?20:40);items.push({e,top,bot:top+h,h})});
   let html=layout(items).map((it)=>{const e=it.e,wd=100/it.lanes;
     const label=(e.kind==="flight"?"✈ ":e.kind==="idea"?"Idea · ":"")+e.short,ps=psub(e);
     const tip=e.s===e.e?hhmm(e.s,w.z):hhmm(e.s,w.z)+"–"+hhmm(e.e,w.z);
-    const hi=(e.seg||e.house)?HOUSE:"",ot=ownTag(e),point=e.s===e.e||it.h<34,inner=point?'<b>'+hi+esc(label)+' <span>'+esc(tip)+'</span></b>'+ot:'<b>'+hi+esc(label)+'</b>'+(ps?'<i>'+esc(ps)+'</i>':'')+ot+'<span>'+esc(tip)+'</span>';
+    const hi=(e.seg||e.house)?HOUSE:"",ot=ownTag(e),point=e.s===e.e||it.h<34,inner=point?'<b>'+hi+esc(label)+' <span>'+esc(tip)+'</span></b>'+ot:'<b>'+hi+esc(label)+'</b>'+(ps?'<i>'+esc(ps)+'</i>':'')+ot+zoneLines(e,tip);
     return '<a class="ev '+esc(e.kind)+(e.status==="open"?" open":"")+(e.cal!=="justin"?" other":"")+(point?" point":"")+(state.sel===e.id?" sel":"")+'" href="#day-'+iso+'" data-ev="'+esc(e.id)+'" data-d="'+iso+'" style="--c:'+evColor(e)+';top:'+it.top+'px;height:'+it.h+'px;left:calc('+(it.lane*wd)+'% + 2px);width:calc('+wd+'% - 4px)" title="'+esc(e.title+", "+tip)+'">'+inner+'</a>'}).join("");
   const now=Date.now();if(now>=w.ws&&now<w.we)html+='<div class="nowline" style="top:'+((now-w.ws)/6e4*pxMin)+'px"></div>';
   return '<div class="col'+(inTrip(iso)?"":" out")+'">'+html+"</div>"}
