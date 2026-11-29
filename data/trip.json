@@ -738,6 +738,35 @@
     "- Front desk: +86 10 6513 3333",
     "- Breakfast included on 3 and 4 Jan"
    ]
+  },
+  {
+   "id": "tx-bj-pek",
+   "kind": "transfer",
+   "status": "plan",
+   "title": "Getting to the flight by DiDi · Atour Wangfujing → Capital T3",
+   "short": "DiDi · Atour → PEK T3 flight",
+   "start": "2027-01-04T05:45",
+   "tz": "Asia/Shanghai",
+   "end": "2027-01-04T08:30",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "# Key info",
+    "- Wake 05:15, leave 05:45, at Capital T3 by about 06:25",
+    "- Capital (PEK), not Daxing (PKX)",
+    "- Check-in closes 07:30. Leave time for exit immigration",
+    "# Plan A · DiDi, 35–40 min",
+    "- Book a scheduled ride in Alipay the night before, for 05:45",
+    "- From: 北京天安门王府井步行街亚朵酒店 · Atour Hotel Wangfujing",
+    "- To: 北京首都国际机场 T3 · Capital Airport T3, international departures",
+    "# Plan B · Taxi from the front desk",
+    "> 请帮我叫一辆出租车，明天早上5:45去首都机场3号航站楼。 | Please call me a taxi for 5:45 tomorrow morning to Capital Airport Terminal 3",
+    "# Show the driver",
+    "> 请送我去首都国际机场3号航站楼，国际出发，不是大兴机场。 | Take me to Capital Airport Terminal 3, international departures, not Daxing Airport",
+    "# More",
+    "- Check out the night before, or drop the key at 05:45. Desk open 24 hours",
+    "- Breakfast at the airport or the meal on the flight",
+    "- Last day of the New Year holiday, the airport may be busy"
+   ]
   }
  ]
 }
