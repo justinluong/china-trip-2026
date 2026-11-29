@@ -171,13 +171,15 @@
    "end": "2026-12-12T18:50",
    "endTz": "Asia/Shanghai",
    "meta": [
-    "Departs 12:35 Sydney time (09:35 China time)",
-    "Arrives 18:50 China time (21:50 Sydney time)",
-    "China is 3 hours behind Sydney in December. Set your watch on the plane",
-    "Sydney Airport T1 → Xiamen Gaoqi Airport T3",
-    "Meal included",
-    "Carry-on 8 kg, checked 23 kg",
-    "Be at the airport 3 hours before"
+    "# Key info",
+    "- Departs 12:35 Sydney / 09:35 China",
+    "- Arrives 18:50 China / 21:50 Sydney",
+    "- Sydney T1 → Xiamen Gaoqi T3",
+    "- Be at the airport by 09:35, 3 hours before",
+    "# More",
+    "- China is 3 hours behind Sydney in December. Set your watch on the plane",
+    "- Meal included",
+    "- Carry-on 8 kg, checked 23 kg"
    ],
    "priv": "flights.syd-xmn"
   },
@@ -258,9 +260,14 @@
    "end": "2026-12-26T12:20",
    "endTz": "Asia/Shanghai",
    "meta": [
-    "Guangzhou Baiyun Airport T3 → Chongqing Jiangbei Airport T3",
-    "Carry-on 5 kg, less than the other flights. Checked 20 kg",
-    "Power banks need a clear 3C mark"
+    "# Key info",
+    "- Departs 09:55, arrives 12:20",
+    "- Guangzhou Baiyun T3 → Chongqing Jiangbei T3",
+    "- Carry-on only 5 kg",
+    "# More",
+    "- Carry-on 5 kg is less than the other flights",
+    "- Checked 20 kg",
+    "- Power banks need a clear 3C mark"
    ],
    "priv": "flights.can-ckg"
   },
@@ -319,8 +326,12 @@
    "end": "2026-12-30T15:25",
    "endTz": "Asia/Shanghai",
    "meta": [
-    "Chengdu Shuangliu Airport T1 (CTU, not Tianfu) → Shanghai Pudong Airport T2 (not Hongqiao)",
-    "Carry-on 8 kg, checked 20 kg"
+    "# Key info",
+    "- Departs 12:55, arrives 15:25",
+    "- Chengdu Shuangliu T1 (CTU, not Tianfu)",
+    "- Shanghai Pudong T2 (not Hongqiao)",
+    "# More",
+    "- Carry-on 8 kg, checked 20 kg"
    ],
    "priv": "flights.ctu-pvg"
   },
@@ -357,11 +368,15 @@
    "end": "2027-01-02T20:00",
    "endTz": "Asia/Shanghai",
    "meta": [
-    "Da Dong Roast Duck, 5/F Jinbao Place, 88 Jinbao Street, Dongcheng",
-    "About 15–20 minutes' walk from the Atour",
-    "Ask for a private room and the English menu",
-    "About ¥300–450 a head plus 10% service",
-    "Book about 2 weeks ahead"
+    "# Key info",
+    "- 18:00 to 20:00",
+    "- Da Dong Roast Duck, 5/F Jinbao Place, 88 Jinbao Street, Dongcheng",
+    "- About 15–20 minutes' walk from the Atour",
+    "# When you arrive",
+    "- Ask for a private room",
+    "- Ask for the English menu",
+    "# More",
+    "- Book about 2 weeks ahead"
    ]
   },
   {
@@ -397,10 +412,17 @@
    "end": "2027-01-02T14:40",
    "endTz": "Asia/Shanghai",
    "meta": [
-    "Shanghai Hongqiao → Beijing South, high-speed, first class",
-    "Leave the Homeinn by about 08:55. Metro Line 10 to Hongqiao Railway Station, about 50 minutes",
-    "Passport is the ticket at the gate",
-    "Sales open 05:00 on 19 Dec"
+    "# Key info",
+    "- Departs 10:10, arrives 14:40",
+    "- Shanghai Hongqiao → Beijing South",
+    "- Leave the Homeinn by about 08:55",
+    "- Passport is the ticket at the gate",
+    "# Getting to the station",
+    "- Metro Line 10 to Hongqiao Railway Station",
+    "- About 50 minutes",
+    "# More",
+    "- High-speed, first class",
+    "- Sales open 05:00 on 19 Dec"
    ],
    "priv": "trains.sh-bj"
   },
@@ -415,11 +437,16 @@
    "end": "2027-01-03T15:00",
    "endTz": "Asia/Shanghai",
    "meta": [
-    "Private car from the Atour, about 1.5 hours each way",
-    "Round-trip enclosed cable car to Tower 14",
-    "Bring your passport. Entry is real-name",
-    "Pack gloves and a beanie, about −5 to −10 °C with wind",
-    "Back in the city about 15:00"
+    "# Key info",
+    "- Pickup 07:30 at the Atour",
+    "- Back in the city about 15:00",
+    "- Bring your passport. Entry is real-name",
+    "# Plan",
+    "- Private car, about 1.5 hours each way",
+    "- Round-trip enclosed cable car to Tower 14",
+    "# More",
+    "- About −5 to −10 °C with wind",
+    "- Pack gloves and a beanie"
    ]
   },
   {
@@ -433,9 +460,15 @@
    "end": "2027-01-04T12:55",
    "endTz": "Asia/Tokyo",
    "meta": [
-    "Beijing Capital Airport T3 (PEK, not Daxing) → Tokyo Haneda T3 (HND, not Narita)",
-    "Carry-on 10 kg total including personal item, checked 2 × 23 kg",
-    "Check-in closes 60 minutes before. Leave Wangfujing by about 05:45"
+    "# Key info",
+    "- Departs 08:30 China, arrives 12:55 Tokyo",
+    "- Beijing Capital T3 (PEK, not Daxing)",
+    "- Tokyo Haneda T3 (HND, not Narita)",
+    "- Leave Wangfujing by about 05:45",
+    "# More",
+    "- Check-in closes 60 minutes before",
+    "- Carry-on 10 kg total, including personal item",
+    "- Checked 2 × 23 kg"
    ],
    "priv": "flights.pek-hnd"
   },
@@ -472,10 +505,19 @@
    "end": "2027-01-08T10:35",
    "endTz": "Australia/Sydney",
    "meta": [
-    "Tokyo Narita T1 (NRT, not Haneda) → Xiamen Gaoqi T3, 3h35m connection → Sydney T1",
-    "One ticket, bag checked through. Checked 23 kg",
-    "Narita is about 90 minutes from Shinjuku. Leave about 11:30 on the Narita Express",
-    "17h40m door to door"
+    "# Key info",
+    "- Departs 14:55 Tokyo, arrives 10:35 Sydney next day",
+    "- Tokyo Narita T1 (NRT, not Haneda)",
+    "- Leave Shinjuku about 11:30 on the Narita Express",
+    "# Route",
+    "- Narita T1 → Xiamen Gaoqi T3",
+    "- 3h35m connection in Xiamen",
+    "- Xiamen → Sydney T1",
+    "# More",
+    "- One ticket, bag checked through",
+    "- Checked 23 kg",
+    "- Narita is about 90 minutes from Shinjuku",
+    "- 17h40m door to door"
    ],
    "priv": "flights.nrt-syd"
   },
@@ -490,11 +532,10 @@
    "end": "2026-12-12T12:35",
    "endTz": "Australia/Sydney",
    "meta": [
-    "# Timeline",
-    "- 08:30 leave home",
-    "- 09:35 at T1 International",
-    "- 11:35 check-in closes",
-    "- 12:35 departs",
+    "# Key info",
+    "- Leave home 08:30",
+    "- At T1 International by 09:35",
+    "- Check-in closes 11:35, departs 12:35",
     "# Plan A · Train, about 55 minutes",
     "- Train to Central",
     "- Change to the T8 Airport & South line",
@@ -503,8 +544,9 @@
     "# Plan B · Uber or taxi, 30–45 minutes",
     "- Use it if there's trackwork or you're running late",
     "- Leave by 08:45",
-    "# Before you go",
-    "- It's a Saturday. On Thursday or Friday, check the Transport NSW trip planner for weekend trackwork"
+    "# More",
+    "- It's a Saturday",
+    "- On Thursday or Friday, check the Transport NSW trip planner for weekend trackwork"
    ],
    "priv": "transfers.home-syd"
   },
@@ -519,15 +561,17 @@
    "end": "2026-12-12T20:50",
    "endTz": "Asia/Shanghai",
    "meta": [
-    "# Timeline",
-    "- 18:50 land at Xiamen Gaoqi T3",
+    "# Key info",
+    "- Land 18:50 at Xiamen Gaoqi T3",
     "- Immigration and bags, then out",
+    "- Hotel not booked yet",
     "# Plan A · DiDi",
     "- Book in Alipay to the hotel",
-    "- Hotel not booked yet. Details to come",
     "# To show a driver",
     "- 请带我去这个地址",
-    "- Please take me to this address"
+    "- Please take me to this address",
+    "# More",
+    "- Hotel details to come"
    ]
   },
   {
@@ -541,13 +585,13 @@
    "end": "2026-12-26T09:55",
    "endTz": "Asia/Shanghai",
    "meta": [
-    "# Timeline",
-    "- 07:00 leave the hotel",
-    "- ~07:55 at T3, 2 hours before",
-    "- 09:10 check-in closes",
-    "- 09:55 departs",
+    "# Key info",
+    "- Leave the hotel 07:00",
+    "- At Baiyun T3 by about 07:55, 2 hours before",
+    "- Check-in closes 09:10, departs 09:55",
+    "- Book the DiDi the night before",
     "# Plan A · DiDi, 45–60 minutes",
-    "- Book in Alipay the night before, scheduled for 07:00",
+    "- Book in Alipay, scheduled for 07:00",
     "- From: 全季酒店(广州天河体育中心店)",
     "- To: 广州白云国际机场 T3",
     "- About 35 km",
@@ -558,14 +602,16 @@
     "- Leave by 06:30. Line 3 opens 06:00",
     "- Ask the desk for the nearest Line 3 station (likely 林和西 Linhexi)",
     "- Line 3 to 机场北 Airport North (T2)",
-    "- Free shuttle bus from T2 to T3. T3 has no metro station",
+    "- Free shuttle bus from T2 to T3",
+    "- T3 has no metro station",
     "# To show a driver",
     "- 请送我去广州白云国际机场3号航站楼，国内出发。",
     "- Baiyun Airport Terminal 3, domestic departures, please",
-    "# Reminders",
+    "# More",
     "- Carry-on is only 5 kg on this fare",
     "- Power banks need a 3C mark",
-    "- Check out the night before, or drop the key at 07:00. The desk is open 24 hours"
+    "- Check out the night before, or drop the key at 07:00",
+    "- The desk is open 24 hours"
    ],
    "priv": "transfers.gz-can"
   }
