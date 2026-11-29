@@ -971,18 +971,20 @@
    "id": "act-gz-seafood",
    "kind": "activity",
    "status": "open",
-   "title": "TO BE BOOKED · Live seafood steaming dinner, Guangzhou",
-   "short": "TO BE BOOKED · Steamed seafood dinner",
+   "title": "TO BE BOOKED · Live seafood feast: pick from the tanks, steamed at your table",
+   "short": "TO BE BOOKED · Live seafood feast",
    "start": "2026-12-23T18:30",
    "tz": "Asia/Shanghai",
    "end": "2026-12-23T20:30",
    "endTz": "Asia/Shanghai",
    "meta": [
     "# Key info",
-    "- Live seafood, steamed at the table. Restaurant not picked yet",
-    "- Date not fixed. 23 Dec is a placeholder",
+    "- Pick your own crab, prawns, clams and fish from the live tanks",
+    "- They steam it right at your table, round after round",
+    "- Restaurant not picked yet. 23 Dec is a placeholder",
     "# Show the staff",
-    "> 我们想吃蒸汽海鲜。 | We'd like the steamed seafood"
+    "> 我们想吃蒸汽海鲜，自己挑海鲜。 | We'd like the steamed seafood, and to pick our own from the tanks",
+    "> 这个清蒸，谢谢。 | Steam this one simply, please"
    ]
   }
  ]
