@@ -1,7 +1,7 @@
 {
  "title": "China 2026",
  "start": "2026-12-12",
- "end": "2027-01-07",
+ "end": "2027-01-08",
  "zones": [
   {
    "id": "Australia/Sydney",
@@ -457,6 +457,24 @@
    "tz": "Asia/Tokyo",
    "label": "by 10:00",
    "seg": "tk"
+  },
+  {
+   "id": "fl-nrt-syd",
+   "kind": "flight",
+   "status": "open",
+   "title": "TO BE BOOKED · Flight Tokyo → Sydney, via Xiamen",
+   "short": "TO BE BOOKED · Tokyo → Sydney",
+   "start": "2027-01-07T14:55",
+   "tz": "Asia/Tokyo",
+   "end": "2027-01-08T10:35",
+   "endTz": "Australia/Sydney",
+   "meta": [
+    "Tokyo Narita T1 (NRT, not Haneda) → Xiamen Gaoqi T3, 3h35m connection → Sydney T1",
+    "One ticket, bag checked through. Checked 23 kg",
+    "Narita is about 90 minutes from Shinjuku. Leave about 11:30 on the Narita Express",
+    "17h40m door to door"
+   ],
+   "priv": "flights.nrt-syd"
   }
  ]
 }
