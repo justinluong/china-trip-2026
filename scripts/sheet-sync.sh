@@ -32,6 +32,24 @@ fail() {
   exit 1
 }
 
+# After every successful check, publish sheet-checked.json next to the site, so the app can
+# say "Matches the sheet as of <time>" even when nothing changed. Only this one file is
+# pushed to gh-pages; the site itself is untouched. just publish-public carries it over.
+mark_checked() {
+  local snap pages="$STATE/pages"
+  snap=$(basename "$(ls -1 "$WORK"/data/sheets/*.json | sort | tail -1)" .json)
+  printf '{"checked":"%s","snapshot":"%s"}\n' "$NICE" "$snap" > "$STATE/sheet-checked.json"
+  if [ ! -d "$pages/.git" ]; then
+    git clone -q --depth 1 -b gh-pages "$REMOTE" "$pages" || fail "couldn't clone gh-pages for the checked time"
+  fi
+  ( cd "$pages" && git fetch -q --depth 1 origin gh-pages && git reset -q --hard origin/gh-pages \
+    && cp "$STATE/sheet-checked.json" sheet-checked.json && git add sheet-checked.json \
+    && { git diff --cached --quiet || git -c user.name="China trip sheet sync" -c user.email="sheet-sync@localhost" \
+         commit -q -m "Sheet checked $NICE"; } \
+    && git push -q origin HEAD:gh-pages ) 2> "$STATE/pages-push.err" \
+    || fail "couldn't publish the checked time: $(tail -1 "$STATE/pages-push.err")"
+}
+
 # One run at a time.
 LOCK="$STATE/lock"
 if ! mkdir "$LOCK" 2>/dev/null; then
@@ -66,8 +84,9 @@ uv run -q scripts/sheet_to_text.py "$RUN/sheet.xlsx" > "$RUN/sheet.txt" 2> "$RUN
 HASH=$(shasum -a 256 "$RUN/sheet.txt" | cut -d' ' -f1)
 LAST=$(cat "$STATE/last-hash" 2>/dev/null || true)
 if [ "$FORCE" -eq 0 ] && [ "$HASH" = "$LAST" ]; then
-  log "no change"
   rm -rf "$RUN"
+  mark_checked
+  log "no change"
   exit 0
 fi
 
@@ -111,6 +130,7 @@ STRAY=$(git status --porcelain | grep -v "^?? $NEW\$" || true)
 if [ "$CHANGED" != "true" ]; then
   [ -e "$NEW" ] && fail "Claude said nothing changed but wrote $NEW"
   echo "$HASH" > "$STATE/last-hash"
+  mark_checked
   log "sheet changed but not the calendar: $SUMMARY"
   exit 0
 fi
@@ -137,6 +157,7 @@ git push -q origin HEAD:main 2> "$RUN/push.err" || fail "couldn't push main: $(t
 just publish-public > "$RUN/publish.log" 2>&1 || fail "couldn't publish: $(tail -1 "$RUN/publish.log")"
 
 echo "$HASH" > "$STATE/last-hash"
+mark_checked
 log "published $NEW: $SUMMARY${NOTES:+ (notes: $RUN/notes.txt)}"
 if [ -n "$NOTES" ]; then
   osascript -e "display notification \"$(echo "$SUMMARY" | tr -d '"')\" with title \"China trip sheet synced\" subtitle \"Has notes for you: just show-sheet-sync-log\"" >/dev/null 2>&1

@@ -57,6 +57,9 @@ def load_trip() -> dict:
     snapshots = sorted(SHEETS.glob("*.json"))
     if snapshots:
         sheet = json.loads(snapshots[-1].read_text())
+        # The app compares this with sheet-checked.json, which the sync job publishes
+        # after every check, to show "Matches the sheet as of ...".
+        sheet["calendar"]["snapshot"] = snapshots[-1].stem
         trip["calendars"].append(sheet["calendar"])
         for event in sheet["events"]:
             event["cal"] = sheet["calendar"]["id"]

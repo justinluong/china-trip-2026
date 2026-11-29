@@ -152,6 +152,7 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
 .cals i{flex:none;width:16px;height:16px;border-radius:4px;border:2px solid var(--c);background:var(--c);position:relative}
 .cals button[aria-pressed=true] i::after{content:"";position:absolute;left:4px;top:0;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .cals button[aria-pressed=false] i{background:transparent}
+.cals small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
 @media (max-width:999px){.side{flex-direction:row;flex-wrap:wrap;align-items:center}.side h3{display:none}.cals{flex-direction:row;flex-wrap:wrap}.create{padding:10px 14px;font-size:14px}.create span{font-size:20px}}
 .ev.idea{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,var(--surface)) 0 6px,var(--surface) 6px 12px);border:1px dashed color-mix(in srgb,var(--c) 70%,var(--line));border-left:3px dashed var(--c)}
 .ev.idea b{font-weight:500;font-style:italic}
@@ -488,8 +489,22 @@ function zoneButtons(){$("zone").innerHTML=T.zones.map((z)=>'<button type="butto
 zoneButtons();
 /* Sidebar order: shared sheet first, then Justin, then a friend's own calendar. */
 const CALORDER={sheet:0,justin:1,me:2};
-function calButtons(){$("cals").innerHTML=CALS.slice().sort((a,b)=>(CALORDER[a.id]??9)-(CALORDER[b.id]??9)).map((c)=>'<button type="button" data-cal="'+esc(c.id)+'" aria-pressed="'+state.shown.includes(c.id)+'" style="--c:'+c.color+'"><i></i>'+esc(c.name)+"</button>").join("")}
+/* The sync job checks the group sheet every 3 hours and publishes sheet-checked.json each time:
+   {"checked":"2026-11-29 15:12","snapshot":"2026-11-28-0934"}, Sydney time. Kept for offline use. */
+const CHKKEY="china26-sheet-checked";
+let CHECKED=null;try{CHECKED=JSON.parse(localStorage.getItem(CHKKEY)||"null")}catch(e){}
+function nice(s){const m=/^(\d{4})-(\d\d)-(\d\d)[ T-]?(\d\d):?(\d\d)/.exec(s||"");if(!m)return s;
+  return (+m[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m[2]-1]+" "+m[4]+":"+m[5]}
+function calLabel(c){if(!c.snapshot)return esc(c.name);
+  const base=c.name.replace(/ \(updated [^)]*\)$/,""),k=CHECKED;let sub;
+  if(k&&k.snapshot===c.snapshot)sub="Matches the sheet as of "+nice(k.checked)+" Sydney";
+  else if(k&&k.snapshot>c.snapshot)sub="Newer version out. Reload with a connection.";
+  else sub="From the sheet on "+nice(c.snapshot)+" Sydney";
+  return '<span>'+esc(base)+"<small>"+esc(sub)+"</small></span>"}
+function calButtons(){$("cals").innerHTML=CALS.slice().sort((a,b)=>(CALORDER[a.id]??9)-(CALORDER[b.id]??9)).map((c)=>'<button type="button" data-cal="'+esc(c.id)+'" aria-pressed="'+state.shown.includes(c.id)+'" style="--c:'+c.color+'"><i></i>'+calLabel(c)+"</button>").join("")}
 calButtons();
+fetch("sheet-checked.json",{cache:"no-store"}).then((r)=>r.ok?r.json():null).then((k)=>{if(!k||!k.checked)return;CHECKED=k;
+  try{localStorage.setItem(CHKKEY,JSON.stringify(k))}catch(e){}calButtons()}).catch(()=>{});
 $("cals").addEventListener("click",(ev)=>{const b=ev.target.closest("[data-cal]");if(!b)return;const id=b.getAttribute("data-cal");
   setShown(state.shown.includes(id)?state.shown.filter((x)=>x!==id):state.shown.concat(id));calButtons();render()});
 $("zone").addEventListener("click",(ev)=>{const b=ev.target.closest("[data-z]");if(!b)return;state.zone=b.getAttribute("data-z");try{localStorage.setItem(ZKEY,state.zone)}catch(e){}zoneButtons();render()});

@@ -81,6 +81,9 @@ publish-public: build-public
     #!/usr/bin/env bash
     set -euo pipefail
     remote=$(git remote get-url origin)
+    # Keep the sheet sync's "checked" time, which it pushes on its own every 3 hours.
+    checked="$HOME/Library/Application Support/china-trip-sync/sheet-checked.json"
+    [ -f "$checked" ] && cp "$checked" dist/public/sheet-checked.json
     cd dist/public
     rm -rf .git
     git init -q -b gh-pages
