@@ -799,6 +799,38 @@
     "- Front desk 08:00–23:00. Phone +81 3 3207 0710",
     "- Tokyo is 1 hour ahead of Beijing"
    ]
+  },
+  {
+   "id": "tx-tk-nrt",
+   "kind": "transfer",
+   "status": "plan",
+   "title": "Getting to the flight by Narita Express · LiVEMAX Shinjuku → Narita T1",
+   "short": "Narita Express · LiVEMAX → NRT T1 flight",
+   "start": "2027-01-07T11:15",
+   "tz": "Asia/Tokyo",
+   "end": "2027-01-07T14:55",
+   "endTz": "Asia/Tokyo",
+   "meta": [
+    "# Key info",
+    "- Check out by 10:00, leave bags at the front desk",
+    "- Leave 11:15, at Narita T1 by about 12:55",
+    "- Narita (NRT), not Haneda. Much further out",
+    "# Plan A · Narita Express, about 80 min",
+    "- 10 min walk to JR 新宿 · Shinjuku station",
+    "- Narita Express (成田エクスプレス) to 成田空港第1ターミナル · Narita Airport T1",
+    "- Reserved seats. Buy at a JR ticket machine or office, or online",
+    "# Plan B · Skyliner, about 75 min",
+    "- JR Yamanote Line to 日暮里 · Nippori",
+    "- Keisei Skyliner to 成田空港 · Narita Airport T1",
+    "# Plan C · Airport Limousine Bus, 90–120 min",
+    "- From バスタ新宿 · Busta Shinjuku to Narita T1. No changes, traffic can slow it",
+    "# Show station staff",
+    "> 成田エクスプレスの乗り場はどこですか？ | Where is the Narita Express platform?",
+    "# More",
+    "- Front desk 08:00–23:00. Collect bags before 11:15",
+    "- Flight not booked yet. Check the terminal once it is",
+    "- Pay for trains with Suica in Apple Wallet"
+   ]
   }
  ]
 }
