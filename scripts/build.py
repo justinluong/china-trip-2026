@@ -399,7 +399,10 @@ def build_vault() -> None:
             if docs:
                 entry["docs"] = docs
     meta = json.dumps({"private": private, "blobs": blobs}, ensure_ascii=False).encode()
-    leaked = [v for v in secrets_ if v.encode() in meta]
+    # Scan the booking data only: blobs holds page names and byte offsets, where a short
+    # number like a PIN can turn up by chance.
+    scanned = json.dumps(private, ensure_ascii=False).encode()
+    leaked = [v for v in secrets_ if v.encode() in scanned]
     if leaked:
         fail(f"{len(leaked)} dropped values still in the vault data. Not building.")
     plain = len(meta).to_bytes(4, "big") + meta + bytes(images)
@@ -422,7 +425,8 @@ def check_vault() -> None:
         fail("vault.bin has the wrong header")
     plain = AESGCM(vault_key()[0]).decrypt(sealed[6:18], sealed[18:], None)
     meta = plain[4 : 4 + int.from_bytes(plain[:4], "big")]
-    if any(v.encode() in meta for v in vault_secrets(json.loads(PRIVATE.read_text()))):
+    scanned = json.dumps(json.loads(meta)["private"], ensure_ascii=False).encode()
+    if any(v.encode() in scanned for v in vault_secrets(json.loads(PRIVATE.read_text()))):
         fail("vault.bin holds a dropped value")
     print("check: dist/vault is clean and vault.bin decrypts")
 
