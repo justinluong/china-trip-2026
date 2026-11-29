@@ -678,6 +678,37 @@
     "- Front desk: +86 21 6334 5888",
     "- Near Yuyuan Garden and City God Temple, a walk from the Bund"
    ]
+  },
+  {
+   "id": "tx-sh-hongqiao",
+   "kind": "transfer",
+   "status": "plan",
+   "title": "Getting to the train by metro · Homeinn Shanghai → Hongqiao Railway Station",
+   "short": "Metro · Homeinn → Hongqiao train",
+   "start": "2027-01-02T08:40",
+   "tz": "Asia/Shanghai",
+   "end": "2027-01-02T10:10",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "# Key info",
+    "- Leave the hotel 08:40, at Hongqiao station by 09:30",
+    "- Ticket gates close a few minutes before departure, about 10:05",
+    "- Your passport is the ticket",
+    "# Plan A · Metro, about 45 min",
+    "- Walk to 豫园 · Yuyuan Garden station",
+    "- Line 10 direct to 虹桥火车站 · Hongqiao Railway Station. Some trains end at Hongqiao Airport, check the sign",
+    "- Follow signs to 出发 · Departures upstairs",
+    "# Plan B · DiDi, 35–50 min",
+    "- Book in Alipay, scheduled for 08:40",
+    "- To: 上海虹桥站 · Shanghai Hongqiao Railway Station",
+    "# Show the driver",
+    "> 请送我去上海虹桥火车站，出发层。 | Take me to Shanghai Hongqiao Railway Station, departures level",
+    "# More",
+    "- Check out before leaving. Check-out by 12:00",
+    "- Security at the entrance can be slow on holidays",
+    "- Buy lunch in the station before boarding"
+   ],
+   "priv": "transfers.sh-hongqiao"
   }
  ]
 }
