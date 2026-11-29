@@ -948,6 +948,24 @@
     "- Hotel banquet not booked yet",
     "- Bring your Secret Santa gift"
    ]
+  },
+  {
+   "id": "idea-sh-tx",
+   "kind": "allday",
+   "title": "Idea · Shopping at TX Huaihai (Youth Energy Center), Shanghai",
+   "date": "2026-12-31",
+   "to": "2027-01-02",
+   "meta": [
+    "# Key info",
+    "- TX淮海 · 年轻力中心 · TX Huaihai, Youth Energy Center",
+    "- 523 Middle Huaihai Road. Metro Line 1, 黄陂南路 · South Huangpi Road",
+    "- Streetwear and Chinese designer labels. Prices above Uniqlo, some near small-luxury",
+    "# Show the driver",
+    "> 请送我去淮海中路523号，TX淮海。 | Take me to TX Huaihai, 523 Middle Huaihai Road",
+    "# Uniqlo-tier nearby",
+    "- 南京东路 · East Nanjing Road pedestrian street, walkable from the hotel",
+    "- Look for Urban Revivo (UR), Peacebird, Semir and Uniqlo"
+   ]
   }
  ]
 }
