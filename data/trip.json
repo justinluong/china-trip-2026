@@ -133,8 +133,14 @@
    "tz": "Asia/Shanghai",
    "from": "2027-01-02",
    "to": "2027-01-04",
-   "status": "open",
-   "stay": "Beijing hotel"
+   "status": "booked",
+   "hotel": "Atour Hotel (Beijing Tiananmen Wangfujing Pedestrian Street)",
+   "zh": "北京天安门王府井步行街亚朵酒店",
+   "addr": "No. 241 Wangfujing Street, Dongcheng District, Beijing",
+   "addrZh": "北京市东城区王府井大街241号",
+   "phone": "+86 10 6513 3333",
+   "priv": "stays.bj",
+   "stay": "Atour Wangfujing"
   },
   {
    "id": "tk",
@@ -343,9 +349,68 @@
    "endTz": "Asia/Shanghai",
    "meta": [
     "Da Dong Roast Duck, 5/F Jinbao Place, 88 Jinbao Street, Dongcheng",
-    "About 15–20 minutes' walk from Wangfujing",
-    "Group of 8. Ask for a private room and the English menu",
+    "About 15–20 minutes' walk from the Atour",
+    "Ask for a private room and the English menu",
+    "About ¥300–450 a head plus 10% service",
     "Book about 2 weeks ahead"
+   ]
+  },
+  {
+   "id": "ci-bj",
+   "kind": "checkin",
+   "status": "booked",
+   "short": "Check in · Atour Wangfujing",
+   "title": "Check in to Atour Wangfujing, Beijing",
+   "at": "2027-01-02T15:00",
+   "tz": "Asia/Shanghai",
+   "label": "from 15:00",
+   "seg": "bj"
+  },
+  {
+   "id": "co-bj",
+   "kind": "checkout",
+   "status": "booked",
+   "short": "Check out · Atour Wangfujing",
+   "title": "Check out of Atour Wangfujing, Beijing",
+   "at": "2027-01-04T14:00",
+   "tz": "Asia/Shanghai",
+   "label": "by 14:00",
+   "seg": "bj"
+  },
+  {
+   "id": "act-sh-bj-train",
+   "kind": "activity",
+   "status": "open",
+   "title": "TO BE BOOKED · Train Shanghai → Beijing",
+   "short": "TO BE BOOKED · Train Shanghai → Beijing",
+   "start": "2027-01-02T10:10",
+   "tz": "Asia/Shanghai",
+   "end": "2027-01-02T14:40",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "Shanghai Hongqiao → Beijing South, high-speed, first class",
+    "Leave the Homeinn by about 08:55. Metro Line 10 to Hongqiao Railway Station, about 50 minutes",
+    "Passport is the ticket at the gate",
+    "Sales open 05:00 on 19 Dec"
+   ],
+   "priv": "trains.sh-bj"
+  },
+  {
+   "id": "act-bj-wall",
+   "kind": "activity",
+   "status": "open",
+   "title": "TO BE BOOKED · Great Wall at Mutianyu, private tour",
+   "short": "TO BE BOOKED · Great Wall, Mutianyu",
+   "start": "2027-01-03T07:30",
+   "tz": "Asia/Shanghai",
+   "end": "2027-01-03T15:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "Private car from the Atour, about 1.5 hours each way",
+    "Round-trip enclosed cable car to Tower 14",
+    "Bring your passport. Entry is real-name",
+    "Pack gloves and a beanie, about −5 to −10 °C with wind",
+    "Back in the city about 15:00"
    ]
   }
  ]
