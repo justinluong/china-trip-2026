@@ -767,6 +767,38 @@
     "- Breakfast at the airport or the meal on the flight",
     "- Last day of the New Year holiday, the airport may be busy"
    ]
+  },
+  {
+   "id": "tx-hnd-hotel",
+   "kind": "transfer",
+   "status": "plan",
+   "title": "Getting to the hotel by train · Haneda T3 → LiVEMAX Shinjuku",
+   "short": "Train · HND T3 → LiVEMAX",
+   "start": "2027-01-04T12:55",
+   "tz": "Asia/Tokyo",
+   "end": "2027-01-04T14:45",
+   "endTz": "Asia/Tokyo",
+   "meta": [
+    "# Key info",
+    "- Land 12:55 at Haneda T3. Immigration and customs, out by about 13:45",
+    "- At the hotel about 14:45. Check-in from 15:00",
+    "- Fill in Visit Japan Web before you fly, for the immigration and customs QR codes",
+    "# Plan A · Train, about 50 min",
+    "- Keikyu Line from 羽田空港第3ターミナル · Haneda Airport T3 to 品川 · Shinagawa",
+    "- JR Yamanote Line to 新宿 · Shinjuku, east exit",
+    "- About 10 min walk north into Kabukicho to 2-33-3",
+    "# Plan B · Airport Limousine Bus, 50–75 min",
+    "- Buy at the T3 arrivals counter, bus to 新宿 · Shinjuku (Busta Shinjuku)",
+    "- No changes, easiest with luggage. Then taxi or 15 min walk",
+    "# Plan C · Taxi, about 40 min",
+    "- Taxi rank outside T3 arrivals. Door to door",
+    "# Show the driver",
+    "> 新宿区歌舞伎町2丁目33-3、ホテルリブマックス新宿歌舞伎町までお願いします。 | Please take me to Hotel LiVEMAX Shinjuku Kabukicho, 2-33-3 Kabukicho, Shinjuku",
+    "# More",
+    "- Pay for trains with Suica in Apple Wallet",
+    "- Front desk 08:00–23:00. Phone +81 3 3207 0710",
+    "- Tokyo is 1 hour ahead of Beijing"
+   ]
   }
  ]
 }
