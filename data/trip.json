@@ -931,6 +931,23 @@
     "# More",
     "- Carry your passport. Clubs and bars can ask for ID"
    ]
+  },
+  {
+   "id": "act-gz-xmas-eve",
+   "kind": "activity",
+   "status": "open",
+   "title": "TO BE BOOKED · Hotel banquet and Secret Santa, Guangzhou",
+   "short": "TO BE BOOKED · Banquet and Secret Santa",
+   "start": "2026-12-24T18:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-24T22:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "# Key info",
+    "- Christmas Eve dinner, 18:00 to 22:00",
+    "- Hotel banquet not booked yet",
+    "- Bring your Secret Santa gift"
+   ]
   }
  ]
 }
