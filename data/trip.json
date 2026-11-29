@@ -966,6 +966,24 @@
     "- 南京东路 · East Nanjing Road pedestrian street, walkable from the hotel",
     "- Look for Urban Revivo (UR), Peacebird, Semir and Uniqlo"
    ]
+  },
+  {
+   "id": "act-gz-seafood",
+   "kind": "activity",
+   "status": "open",
+   "title": "TO BE BOOKED · Live seafood steaming dinner, Guangzhou",
+   "short": "TO BE BOOKED · Steamed seafood dinner",
+   "start": "2026-12-23T18:30",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-23T20:30",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "# Key info",
+    "- Live seafood, steamed at the table. Restaurant not picked yet",
+    "- Date not fixed. 23 Dec is a placeholder",
+    "# Show the staff",
+    "> 我们想吃蒸汽海鲜。 | We'd like the steamed seafood"
+   ]
   }
  ]
 }
