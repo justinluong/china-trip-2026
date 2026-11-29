@@ -234,6 +234,11 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
   .cell .glyphs{display:block}
   .nav h2{font-size:17px}
 }
+.offline{font:inherit;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);cursor:pointer;text-align:left}
+.offline.done{background:none;font-weight:500;color:var(--muted)}
+.dlg p{margin:0;font-size:16px;line-height:1.45}
+.dlg ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.dlg h3{margin:4px 0 0;font-size:17px}
 /* encrypted private copy: unlock screen and lock button */
 .unlock{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
 .unlock form{width:min(360px,100%);display:flex;flex-direction:column;gap:12px}
@@ -261,6 +266,7 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
 <div class="wrap layout">
   <aside class="side">
     <button type="button" class="create" id="create"><span>+</span><b id="createlbl">Create your own calendar</b></button>
+    <button type="button" class="offline" id="offline"></button>
     <h3>Calendars</h3>
     <div class="cals" id="cals" role="group" aria-label="Calendars"></div>
   </aside>
@@ -497,6 +503,23 @@ function openCreate(r){$("dlg").innerHTML='<button class="btn icon x" type="butt
 function closeCreate(){$("dlg").hidden=$("dscrim").hidden=true}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e2){}ta.remove();return ok}}
 $("create").addEventListener("click",()=>openCreate(null));
+/* Saving to the home screen. Friends get this on Safari on an iPhone, so the steps assume that. */
+const INSTALLED=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+$("offline").textContent=INSTALLED?"✓ Saved on this phone: works offline":"📲 Save to your phone for offline";
+if(INSTALLED)$("offline").classList.add("done");
+function openOffline(){const keep="<h3>Keeping it up to date</h3><ul><li>Open it with internet every so often. If it was already open, swipe it away in the app switcher and open it again. It updates itself in a few seconds.</li>"+
+    "<li>Before you fly, open it once on wifi, then check it still opens in flight mode.</li><li>Don't delete the icon. That deletes the saved copy, and you'd need internet to set it up again.</li></ul>";
+  $("dlg").innerHTML='<button class="btn icon x" type="button" id="dclose" aria-label="Close">×</button>'+(INSTALLED?
+    '<h2 id="dlgtitle">Saved on this phone</h2><p>Everything in this app is stored on your phone, so it works with no signal at all.</p>'+keep:
+    '<h2 id="dlgtitle">Save it to your iPhone</h2><p>The internet in China is patchy, and Google is blocked. Saved to your home screen, this calendar works with no signal at all.</p>'+
+    "<ol><li>Open this page in <b>Safari</b>. If you opened it from WhatsApp, Messages or a chat app, tap the Safari or “Open in browser” button first.</li>"+
+    "<li>Tap the <b>Share</b> button: the square with an arrow pointing up. On newer iPhones it's inside the <b>•••</b> button at the bottom.</li>"+
+    "<li>Scroll down and tap <b>Add to Home Screen</b>. If you don't see it, tap <b>View More</b>. Leave <b>Open as Web App</b> on, then tap <b>Add</b>.</li>"+
+    "<li>Open <b>"+(VAULT?"China 2026 Private":"China 2026")+"</b> from your home screen once while you have internet. It saves everything in a few seconds.</li>"+
+    (VAULT?"<li>Enter the passphrase in the home-screen app, not in Safari. The two don't share anything.</li>":
+    "<li>Have your own calendar link? Add it inside the home-screen app: tap <b>Create your own calendar</b> and paste the link. The home-screen app doesn't share anything with Safari.</li>")+"</ol>"+keep);
+  $("dlg").hidden=$("dscrim").hidden=false}
+$("offline").addEventListener("click",openOffline);
 $("dscrim").addEventListener("click",closeCreate);
 $("dlg").addEventListener("click",async(ev)=>{const t=ev.target;
   if(t.closest("#dclose"))closeCreate();
