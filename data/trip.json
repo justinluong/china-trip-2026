@@ -709,6 +709,35 @@
     "- Buy lunch in the station before boarding"
    ],
    "priv": "transfers.sh-hongqiao"
+  },
+  {
+   "id": "tx-bjs-hotel",
+   "kind": "transfer",
+   "status": "plan",
+   "title": "Getting to the hotel by metro · Beijing South → Atour Wangfujing",
+   "short": "Metro · Beijing South → Atour",
+   "start": "2027-01-02T14:40",
+   "tz": "Asia/Shanghai",
+   "end": "2027-01-02T15:45",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "# Key info",
+    "- Arrive 14:40 at Beijing South, at the Atour about 15:45",
+    "- Check-in from 15:00",
+    "- Dinner at 18:00, time to settle in",
+    "# Plan A · Metro, about 40 min",
+    "- Line 4 from 北京南站 · Beijing South toward 安河桥北 · Anheqiao North",
+    "- Change at 西单 · Xidan to Line 1, 2 stops east to 王府井 · Wangfujing",
+    "- Short walk up the pedestrian street to number 241",
+    "# Plan B · DiDi, 30–45 min",
+    "- Book in Alipay, follow signs to 网约车 · ride-hailing pickup",
+    "- Taxi queue can be very long on holidays, so DiDi over taxi",
+    "# Show the driver",
+    "> 请送我去王府井大街241号，亚朵酒店。王府井是步行街，请在最近的路口停。 | Take me to the Atour Hotel, 241 Wangfujing Street. It's a pedestrian street, please stop at the nearest corner",
+    "# More",
+    "- Front desk: +86 10 6513 3333",
+    "- Breakfast included on 3 and 4 Jan"
+   ]
   }
  ]
 }
