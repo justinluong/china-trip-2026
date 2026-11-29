@@ -234,6 +234,18 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
   .cell .glyphs{display:block}
   .nav h2{font-size:17px}
 }
+/* encrypted private copy: unlock screen and lock button */
+.unlock{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+.unlock form{width:min(360px,100%);display:flex;flex-direction:column;gap:12px}
+.unlock h1{margin:0 0 4px}
+.unlock p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.unlock input{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.unlock input:focus{outline:none;border-color:var(--ink)}
+.unlock button{font:inherit;font-size:16px;font-weight:600;padding:12px 16px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.unlock button:disabled{opacity:.6}
+.unlock .err{color:var(--accent-ink);font-size:14px;min-height:1.2em}
+.unlock .skip{color:var(--muted);font-size:14px;background:none;padding:4px;font-weight:400}
+.lock{font:inherit;font-size:13px;color:var(--muted);background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -260,11 +272,22 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
 <div class="scrim" id="dscrim" hidden></div>
 <div class="dlg" id="dlg" hidden role="dialog" aria-labelledby="dlgtitle"></div>
 <div class="toast" id="toast" hidden role="status"></div>
+<div class="unlock" id="unlock" hidden><form id="unlockform" autocomplete="on">
+  <h1><span class="seal" aria-hidden="true">中</span><span>China <span class="yr">2026</span></span></h1>
+  <p>Your bookings and documents are encrypted. Enter the passphrase once. This app remembers it until you tap Lock.</p>
+  <input type="text" name="username" value="China 2026 Private" autocomplete="username" hidden>
+  <input type="password" id="pass" name="password" autocomplete="current-password" placeholder="Passphrase" aria-label="Passphrase" required>
+  <div class="err" id="unlockerr" role="alert"></div>
+  <button type="submit" id="unlockbtn">Unlock</button>
+  <button type="button" class="skip" id="unlockskip">Continue without bookings</button>
+</form></div>
 
 <script>
-{
+const TRIP=__TRIP_JSON__;
+/* Set only in the encrypted private copy (build.py vault variant): how to derive the key for vault.bin. */
+const VAULT=__VAULT__;
+function boot(T){
 "use strict";
-const T=__TRIP_JSON__;
 const BUILD="__BUILD__";
 const P=T.private||null;
 const ZKEY="china-trip-2026-tz",CKEY="china-trip-2026-shown-calendars-v2";
@@ -530,7 +553,7 @@ $("view").addEventListener("click",(ev)=>{const st=ev.target.closest("[data-stay
 $("panel").addEventListener("click",(ev)=>{if(ev.target.closest("#pclose,.open-day"))closePanel()});
 $("scrim").addEventListener("click",closePanel);
 function openDoc(path,i){const p=priv(path),d=p&&p.docs&&p.docs[+i];if(!d)return;
-  $("viewer").innerHTML='<div class="vbar"><button class="btn icon" type="button" id="vclose" aria-label="Close">×</button><b>'+esc(d.label)+'</b><a href="'+esc(d.pdf)+'" target="_blank" rel="noopener">PDF ↗</a></div><div class="pages">'+d.pages.map((src,n)=>'<img src="'+esc(src)+'" alt="Page '+(n+1)+'" loading="lazy">').join("")+"</div>";
+  $("viewer").innerHTML='<div class="vbar"><button class="btn icon" type="button" id="vclose" aria-label="Close">×</button><b>'+esc(d.label)+'</b>'+(d.pdf?'<a href="'+esc(d.pdf)+'" target="_blank" rel="noopener">PDF ↗</a>':"")+'</div><div class="pages">'+d.pages.map((src,n)=>'<img src="'+esc(src)+'" alt="Page '+(n+1)+'" loading="lazy">').join("")+"</div>";
   $("viewer").hidden=false}
 function closeDoc(){$("viewer").hidden=true;$("viewer").innerHTML=""}
 document.addEventListener("click",(ev)=>{const b=ev.target.closest("[data-doc]");if(b){ev.preventDefault();openDoc(b.getAttribute("data-doc"),b.getAttribute("data-i"));return}
@@ -553,8 +576,42 @@ render();
 /* ---------- offline ---------- */
 /* When a newer version takes over, reload once so it shows straight away. Not on the very first install. */
 if("serviceWorker" in navigator&&navigator.serviceWorker.controller){let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloaded)return;reloaded=true;location.reload()})}
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+if(VAULT&&P){const b=document.createElement("button");b.type="button";b.className="lock";b.textContent="Lock: forget the passphrase on this device";
+  b.addEventListener("click",()=>{vaultForget().then(()=>location.reload())});document.querySelector(".side").appendChild(b)}
 }
+
+/* ---------- encrypted private copy (see docs/encrypted-copy.md) ---------- */
+/* vault.bin = "CT26V1" + 12-byte IV + AES-GCM ciphertext. The key comes from the passphrase
+   (PBKDF2-SHA256). The derived key, not the passphrase, is kept in IndexedDB as a non-extractable
+   CryptoKey, so the passphrase is typed once per device. Plaintext: 4-byte length, JSON, then
+   page images; the JSON says where each image sits. */
+const VDB="china-trip-2026-vault",VSTORE="k";
+function vaultDb(){return new Promise((ok,no)=>{const q=indexedDB.open(VDB,1);q.onupgradeneeded=()=>q.result.createObjectStore(VSTORE);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+function vaultTx(mode,fn){return vaultDb().then((db)=>new Promise((ok,no)=>{const t=db.transaction(VSTORE,mode),q=fn(t.objectStore(VSTORE));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}))}
+function vaultForget(){return vaultTx("readwrite",(s)=>s.delete(VAULT.salt)).catch(()=>{})}
+function b64(s){return Uint8Array.from(atob(s),(c)=>c.charCodeAt(0))}
+function vaultKey(pass){return crypto.subtle.importKey("raw",new TextEncoder().encode(pass.normalize("NFC").trim()),"PBKDF2",false,["deriveKey"])
+  .then((base)=>crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(VAULT.salt),iterations:VAULT.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]))}
+function vaultOpen(key){return fetch("vault.bin").then((r)=>{if(!r.ok)throw new Error("fetch");return r.arrayBuffer()}).then((buf)=>{
+    const u=new Uint8Array(buf);if(new TextDecoder().decode(u.slice(0,6))!=="CT26V1")throw new Error("format");
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(6,18)},key,u.slice(18))}).then((plain)=>{
+    const v=new DataView(plain),n=v.getUint32(0),meta=JSON.parse(new TextDecoder().decode(new Uint8Array(plain,4,n))),base=4+n,urls={};
+    Object.keys(meta.blobs).forEach((path)=>{const [off,len]=meta.blobs[path];urls[path]=URL.createObjectURL(new Blob([new Uint8Array(plain,base+off,len)],{type:"image/jpeg"}))});
+    ["flights","stays"].forEach((g)=>Object.values(meta.private[g]||{}).forEach((e)=>(e.docs||[]).forEach((d)=>{d.pages=d.pages.map((p)=>urls[p]||p)})));
+    return meta.private})}
+function vaultBoot(){
+  const show=(msg)=>{$u("unlock").hidden=false;$u("unlockerr").textContent=msg||"";$u("unlockbtn").disabled=false;$u("unlockbtn").textContent="Unlock"};
+  const start=(priv)=>{$u("unlock").hidden=true;boot(priv?Object.assign({},TRIP,{private:priv}):TRIP)};
+  $u("unlockskip").addEventListener("click",()=>start(null));
+  $u("unlockform").addEventListener("submit",(ev)=>{ev.preventDefault();const pass=$u("pass").value;if(!pass.trim())return;
+    $u("unlockbtn").disabled=true;$u("unlockbtn").textContent="Unlocking…";$u("unlockerr").textContent="";
+    vaultKey(pass).then((key)=>vaultOpen(key).then((priv)=>{vaultTx("readwrite",(s)=>s.put(key,VAULT.salt)).catch(()=>{});
+      if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});start(priv)}))
+      .catch((e)=>show(e&&e.message==="fetch"?"Couldn't load the encrypted file. Open the app once with a connection.":"That passphrase didn't work. Check it and try again."))});
+  vaultTx("readonly",(s)=>s.get(VAULT.salt)).then((key)=>{if(!key)return show();return vaultOpen(key).then(start,()=>{vaultForget();show("The passphrase has changed. Enter the new one.")})}).catch(()=>show())}
+function $u(id){return document.getElementById(id)}
+if(VAULT)vaultBoot();else boot(TRIP);
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
 </html>

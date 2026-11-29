@@ -34,7 +34,7 @@ fail() {
 
 # After every successful check, publish sheet-checked.json next to the site, so the app can
 # say "Matches the sheet as of <time>" even when nothing changed. Only this one file is
-# pushed to gh-pages; the site itself is untouched. just publish-public carries it over.
+# pushed to gh-pages; the site itself is untouched. just publish carries it over.
 mark_checked() {
   local snap pages="$STATE/pages"
   snap=$(basename "$(ls -1 "$WORK"/data/sheets/*.json | sort | tail -1)" .json)
@@ -154,7 +154,7 @@ git add "$NEW"
 git -c user.name="China trip sheet sync" -c user.email="sheet-sync@localhost" \
   commit -q -m "Sheet sync $NICE: ${SUMMARY:-sheet updated}" || fail "couldn't commit"
 git push -q origin HEAD:main 2> "$RUN/push.err" || fail "couldn't push main: $(tail -1 "$RUN/push.err")"
-just publish-public > "$RUN/publish.log" 2>&1 || fail "couldn't publish: $(tail -1 "$RUN/publish.log")"
+just publish > "$RUN/publish.log" 2>&1 || fail "couldn't publish: $(tail -1 "$RUN/publish.log")"
 
 echo "$HASH" > "$STATE/last-hash"
 mark_checked

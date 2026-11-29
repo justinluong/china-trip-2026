@@ -18,7 +18,7 @@ The app never reads the sheet live. That needs a connection, and the app has to 
 3. Update the date in the `calendar.name` ("Shared Google Sheet (updated YYYY-MM-DD HH:MM)", Sydney time, 24-hour) and `source` fields to today's date. Keep `calendar.id` as `"sheet"`. Keep `calendar.tag` as `"Shared sheet"`: it's the short label shown on every event box. People's on/off toggle is saved under that id.
 4. Go through the sheet row by row and update the events, following the rules below.
 5. Run `just build-private` and check it in `just dev-private`. The build fails if an event is malformed.
-6. Publish with `just publish-public`.
+6. Publish with `just publish`, which publishes the public and encrypted copies together.
 
 Claude can't be used inside China. During the trip, edit the JSON by hand, or wait until you're back online with a VPN and do it on the laptop.
 

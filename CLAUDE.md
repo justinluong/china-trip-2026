@@ -16,7 +16,7 @@ Claude during the trip, so everything must work without a server or an API.
   `private/private.json` only. That folder is gitignored.
 - `data/trip.json` is committed and published. Treat every word in it as public.
 - The repo is public on GitHub. Never commit anything from `private/`.
-- Publishing goes through `just publish-public`, which rebuilds and runs the leak check.
+- Publishing goes through `just publish`, which builds BOTH copies (public at /, encrypted private copy at /private/), runs the leak check and the vault decrypt check, and pushes them together. Always publish both unless Justin says otherwise. See docs/encrypted-copy.md.
   Do not push `dist/` by hand.
 
 ## Saved state

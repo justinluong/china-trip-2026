@@ -3,21 +3,26 @@
     uv run scripts/build.py              sanitised site in dist/public
     uv run scripts/build.py --private    full copy in dist/private, never published
     uv run scripts/build.py --check      scan dist/public for private values
+    uv run scripts/build.py --vault      encrypted private copy in dist/vault, published at /private/
+    uv run scripts/build.py --site       public + vault assembled in dist/site, ready to publish
 
 scripts/dev.py calls build(dev=True) for the live-reload preview.
 
 The public build never reads private/private.json except to check that none of
-its values leaked into the output.
+its values leaked into the output. The vault build encrypts a reduced copy of it, see
+docs/encrypted-copy.md.
 """
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -32,7 +37,15 @@ SHEETS = (
 PRIVATE = Path(os.environ.get("CHINA_TRIP_PRIVATE") or ROOT / "private" / "private.json")
 DIST = ROOT / "dist"
 STATIC = ["icon-180.png", "icon-512.png"]
-DOC_CACHE = ROOT / "private" / ".doc-cache"  # gitignored with the rest of private/
+PRIVATE_DIR = PRIVATE.parent
+DOC_CACHE = PRIVATE_DIR / ".doc-cache"  # gitignored with the rest of private/
+PASSPHRASE = PRIVATE_DIR / "vault-passphrase.txt"  # `just new-vault-passphrase` makes it
+SALT = PRIVATE_DIR / "vault-salt.txt"  # made on first vault build; changing it asks phones again
+VAULT_ITERATIONS = 600_000
+# Rows that never go into the encrypted copy, even though it is encrypted.
+VAULT_DROP_ROWS = re.compile(r"date of birth|email|\bpin\b", re.IGNORECASE)
+# Text blacked out on page images: whole lines matching this, plus any word holding a dropped value.
+REDACT_LINES = re.compile(r"date of birth|\bpin\b", re.IGNORECASE)
 MIN_SECRET_LENGTH = 4
 
 
@@ -162,6 +175,10 @@ def check_public() -> None:
     ]
     if docs:
         fail(f"booking documents found in the public build: {', '.join(docs)}")
+    scan_for_leaks(out)
+
+
+def scan_for_leaks(out: Path, skip: frozenset[str] = frozenset()) -> None:
     if not PRIVATE.exists():
         if os.environ.get("CHINA_TRIP_PRIVATE"):
             fail(f"CHINA_TRIP_PRIVATE is set but {PRIVATE} does not exist")
@@ -170,15 +187,15 @@ def check_public() -> None:
     values = secrets(json.loads(PRIVATE.read_text()))
     leaks = []
     for path in sorted(out.rglob("*")):
-        if not path.is_file():
+        if not path.is_file() or path.name in skip:
             continue
         text = path.read_bytes().decode("utf-8", errors="ignore")
         leaks += [(path.name, value) for value in values if value in text]
     if leaks:
         for name, value in leaks:
             print(f"LEAK in {name}: {value[:3]}… ({len(value)} chars)")
-        fail("private values found in dist/public. Do not publish.")
-    print(f"check: dist/public is clean ({len(values)} private values scanned)")
+        fail(f"private values found in {out.relative_to(ROOT)}. Do not publish.")
+    print(f"check: {out.relative_to(ROOT)} is clean ({len(values)} private values scanned)")
 
 
 # Dev builds drop the offline cache and reload when the server says the build changed.
@@ -188,6 +205,31 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations()
 new EventSource("/__events").onmessage = () => location.reload();
 </script>
 """
+
+
+def render_pages(src: Path, stem: str) -> list[Path]:
+    """Render a PDF's pages to JPEG once, cached in private/.doc-cache until the PDF changes."""
+    cache = DOC_CACHE / stem
+    stamp = cache / "source.txt"
+    sig = f"{src}|{src.stat().st_mtime_ns}"
+    if not stamp.exists() or stamp.read_text() != sig:
+        shutil.rmtree(cache, ignore_errors=True)
+        cache.mkdir(parents=True)
+        subprocess.run(
+            [
+                "pdftoppm",
+                "-r",
+                "110",
+                "-jpeg",
+                "-jpegopt",
+                "quality=72",
+                str(src),
+                str(cache / "p"),
+            ],
+            check=True,
+        )
+        stamp.write_text(sig)
+    return sorted(cache.glob("p-*.jpg"))
 
 
 def render_docs(private: dict, out: Path) -> list[str]:
@@ -208,29 +250,10 @@ def render_docs(private: dict, out: Path) -> list[str]:
                 if not src.exists():
                     fail(f"document not found: {src}")
                 stem = f"{key}-{n}"
-                cache = DOC_CACHE / stem
-                stamp = cache / "source.txt"
-                sig = f"{src}|{src.stat().st_mtime_ns}"
-                if not stamp.exists() or stamp.read_text() != sig:
-                    shutil.rmtree(cache, ignore_errors=True)
-                    cache.mkdir(parents=True)
-                    subprocess.run(
-                        [
-                            "pdftoppm",
-                            "-r",
-                            "110",
-                            "-jpeg",
-                            "-jpegopt",
-                            "quality=72",
-                            str(src),
-                            str(cache / "p"),
-                        ],
-                        check=True,
-                    )
-                    stamp.write_text(sig)
+                rendered = render_pages(src, stem)
                 shutil.copy(src, out / "docs" / f"{stem}.pdf")
                 pages = []
-                for page in sorted(cache.glob("p-*.jpg")):
+                for page in rendered:
                     name = f"docs/{stem}-{page.stem.split('-')[-1]}.jpg"
                     shutil.copy(page, out / name)
                     pages.append(name)
@@ -241,7 +264,188 @@ def render_docs(private: dict, out: Path) -> list[str]:
     return served
 
 
-def build(private: bool, dev: bool = False) -> str:
+def vault_secrets(private: dict) -> set[str]:
+    """Values of the rows the vault drops (date of birth, email, PINs). Must never be in it."""
+    found: set[str] = set()
+
+    def walk(node: object) -> None:
+        if isinstance(node, dict):
+            rows = node.get("rows")
+            if isinstance(rows, list):
+                found.update(v for k, v in rows if VAULT_DROP_ROWS.search(k) and len(v) >= 4)
+            for child in node.values():
+                walk(child)
+
+    walk(private)
+    return found
+
+
+def redact(src: Path, pages: list[Path], secrets: set[str]) -> tuple[list[bytes], int]:
+    """Black out date-of-birth and PIN text on each page image. Returns JPEG bytes and box count.
+
+    Uses the PDF's own text positions (pdftotext -bbox-layout), scaled to the image.
+    """
+    from html.parser import HTMLParser
+
+    from PIL import Image, ImageDraw
+
+    class Boxes(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__()
+            self.pages: list[tuple[float, list[list[tuple[str, tuple[float, ...]]]]]] = []
+            self.word: tuple[float, ...] | None = None
+
+        def handle_starttag(self, tag: str, attrs: list) -> None:
+            a = dict(attrs)
+            if tag == "page":
+                self.pages.append((float(a["width"]), []))
+            elif tag == "line":
+                self.pages[-1][1].append([])
+            elif tag == "word":
+                self.word = tuple(float(a[k]) for k in ("xmin", "ymin", "xmax", "ymax"))
+
+        def handle_data(self, data: str) -> None:
+            if self.word is not None:
+                self.pages[-1][1][-1].append((data, self.word))
+                self.word = None
+
+    xml = subprocess.run(
+        ["pdftotext", "-bbox-layout", str(src), "-"], capture_output=True, text=True, check=True
+    ).stdout
+    parser = Boxes()
+    parser.feed(xml)
+    out, count = [], 0
+    for i, page in enumerate(pages):
+        img = Image.open(page).convert("RGB")
+        draw = ImageDraw.Draw(img)
+        if i < len(parser.pages):
+            width, lines = parser.pages[i]
+            scale = img.width / width
+            for line in lines:
+                text = " ".join(w for w, _ in line)
+                hits = (
+                    [b for _, b in line]
+                    if REDACT_LINES.search(text)
+                    else [
+                        b for w, b in line if any(x in w or w in x for x in secrets if len(w) >= 4)
+                    ]
+                )
+                for x0, y0, x1, y1 in hits:
+                    draw.rectangle(
+                        [x0 * scale - 3, y0 * scale - 2, x1 * scale + 3, y1 * scale + 2],
+                        fill="black",
+                    )
+                    count += 1
+        buf = io.BytesIO()
+        img.save(buf, "JPEG", quality=72)
+        out.append(buf.getvalue())
+    return out, count
+
+
+def vault_key() -> tuple[bytes, bytes]:
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+
+    if not PASSPHRASE.exists() or not PASSPHRASE.read_text().strip():
+        fail(f"no passphrase in {PASSPHRASE}. Run: just new-vault-passphrase")
+    if not SALT.exists():
+        SALT.write_text(os.urandom(16).hex() + "\n")
+    salt = bytes.fromhex(SALT.read_text().strip())
+    pw = unicodedata.normalize("NFC", PASSPHRASE.read_text().strip()).encode()
+    kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=VAULT_ITERATIONS)
+    return kdf.derive(pw), salt
+
+
+def build_vault() -> None:
+    """The encrypted private copy: the public app plus vault.bin. See docs/encrypted-copy.md."""
+    import base64
+
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    if not PRIVATE.exists():
+        fail(f"{PRIVATE} is missing")
+    private = json.loads(PRIVATE.read_text())
+    secrets_ = vault_secrets(private)
+    root = Path(private.pop("docsRoot", ""))
+
+    def strip_rows(node: object) -> None:
+        if isinstance(node, dict):
+            if isinstance(node.get("rows"), list):
+                node["rows"] = [row for row in node["rows"] if not VAULT_DROP_ROWS.search(row[0])]
+            for child in node.values():
+                strip_rows(child)
+
+    strip_rows(private)
+    blobs: dict[str, list[int]] = {}
+    images = bytearray()
+    boxes = 0
+    for group in ("flights", "stays"):
+        for key, entry in private.get(group, {}).items():
+            docs = []
+            for n, (label, rel) in enumerate(entry.get("docs", [])):
+                src = root / rel
+                if not src.exists():
+                    fail(f"document not found: {src}")
+                stem = f"{key}-{n}"
+                jpegs, count = redact(src, render_pages(src, stem), secrets_)
+                boxes += count
+                names = []
+                for p, data in enumerate(jpegs, 1):
+                    name = f"docs/{stem}-{p}.jpg"
+                    blobs[name] = [len(images), len(data)]
+                    images += data
+                    names.append(name)
+                docs.append({"label": label, "pages": names})
+            if docs:
+                entry["docs"] = docs
+    meta = json.dumps({"private": private, "blobs": blobs}, ensure_ascii=False).encode()
+    leaked = [v for v in secrets_ if v.encode() in meta]
+    if leaked:
+        fail(f"{len(leaked)} dropped values still in the vault data. Not building.")
+    plain = len(meta).to_bytes(4, "big") + meta + bytes(images)
+    key, salt = vault_key()
+    iv = os.urandom(12)
+    sealed = b"CT26V1" + iv + AESGCM(key).encrypt(iv, plain, None)
+    vault = {"salt": base64.b64encode(salt).decode(), "iter": VAULT_ITERATIONS}
+    build(private=False, out_name="vault", vault=vault, vault_bin=sealed)
+    print(f"vault: {len(blobs)} pages, {boxes} redaction boxes, {len(sealed) // 1024} KB encrypted")
+
+
+def check_vault() -> None:
+    """dist/vault: no plaintext private values outside vault.bin, and vault.bin opens."""
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    out = DIST / "vault"
+    scan_for_leaks(out, skip=frozenset({"vault.bin"}))
+    sealed = (out / "vault.bin").read_bytes()
+    if sealed[:6] != b"CT26V1":
+        fail("vault.bin has the wrong header")
+    plain = AESGCM(vault_key()[0]).decrypt(sealed[6:18], sealed[18:], None)
+    meta = plain[4 : 4 + int.from_bytes(plain[:4], "big")]
+    if any(v.encode() in meta for v in vault_secrets(json.loads(PRIVATE.read_text()))):
+        fail("vault.bin holds a dropped value")
+    print("check: dist/vault is clean and vault.bin decrypts")
+
+
+def build_site() -> None:
+    """Public site at the root, encrypted copy at /private/: what gets published."""
+    build(private=False)
+    build_vault()
+    check_vault()
+    site = DIST / "site"
+    shutil.rmtree(site, ignore_errors=True)
+    shutil.copytree(DIST / "public", site)
+    shutil.copytree(DIST / "vault", site / "private")
+    print(f"built {site.relative_to(ROOT)}: public at /, encrypted copy at /private/")
+
+
+def build(
+    private: bool,
+    dev: bool = False,
+    out_name: str | None = None,
+    vault: dict | None = None,
+    vault_bin: bytes | None = None,
+) -> str:
     """Build one variant and return its build id. A dev build goes to dist/dev."""
     trip = load_trip()
     validate(trip)
@@ -254,10 +458,15 @@ def build(private: bool, dev: bool = False) -> str:
             fail("private/private.json is missing")
         trip["private"] = json.loads(PRIVATE.read_text())
 
-    out = DIST / ("dev" if dev else variant)
+    if vault:
+        variant = "vault"
+    out = DIST / (out_name or ("dev" if dev else variant))
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     extra = render_docs(trip["private"], out) if private else []
+    if vault_bin:
+        (out / "vault.bin").write_bytes(vault_bin)
+        extra = ["vault.bin"]
     if private:
         trip["private"].pop("docsRoot", None)
 
@@ -284,6 +493,7 @@ def build(private: bool, dev: bool = False) -> str:
         template.replace("__TRIP_JSON__", data)
         .replace("__PROMPT__", prompt)
         .replace("__BUILD__", build_id)
+        .replace("__VAULT__", json.dumps(vault) if vault else "null")
     )
     if dev:
         page = page.replace('navigator.serviceWorker.register("sw.js")', "Promise.reject()")
@@ -294,14 +504,14 @@ def build(private: bool, dev: bool = False) -> str:
         .replace("__VARIANT__", variant)
         .replace('"__EXTRA_ASSETS__"', ", ".join(json.dumps(x) for x in extra) or "")
     )
-    name = "China 2026 Private" if private else "China 2026"
+    name = "China 2026 Private" if private or vault else "China 2026"
     (out / "manifest.webmanifest").write_text(manifest.replace("__APP_NAME__", name))
     (out / "build-id.txt").write_text(build_id + "\n")
     (out / ".nojekyll").write_text("")
     for static in STATIC:
         shutil.copy(APP / static, out / static)
     print(f"built {out.relative_to(ROOT)} ({build_id}, {len(page) // 1024} KB page)")
-    if not private and not dev:
+    if not private and not dev and not vault:
         check_public()
     return build_id
 
@@ -310,9 +520,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--private", action="store_true", help="include private/private.json")
     parser.add_argument("--check", action="store_true", help="only scan dist/public for leaks")
+    parser.add_argument("--vault", action="store_true", help="encrypted private copy in dist/vault")
+    parser.add_argument("--site", action="store_true", help="public + vault in dist/site")
     args = parser.parse_args()
     if args.check:
         check_public()
+    elif args.vault:
+        build_vault()
+        check_vault()
+    elif args.site:
+        build_site()
     else:
         build(private=args.private)
 

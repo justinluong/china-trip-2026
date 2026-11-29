@@ -71,13 +71,13 @@ Any failure stops the run before anything is pushed.
 
 ### 6. Commit and publish
 
-The job commits the new snapshot to `main` as "China trip sheet sync", with a message like "Sheet sync 2026-12-03: 2 ideas added, Beijing dates changed", and pushes. Then it runs the same publish step as `just publish-public`, pushing the built site to `gh-pages`.
+The job commits the new snapshot to `main` as "China trip sheet sync", with a message like "Sheet sync 2026-12-03: 2 ideas added, Beijing dates changed", and pushes. Then it runs `just publish`, pushing both the public site and the encrypted private copy to `gh-pages`.
 
 It records the new hash only after the push succeeds. If the push fails, the next run tries again.
 
 ## "Matches the sheet as of ..."
 
-Every successful check, including "no change", writes `sheet-checked.json` (check time and the snapshot it matched, Sydney time) and pushes just that file to `gh-pages`. The site itself isn't rebuilt, and no Claude runs. The app fetches the file when online, keeps it for offline use, and shows the time under "Shared Google Sheet". If the file names a newer snapshot than the app holds, it says to reload. `just publish-public` copies the latest file in, so a manual publish doesn't wipe it. A failed check leaves the old time in place, so a stale time means the job has stopped.
+Every successful check, including "no change", writes `sheet-checked.json` (check time and the snapshot it matched, Sydney time) and pushes just that file to `gh-pages`. The site itself isn't rebuilt, and no Claude runs. The app fetches the file when online, keeps it for offline use, and shows the time under "Shared Google Sheet". If the file names a newer snapshot than the app holds, it says to reload. `just publish` copies the latest file in, so a manual publish doesn't wipe it. A failed check leaves the old time in place, so a stale time means the job has stopped.
 
 ## Not breaking friends' links
 
@@ -88,7 +88,7 @@ Friends' calendars live in their links and on their phones, not in this repo. So
    - A set of saved sample links in `tests/links/` covers the prompt's example, an overnight flight with `+1 SYD`, a hotel with no times, unicode titles, a bad line, and a link mangled the way chat apps mangle them.
    - Each comes with the calendar it must produce.
    - The test runs the app's real link reader, which lives in its own file so Node can load it, and fails on any difference.
-   - Both the sync job and `just publish-public` run it.
+   - Both the sync job and `just publish` run it.
 3. **The format is versioned.**
    - `CHINA26 v1`, the `#cal=` link, and the phone storage key `china-trip-2026-my-calendar` are frozen.
    - A future change becomes `CHINA26 v2`, and the app reads it alongside v1, never instead of it.

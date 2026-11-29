@@ -75,22 +75,44 @@ serve-private: build-private
 create-github-repo:
     gh repo create china-trip-2026 --public --source . --remote origin --push
 
-# Publish dist/public to the gh-pages branch. Rebuilds and leak-checks first.
+# Publish both copies in one push: the public site at /, the encrypted private copy at /private/.
+# Builds and checks both first (leak scan, vault decrypt test). This is the default way to publish.
 [group('publish')]
-publish-public: build-public
+publish:
     #!/usr/bin/env bash
     set -euo pipefail
+    uv run scripts/build.py --site
     remote=$(git remote get-url origin)
     # Keep the sheet sync's "checked" time, which it pushes on its own every 3 hours.
     checked="$HOME/Library/Application Support/china-trip-sync/sheet-checked.json"
-    [ -f "$checked" ] && cp "$checked" dist/public/sheet-checked.json
-    cd dist/public
+    [ -f "$checked" ] && cp "$checked" dist/site/sheet-checked.json
+    cd dist/site
     rm -rf .git
     git init -q -b gh-pages
     git add -A
-    git commit -q -m "publish: build $(cat build-id.txt)"
+    git commit -q -m "publish: public $(cat build-id.txt) + private $(cat private/build-id.txt)"
     git push -f "$remote" gh-pages
     rm -rf .git
+
+# Old name, kept so nothing that calls it breaks. Publishes both copies, same as `just publish`.
+alias publish-public := publish
+
+# Make the passphrase for the encrypted copy: 6 random words in private/vault-passphrase.txt.
+# Refuses to overwrite one. Changing it later means each phone asks for the new one once.
+[group('publish')]
+new-vault-passphrase:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    f=private/vault-passphrase.txt
+    [ -s "$f" ] && { echo "$f already exists. Delete it first to make a new one."; exit 1; }
+    python3 -c 'import secrets,re;w=[x for x in open("/usr/share/dict/words").read().split() if re.fullmatch("[a-z]{4,7}",x)];print("-".join(secrets.choice(w) for _ in range(6)))' > "$f"
+    chmod 600 "$f"
+    echo "Saved to $f. Copy it with: just copy-vault-passphrase"
+
+# Copy the passphrase to the clipboard. With Universal Clipboard it pastes straight into the iPhone.
+[group('publish')]
+copy-vault-passphrase:
+    @tr -d '\n' < private/vault-passphrase.txt | pbcopy && echo "Passphrase copied. Paste it on your phone within 2 minutes."
 
 # One-time, after the first publish: serve the gh-pages branch with GitHub Pages.
 [group('publish')]
