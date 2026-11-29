@@ -859,6 +859,56 @@
     "- Check Transport NSW for trackwork"
    ],
    "priv": "transfers.syd-home"
+  },
+  {
+   "id": "act-sh-ng-open",
+   "kind": "activity",
+   "status": "open",
+   "title": "MAYBE · Open training at Nomadic Grappling",
+   "short": "MAYBE · Open mat, Nomadic Grappling",
+   "start": "2026-12-31T10:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-31T11:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "# Key info",
+    "- Jozef Chen's gym. Open training 10–11",
+    "- Check holiday hours on Instagram @nomadicgrappling or WeChat Nomadicgrappling",
+    "- Decide on the morning. Pack a rashguard and shorts",
+    "# Getting there · DiDi, about 35 min",
+    "- Leave the Homeinn about 09:20",
+    "- To: 徐汇创意园蒲汇塘路50号三楼3A · Unit 3A, 3rd floor, 50 Puhuitang Road, Xuhui Creative Park",
+    "# Show the driver",
+    "> 请送我去上海市徐汇区蒲汇塘路50号，徐汇创意园。 | Take me to 50 Puhuitang Road, Xuhui Creative Park, Xuhui District",
+    "# More",
+    "- Classes in English and Mandarin",
+    "- Schedule from their 15 Oct post. Open training after a class only needs that class booked"
+   ]
+  },
+  {
+   "id": "act-sh-ng-adv",
+   "kind": "activity",
+   "status": "open",
+   "title": "MAYBE · Advanced class (leg locks) at Nomadic Grappling",
+   "short": "MAYBE · Leg lock class, Nomadic Grappling",
+   "start": "2026-12-31T12:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-31T13:00",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "# Key info",
+    "- Advanced class, leg locks, 12–1",
+    "- Probably needs booking ahead. Ask on WeChat Nomadicgrappling",
+    "- Back at the hotel about 13:45 if you stay for this",
+    "# Getting there · DiDi, about 35 min",
+    "- Leave the Homeinn about 09:20",
+    "- To: 徐汇创意园蒲汇塘路50号三楼3A · Unit 3A, 3rd floor, 50 Puhuitang Road, Xuhui Creative Park",
+    "# Show the driver",
+    "> 请送我去上海市徐汇区蒲汇塘路50号，徐汇创意园。 | Take me to 50 Puhuitang Road, Xuhui Creative Park, Xuhui District",
+    "# More",
+    "- 1–2pm is open training if you want to keep rolling",
+    "- NYE is free either way"
+   ]
   }
  ]
 }
