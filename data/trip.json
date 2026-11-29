@@ -615,6 +615,38 @@
     "- Short walk to Guanyinqiao, a busy pedestrian shopping street",
     "- Front desk: +86 23 6771 6666"
    ]
+  },
+  {
+   "id": "tx-cd-ctu",
+   "kind": "transfer",
+   "status": "plan",
+   "title": "Getting to the flight by DiDi · Wanda Reign Chengdu → Shuangliu T1",
+   "short": "DiDi · Wanda Reign → CTU T1 flight",
+   "start": "2026-12-30T10:00",
+   "tz": "Asia/Shanghai",
+   "end": "2026-12-30T12:55",
+   "endTz": "Asia/Shanghai",
+   "meta": [
+    "# Key info",
+    "- Leave the hotel 10:00, at Shuangliu T1 by 10:55",
+    "- Shuangliu (CTU), not Tianfu (TFU). About an hour apart",
+    "- Check-in closes 12:10",
+    "# Plan A · DiDi, 30–45 min",
+    "- Book in Alipay, scheduled for 10:00",
+    "- From: 成都万达瑞华酒店(太古里店) · Wanda Reign Chengdu (Taikoo Li)",
+    "- To: 成都双流国际机场 T1 · Chengdu Shuangliu Airport T1",
+    "# Plan B · Taxi from the front desk",
+    "> 请帮我叫一辆出租车，10:00去成都双流国际机场1号航站楼。 | Please call me a taxi for 10:00 to Chengdu Shuangliu Airport Terminal 1",
+    "# Plan C · Metro, about 60 min",
+    "- Walk to 春熙路 · Chunxi Road, Line 3 to 太平园 · Taipingyuan",
+    "- Change to Line 10 for 双流机场1航站楼 · Shuangliu Airport T1",
+    "- Check the route in Alipay or Amap first. Leave by 09:45",
+    "# Show the driver",
+    "> 请送我去成都双流国际机场1号航站楼，不是天府机场。 | Take me to Chengdu Shuangliu Airport Terminal 1, not Tianfu Airport",
+    "# More",
+    "- Check out on the way out. Usual check-out is 12:00",
+    "- Carry-on 8 kg, checked 20 kg"
+   ]
   }
  ]
 }
