@@ -371,17 +371,18 @@ function layout(items){items.sort((a,b)=>a.top-b.top);let cluster=[],end=-1;cons
     cluster.forEach((it)=>{it.lanes=lanes.length;out.push(it)});cluster=[]}
   items.forEach((it)=>{if(it.top>=end&&cluster.length)flush();cluster.push(it);end=Math.max(end,it.bot)});if(cluster.length)flush();return out}
 /* A flight that changes time zone shows each end's local times on the block: city, then times, for both cities. */
-function zoneLines(e,tip){if(e.kind!=="flight"||!e.endTz||e.endTz===e.tz)return '<span>'+esc(tip)+'</span>';
-  const ends=e.short.replace(/^.*·\s*/,"").split(" → "),from=ends[0]||"",to=ends[ends.length-1]||"";
-  const line=(city,z)=>'<span class="zl"><em>'+esc(city)+'</em>'+hhmm(e.s,z)+"–"+hhmm(e.e,z)+"</span>";
-  return line(from,e.tz)+line(to,e.endTz)}
+/* Any other block whose own zone differs from the zone being viewed shows its local times first, then the viewed zone's. */
+function zoneLines(e,tip,vz){const line=(city,z)=>'<span class="zl"><em>'+esc(city)+'</em>'+hhmm(e.s,z)+"–"+hhmm(e.e,z)+"</span>";
+  if(e.kind==="flight"&&e.endTz&&e.endTz!==e.tz){const ends=e.short.replace(/^.*·\s*/,"").split(" → ");return line(ends[0]||"",e.tz)+line(ends[ends.length-1]||"",e.endTz)}
+  if(e.tz&&vz&&e.tz!==vz&&offsetMin(e.tz,e.s)!==offsetMin(vz,e.s))return line(SHORT[e.tz]||e.tz,e.tz)+line(SHORT[vz]||vz,vz);
+  return '<span>'+esc(tip)+'</span>'}
 function column(iso,H,narrow){const w=windowOf(iso),pxMin=H/60,items=[];
   timedOn(iso).forEach((e)=>{const s=Math.max(e.s,w.ws),en=Math.min(e.e,w.we),top=(s-w.ws)/6e4*pxMin;
     const h=Math.max((en-s)/6e4*pxMin,narrow?20:40);items.push({e,top,bot:top+h,h})});
   let html=layout(items).map((it)=>{const e=it.e,wd=100/it.lanes;
     const label=(e.kind==="flight"?"✈ ":e.kind==="idea"?"Idea · ":"")+e.short,ps=psub(e);
     const tip=e.s===e.e?hhmm(e.s,w.z):hhmm(e.s,w.z)+"–"+hhmm(e.e,w.z);
-    const hi=(e.seg||e.house)?HOUSE:"",ot=ownTag(e),point=e.s===e.e||it.h<34,inner=point?'<b>'+hi+esc(label)+' <span>'+esc(tip)+'</span></b>'+ot:'<b>'+hi+esc(label)+'</b>'+(ps?'<i>'+esc(ps)+'</i>':'')+ot+zoneLines(e,tip);
+    const hi=(e.seg||e.house)?HOUSE:"",ot=ownTag(e),point=e.s===e.e||it.h<34,inner=point?'<b>'+hi+esc(label)+' <span>'+esc(tip)+'</span></b>'+ot:'<b>'+hi+esc(label)+'</b>'+(ps?'<i>'+esc(ps)+'</i>':'')+ot+zoneLines(e,tip,w.z);
     return '<a class="ev '+esc(e.kind)+(e.status==="open"?" open":"")+(e.cal!=="justin"?" other":"")+(point?" point":"")+(state.sel===e.id?" sel":"")+'" href="#day-'+iso+'" data-ev="'+esc(e.id)+'" data-d="'+iso+'" style="--c:'+evColor(e)+';top:'+it.top+'px;height:'+it.h+'px;left:calc('+(it.lane*wd)+'% + 2px);width:calc('+wd+'% - 4px)" title="'+esc(e.title+", "+tip)+'">'+inner+'</a>'}).join("");
   const now=Date.now();if(now>=w.ws&&now<w.we)html+='<div class="nowline" style="top:'+((now-w.ws)/6e4*pxMin)+'px"></div>';
   return '<div class="col'+(inTrip(iso)?"":" out")+'">'+html+"</div>"}
