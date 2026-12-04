@@ -395,44 +395,47 @@
   {
    "id": "act-sh-bj-train",
    "kind": "activity",
-   "status": "open",
-   "title": "TO BE BOOKED · Train Shanghai → Beijing",
-   "short": "TO BE BOOKED · Train Shanghai → Beijing",
+   "status": "booked",
+   "title": "Train G510 Shanghai → Beijing",
+   "short": "G510 Shanghai → Beijing",
    "start": "2027-01-02T10:10",
    "tz": "Asia/Shanghai",
    "end": "2027-01-02T14:40",
    "endTz": "Asia/Shanghai",
    "meta": [
     "# Key info",
-    "- Shanghai Hongqiao → Beijing South, first class",
-    "- Leave the Homeinn by 08:55",
+    "- G510, Shanghai Hongqiao → Beijing South, first class",
+    "- Leave the Homeinn by 08:40",
     "- Passport is the ticket",
-    "# Metro Line 10, about 50 min",
+    "# Metro Line 10, about 45 min",
     "- To Hongqiao Railway Station",
     "# More",
-    "- Sales open 05:00 on 19 Dec"
+    "- Reserved. Tickets are bought automatically when sales open at 05:00 on 19 Dec"
    ],
    "priv": "trains.sh-bj"
   },
   {
    "id": "act-bj-wall",
    "kind": "activity",
-   "status": "open",
-   "title": "TO BE BOOKED · Great Wall at Mutianyu, private tour",
-   "short": "TO BE BOOKED · Great Wall, Mutianyu",
+   "status": "booked",
+   "title": "Great Wall at Mutianyu, private tour",
+   "short": "Great Wall, Mutianyu",
    "start": "2027-01-03T07:30",
    "tz": "Asia/Shanghai",
    "end": "2027-01-03T15:00",
    "endTz": "Asia/Shanghai",
    "meta": [
     "# Key info",
-    "- Private car from the Atour, 1.5 hours each way",
+    "- Private car from the Atour at 07:30, 1.5 hours each way",
+    "- The car stops about 150 m from the hotel entrance. Ask the front desk where the pick-up point (上车点) is the night before",
+    "- Be downstairs by 07:20",
     "- Bring your passport. Entry is real-name",
     "- Gloves and a beanie, −5 to −10 °C with wind",
     "# More",
     "- Enclosed cable car both ways to Tower 14",
     "- Back in the city about 15:00"
-   ]
+   ],
+   "priv": "activities.bj-wall"
   },
   {
    "id": "fl-pek-hnd",
