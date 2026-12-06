@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🏮 China 2026</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="China 2026">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+/* VOICE everyday: a travel calendar you check on the move
+   IDEA a phone calendar app, set to the trip
+   PICTURE the calendar itself: day and week time grids, and a whole-trip month grid with the route ribbon
+   COLOUR Claude's ivory ground, near-black ink, clay accent; one muted tint per city
+   TYPE system serif for headings, system sans for everything else (no web fonts: must work offline)
+   LAYOUT title and controls on top; the grid fills the rest. Day view puts details beside the grid on a laptop, below it on a phone */
+/* Signal palette: white, cool hairlines, black selected states, red as the one loud colour.
+   Calendars: Justin red, shared sheet blue, a friend's own calendar green. */
+:root{--bg:#ffffff;--surface:#ffffff;--sunk:#f4f5f7;--line:#e4e7eb;--ink:#0b0b0c;--muted:#5f6368;--accent:#e0291b;--accent-ink:#b81f13;--accent-soft:#fde7e5;--now:#e0291b;
+  --display:"Avenir Next","Futura","Helvetica Neue",-apple-system,"Segoe UI",sans-serif;--seal:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --serif:ui-serif,"New York",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0f11;--surface:#16181b;--sunk:#1d2024;--line:#2b2f35;--ink:#f5f6f7;--muted:#9aa0a6;--accent:#ff4b3e;--accent-ink:#ff7a70;--accent-soft:#3a1714;--now:#ff4b3e;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+.wrap{max-width:none;margin:0 auto;padding-left:max(16px,2vw,env(safe-area-inset-left,0px));padding-right:max(16px,2vw,env(safe-area-inset-right,0px))}
+@media (min-width:601px){.wrap{padding-right:max(48px,6vw,env(safe-area-inset-right,0px))}}
+header{padding-block:18px 10px}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between}
+h1{font:800 34px/1 var(--display);letter-spacing:-.035em;margin:0;display:flex;align-items:center;gap:12px}
+h1 .seal{flex:none;width:38px;height:38px;border-radius:7px;background:var(--accent);color:#fff;font:700 25px/38px var(--seal);text-align:center;letter-spacing:0;transform:rotate(-5deg);box-shadow:0 2px 6px rgba(224,41,27,.3)}
+h1 .yr{font-weight:300;color:var(--accent)}
+.seg{display:inline-flex;background:#f1f2f4;border-radius:10px;padding:3px;gap:2px}
+@media (prefers-color-scheme:dark){.seg{background:var(--sunk)}}
+.seg a,.seg button{font:inherit;border:0;background:none;cursor:pointer;padding:7px 14px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px}
+.seg a[aria-current=page],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.nav{display:flex;align-items:center;gap:6px}
+.toggles{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.nav h2{font:600 19px/1.2 var(--display);letter-spacing:-.01em;margin:0 6px;white-space:nowrap}
+.btn{font:inherit;font-size:14px;font-weight:500;min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.icon{width:36px;justify-content:center;padding:0;font-size:18px}
+/* Previous and next are the page's primary actions, so they get the most visual weight. */
+#prev,#next{width:40px;height:40px;min-height:40px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-size:22px;line-height:1;padding-bottom:2px}
+#prev:hover,#next:hover{background:color-mix(in srgb,var(--ink) 82%,var(--bg))}
+#prev:active,#next:active{transform:scale(.94)}
+.tz{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.tz .seg a,.tz .seg button{padding:6px 11px}
+.ev i,.what+.psub{font-style:normal;color:var(--accent-ink);font-size:12px;display:block;overflow-wrap:anywhere}
+.what+.psub{font-size:14px;white-space:normal}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-bottom:48px}
+/* time grid */
+.cal{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:clip}
+.stick{background:var(--surface)}
+@media (max-width:999px){.stick{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;box-shadow:0 1px 0 var(--line)}}
+.row{display:grid;grid-template-columns:48px repeat(var(--n),minmax(0,1fr))}
+.head{border-bottom:1px solid var(--line)}
+.head a{display:flex;flex-direction:column;align-items:center;padding:6px 2px;color:var(--ink);text-decoration:none;border-left:1px solid var(--line);gap:1px}
+.head .wd{font-size:12px;color:var(--muted)}
+.head .dn{font-size:18px;font-weight:600;line-height:1.1;width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+.head a.today .dn{background:var(--accent);color:#fff}
+.head .ct{font-size:12px;font-weight:600}
+.allday{border-bottom:1px solid var(--line);min-height:30px}
+.allday>div{border-left:1px solid var(--line);padding:4px 3px;display:flex;flex-direction:column;gap:3px}
+.lbl{font-size:11px;color:var(--muted);padding:6px 4px;text-align:right}
+.chip{font-size:12px;font-weight:500;padding:2px 6px;border-radius:5px;overflow:hidden;overflow-wrap:break-word;line-height:1.3;border-left:3px solid var(--c,var(--line));background:color-mix(in srgb,var(--c,var(--line)) 16%,var(--surface));color:var(--ink);text-decoration:none;display:block}
+.chip.stay.open{background:transparent;border:1px dashed color-mix(in srgb,var(--c) 60%,var(--line));border-left:3px dashed var(--c);color:var(--muted)}
+.body{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.col{position:relative;border-left:1px solid var(--line);height:calc(24 * var(--h));background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--h) - 1px),var(--line) calc(var(--h) - 1px),var(--line) var(--h))}
+.col.out{background-color:var(--sunk)}
+.hours{position:relative;height:calc(24 * var(--h))}
+.hours span{position:absolute;right:6px;font-size:11px;color:var(--muted);transform:translateY(-50%);font-variant-numeric:tabular-nums}
+.ev{position:absolute;border-radius:6px;padding:3px 6px;font-size:12px;line-height:1.3;overflow:hidden;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 18%,var(--surface));color:var(--ink);text-decoration:none;display:block}
+.ev.flight{--c:var(--accent);background:var(--accent-soft)}
+.ev b{font-weight:600;display:inline;overflow-wrap:break-word}
+.ev:not(.point) b{display:block}
+.body::-webkit-scrollbar{display:none}
+.ev span{color:var(--muted);white-space:nowrap}
+.ev.point{padding-block:3px}
+.ev .zl{display:block}.ev .zl em{display:block;font-style:normal;font-weight:600;color:var(--ink);margin-top:2px}
+.ev.point span{font-weight:400}
+.ev.transfer{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,var(--surface)) 0 6px,color-mix(in srgb,var(--c) 6%,var(--surface)) 6px 12px);border-left:3px solid var(--c)}
+.ev.open{background:transparent;border:1px dashed color-mix(in srgb,var(--c) 60%,var(--line));border-left:3px dashed var(--c);color:var(--muted)}
+.ico{width:.95em;height:.95em;vertical-align:-.1em;margin-right:.3em}
+.own{font-style:normal;font-size:10px;font-weight:600;line-height:1;padding:2px 5px;border-radius:999px;background:var(--oc);color:#fff;margin-right:5px;vertical-align:1px;display:inline-block}
+.own .ini{display:none}
+.chip{display:flex;flex-wrap:wrap;align-items:flex-start;gap:2px 4px}.chip .ct{flex:1 0 auto;max-width:100%}.chip .own{flex:none;margin:1px 0 0}.ev.point .own{margin:0 0 0 4px}
+
+.ev:not(.point) .own{margin-top:2px}
+.ev .own span,.own span{color:inherit;white-space:nowrap}
+.srcl .own{font-size:11px}
+.ev.sel{box-shadow:0 0 0 2px var(--accent)}
+.nowline{position:absolute;left:0;right:0;height:2px;background:var(--now);z-index:2}
+.nowline::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--now)}
+/* day view */
+.dayview{display:grid;gap:16px}
+@media (min-width:900px){.dayview{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.details{position:sticky;top:12px}}
+.details{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card h3{font:500 18px/1.25 var(--serif);margin:0}
+.card .zh{font-size:15px}
+.item{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;padding-block:10px;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item .t{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;min-width:52px}
+.item .t small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.item .what{font-weight:600}
+.meta{color:var(--muted);font-size:14px}
+.tag{font-size:12px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.tag.ok{background:color-mix(in srgb,#3f8f5f 18%,var(--surface));color:color-mix(in srgb,#3f8f5f 75%,var(--ink))}
+.tag.open{background:var(--accent-soft);color:var(--accent-ink)}
+.tag.plan{background:color-mix(in srgb,#4b5563 14%,var(--surface));color:color-mix(in srgb,#4b5563 80%,var(--ink))}
+ul.notes{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+ul.notes li.nh{list-style:none;margin:20px 0 3px -18px;font-weight:600;color:var(--ink)}ul.notes li.nh:first-child{margin-top:4px}ul.notes li.ns{margin:1px 0}ul.notes li.tr{list-style:none;margin:6px 0 6px -18px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sunk)}ul.notes li.tr .zh{display:block;font-size:18px;line-height:1.35;color:var(--ink)}ul.notes li.tr .en{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+dl.rows{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:6px 0 0;font-size:14px}
+dl.rows dt{color:var(--muted)}
+dl.rows dd{margin:0;overflow-wrap:anywhere}
+.private{border-left:3px solid var(--accent);padding-left:10px;margin-top:4px}
+.private a{color:var(--accent-ink);font-size:14px}
+.empty{color:var(--muted)}
+/* calendars */
+.layout{display:grid;gap:16px;align-items:start}
+@media (min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 220px}.side{order:2}#view{order:1}}
+/* Laptop: the page never scrolls. The header stays, the layout fills the rest of the window, and only the calendar scrolls inside it. */
+@media (min-width:1000px){
+  html,body{height:100%;overflow:hidden}
+  body{box-sizing:border-box;display:flex;flex-direction:column}
+  body>header,body>.layout{width:100%;box-sizing:border-box}
+  body>header{flex:none}
+  .layout{flex:1;min-height:0;align-items:stretch;padding-bottom:16px}
+  .side{min-height:0;overflow-y:auto}
+  #view{min-height:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin}
+  #view>*{flex-shrink:0}
+  #view>.cal,#view>.dayview{flex:1 1 0;min-height:0}
+  .cal{display:flex;flex-direction:column}
+  .cal>.row,.cal>.stick{flex:none}
+  .cal>.body{flex:1 1 0;min-height:0;overflow-y:auto}
+  .dayview{grid-template-rows:minmax(0,1fr);align-items:stretch}
+  .dayview>.cal{min-height:0}
+  .dayview>.details{position:static;min-height:0;overflow-y:auto;scrollbar-width:thin}
+}
+#view{min-width:0}
+.side{display:flex;flex-direction:column;gap:6px}
+.side h3{font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 2px 4px}
+.create{font:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:16px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:none;text-align:left}
+.create span{font-size:26px;font-weight:300;line-height:1;color:var(--accent)}
+.cals{display:flex;flex-direction:column;gap:1px}
+.cals button{font:inherit;font-size:14px;display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;border:0;background:none;color:var(--ink);cursor:pointer;text-align:left}
+.cals button:hover{background:var(--sunk)}
+.cals i{flex:none;width:16px;height:16px;border-radius:4px;border:2px solid var(--c);background:var(--c);position:relative}
+.cals button[aria-pressed=true] i::after{content:"";position:absolute;left:4px;top:0;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cals button[aria-pressed=false] i{background:transparent}
+.cals small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+@media (max-width:999px){.side{flex-direction:row;flex-wrap:wrap;align-items:center}.side h3{display:none}.cals{flex-direction:row;flex-wrap:wrap}.create{padding:10px 14px;font-size:14px}.create span{font-size:20px}}
+.ev.idea{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,var(--surface)) 0 6px,var(--surface) 6px 12px);border:1px dashed color-mix(in srgb,var(--c) 70%,var(--line));border-left:3px dashed var(--c)}
+.ev.idea b{font-weight:500;font-style:italic}
+.tag.idea{background:transparent;border:1px dashed var(--muted);color:var(--muted)}
+.item.idea .what{font-style:italic;font-weight:500}
+/* create your own calendar */
+.create b{font-weight:600}
+.dlg{position:fixed;z-index:15;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.2);padding:20px;display:flex;flex-direction:column;gap:14px}
+#dscrim{z-index:14}
+.dlg h2{font:500 24px/1.2 var(--serif);margin:0;padding-right:40px}
+.dlg .x{position:absolute;top:14px;right:14px}
+.dlg ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.dlg .primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.dlg details{font-size:14px}
+.dlg details pre{white-space:pre-wrap;font:12px/1.45 ui-monospace,Menlo,monospace;background:var(--sunk);border-radius:8px;padding:12px;max-height:280px;overflow:auto}
+.dlg textarea{font:14px/1.4 ui-monospace,Menlo,monospace;width:100%;min-height:90px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.dlg .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dlg .msg{font-size:14px}
+.dlg .msg.err{color:var(--accent-ink)}
+.dlg .msg ul{margin:4px 0 0;padding-left:18px}
+.dlg .mine{border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--muted)}
+.dlg h3{font-size:15px;margin:0}
+.toast{position:fixed;z-index:30;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+/* event panel */
+.scrim{position:fixed;inset:0;background:rgba(20,20,19,.25);z-index:10}
+.panel{position:fixed;z-index:11;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.18);overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+@media (min-width:601px){.panel{top:12px;right:12px;bottom:12px;width:min(400px,calc(100vw - 24px));border-radius:14px}}
+@media (max-width:600px){.panel{left:0;right:0;bottom:0;max-height:82svh;border-radius:16px 16px 0 0}}
+.panel .phead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panel .phead span{color:var(--muted);font-size:14px}
+.panel .item{border-top:0;padding-top:0}
+.panel .card{padding:0;border:0}
+.panel .open-day{color:var(--accent-ink);font-size:14px;font-weight:500}
+.docs{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.doc{font:inherit;font-size:14px;font-weight:500;text-align:left;display:flex;align-items:center;gap:2px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.doc span{margin-left:auto;color:var(--muted);font-weight:400;font-size:12px}
+.viewer{position:fixed;inset:0;z-index:20;background:var(--sunk);display:flex;flex-direction:column}
+.viewer .vbar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line)}
+.viewer .vbar b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer .vbar a{color:var(--accent-ink);font-size:14px;white-space:nowrap}
+.viewer .pages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:12px}
+.viewer img{width:100%;max-width:860px;height:auto;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);border-radius:4px}
+/* trip view */
+.ribbon{display:flex;height:56px;border-radius:10px;overflow:hidden;margin-bottom:6px}
+.ribbon a{flex:var(--w) 1 0;background:var(--c);color:#fff;text-decoration:none;padding:6px 8px;display:flex;flex-direction:column;justify-content:center;container-type:inline-size;border-right:2px solid var(--bg)}
+.ribbon a:last-child{border-right:0}
+.ribbon b{font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ribbon span{font-size:12px;opacity:.9;white-space:nowrap}
+.ribbon a.open{background:repeating-linear-gradient(135deg,var(--c) 0 8px,color-mix(in srgb,var(--c) 80%,#fff) 8px 16px)}
+.ribbon i{display:none;font-style:normal;font-weight:700;font-size:13px}
+@container (max-width:64px){.ribbon span{display:none}}
+@container (max-width:80px){.ribbon b{display:none}.ribbon i{display:block}}
+.summary{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:14px;margin:8px 0 14px}
+.summary b{color:var(--ink)}
+.month{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.mhead,.mweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.mhead div{font-size:12px;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+.mweek+.mweek{border-top:1px solid var(--line)}
+.cell{min-height:104px;padding:6px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:3px;color:var(--ink);text-decoration:none;border-top:3px solid var(--c,transparent)}
+.cell:first-child{border-left:0}
+.cell.out{background:var(--sunk);color:var(--muted)}
+.cell .dn{font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:4px}
+.cell.today .dn span:first-child{background:var(--accent);color:#fff;border-radius:999px;padding:0 6px}
+.cell .city{font-size:12px;font-weight:600;color:color-mix(in srgb,var(--c) 70%,var(--ink));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .ln{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .glyphs{display:none;font-size:12px;color:var(--accent-ink)}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .row{grid-template-columns:36px repeat(var(--n),minmax(0,1fr))}
+  .week .ev span,.week .ev i,.week .chip .long{display:none}
+  .week .own{display:none}
+  .week .ev b{overflow-wrap:anywhere;hyphens:auto}
+  .week .ev.point{height:auto!important;min-height:20px;z-index:1}.week .ev:not(.point) b{display:block}
+  .week .chip{font-size:12px;padding:2px 4px}.week .chip .ct{overflow-wrap:anywhere}
+  .week .ev{padding:2px 4px;font-size:12px;line-height:1.25}
+  .head .dn{font-size:15px;width:26px;height:26px}
+  .cell{min-height:64px;padding:4px}
+  .cell .ln,.cell .city .long{display:none}
+  .cell .glyphs{display:block}
+  .nav h2{font-size:17px}
+}
+.offline{font:inherit;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);cursor:pointer;text-align:left}
+.offline.done{background:none;font-weight:500;color:var(--muted)}
+.dlg p{margin:0;font-size:16px;line-height:1.45}
+.dlg ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.dlg h3{margin:4px 0 0;font-size:17px}
+.dlg .aux{border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--muted)}.dlg .aux ul{font-size:14px;gap:4px;margin-top:6px;padding-left:18px}.dlg .aux b{color:var(--ink)}
+/* encrypted private copy: unlock screen and lock button */
+.unlock{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+.unlock form{width:min(360px,100%);display:flex;flex-direction:column;gap:12px}
+.unlock h1{margin:0 0 4px}
+.unlock p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.unlock input{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.unlock input:focus{outline:none;border-color:var(--ink)}
+.unlock button{font:inherit;font-size:16px;font-weight:600;padding:12px 16px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.unlock button:disabled{opacity:.6}
+.unlock .err{color:var(--accent-ink);font-size:14px;min-height:1.2em}
+.unlock .skip{color:var(--muted);font-size:14px;background:none;padding:4px;font-weight:400}
+.lock{font:inherit;font-size:13px;color:var(--muted);background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <h1 id="title"><span class="seal" aria-hidden="true">中</span><span>China <span class="yr">2026</span></span></h1>
+  </div>
+  <div class="bar">
+    <div class="toggles"><nav class="seg" id="views" aria-label="Calendar view"></nav><div class="tz"><span>Times in</span><div class="seg" id="zone" role="group" aria-label="Time zone"></div></div></div>
+    <div class="nav"><button class="btn icon" id="prev" type="button" aria-label="Previous">‹</button><h2 id="label"></h2><button class="btn icon" id="next" type="button" aria-label="Next">›</button><button class="btn" id="today" type="button">Today</button></div>
+  </div>
+</header>
+<div class="wrap layout">
+  <aside class="side">
+    <button type="button" class="create" id="create"><span>+</span><b id="createlbl">Create your own calendar</b></button>
+    <button type="button" class="offline" id="offline"></button>
+    <h3>Calendars</h3>
+    <div class="cals" id="cals" role="group" aria-label="Calendars"></div>
+  </aside>
+  <main id="view"></main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" hidden aria-label="Event details"></aside>
+<div class="viewer" id="viewer" hidden role="dialog" aria-label="Document"></div>
+<div class="scrim" id="dscrim" hidden></div>
+<div class="dlg" id="dlg" hidden role="dialog" aria-labelledby="dlgtitle"></div>
+<div class="toast" id="toast" hidden role="status"></div>
+<div class="unlock" id="unlock" hidden><form id="unlockform" autocomplete="on">
+  <h1><span class="seal" aria-hidden="true">中</span><span>China <span class="yr">2026</span></span></h1>
+  <p>Your bookings and documents are encrypted. Enter the passphrase once. This app remembers it until you tap Lock.</p>
+  <input type="text" name="username" value="China 2026 Private" autocomplete="username" hidden>
+  <input type="password" id="pass" name="password" autocomplete="current-password" placeholder="Passphrase" aria-label="Passphrase" required>
+  <div class="err" id="unlockerr" role="alert"></div>
+  <button type="submit" id="unlockbtn">Unlock</button>
+  <button type="button" class="skip" id="unlockskip">Continue without bookings</button>
+</form></div>
+
+<script>
+const TRIP={"title":"China 2026","start":"2026-12-12","end":"2027-01-08","zones":[{"id":"Australia/Sydney","label":"Sydney","short":"Sydney"},{"id":"Asia/Shanghai","label":"China and Hong Kong","short":"China"},{"id":"Asia/Tokyo","label":"Tokyo","short":"Tokyo"}],"segments":[{"id":"xm","city":"Xiamen","abbr":"XM","tz":"Asia/Shanghai","from":"2026-12-12","to":"2026-12-19","status":"booked","hotel":"Homeinn · neo (Xiamen Culture and Arts Center)","zh":"如家酒店·neo(厦门文化艺术中心人才市场地铁站店)","addr":"5th Floor, Building A, Talent Center Compound, No. 319 Hubin East Road, Siming District, Xiamen","addrZh":"福建厦门思明区湖滨东路319号人才中心院内A栋5层","phone":"+86 592 592 2666","priv":"stays.xm","stay":"Homeinn Xiamen"},{"id":"hk","city":"Hong Kong","abbr":"HK","tz":"Asia/Hong_Kong","from":"2026-12-19","to":"2026-12-21","status":"booked","hotel":"The Harbourview (Chinese YMCA of Hong Kong)","zh":"灣景國際-香港中華基督教青年會","addr":"No. 4 Harbour Road, Wan Chai, Hong Kong","addrZh":"香港灣仔港灣道4號","phone":"+852 2802 0111","priv":"stays.hk","stay":"The Harbourview"},{"id":"sz","city":"Shenzhen","abbr":"SZ","tz":"Asia/Shanghai","from":"2026-12-21","to":"2026-12-23","status":"booked","hotel":"Atour Hotel (Luohu Shuibei IBC)","zh":"深圳罗湖水贝IBC亚朵酒店","addr":"Tower A, Shuibei Jewelry Headquarters Building, No. 3008 Buxin Road, Luohu District, Shenzhen","addrZh":"广东深圳罗湖区东晓街道布心路3008号水贝珠宝总部大厦A座","phone":"+86 189 0248 3771","priv":"stays.sz","stay":"Atour Shenzhen"},{"id":"gz","city":"Guangzhou","abbr":"GZ","tz":"Asia/Shanghai","from":"2026-12-23","to":"2026-12-26","status":"booked","hotel":"JI Hotel (Tianhe Sports Center)","zh":"全季酒店(广州天河体育中心店)","addr":"No. 365 Tianhe North Road, Tianhe District, Guangzhou","addrZh":"广东广州天河区天河北路365号","phone":"+86 20 2213 0666","priv":"stays.gz","stay":"JI Hotel Guangzhou"},{"id":"cq","city":"Chongqing","abbr":"CQ","tz":"Asia/Shanghai","from":"2026-12-26","to":"2026-12-28","status":"booked","hotel":"DoubleTree by Hilton Chongqing North","zh":"重庆江北希尔顿逸林酒店","addr":"Building B, Sincere Center, No. 68 Yanghe Yi Road, Liangjiang New Area, Chongqing","addrZh":"重庆两江新区洋河一路68号协信中心B栋","phone":"+86 23 6771 6666","priv":"stays.cq","stay":"DoubleTree Chongqing"},{"id":"cd","city":"Chengdu","abbr":"CD","tz":"Asia/Shanghai","from":"2026-12-28","to":"2026-12-30","status":"booked","hotel":"Wanda Reign Chengdu (Taikoo Li)","zh":"成都万达瑞华酒店(太古里店)","addr":"No. 9 Binjiang Middle Road, Jinjiang District, Chengdu","addrZh":"四川成都锦江区滨江中路9号","phone":"+86 28 8621 8888","priv":"stays.cd","stay":"Wanda Reign Chengdu"},{"id":"sh","city":"Shanghai","abbr":"SH","tz":"Asia/Shanghai","from":"2026-12-30","to":"2027-01-02","status":"booked","hotel":"Homeinn Selected Hotel (Bund City God Temple)","zh":"如家商旅酒店(上海外滩城隍庙店)","addr":"No. 699 Fuxing East Road, Huangpu District, Shanghai","addrZh":"上海黄浦区复兴东路699号","phone":"+86 21 6334 5888","priv":"stays.sh","stay":"Homeinn Shanghai"},{"id":"bj","city":"Beijing","abbr":"BJ","tz":"Asia/Shanghai","from":"2027-01-02","to":"2027-01-04","status":"booked","hotel":"Atour Hotel (Beijing Tiananmen Wangfujing Pedestrian Street)","zh":"北京天安门王府井步行街亚朵酒店","addr":"No. 241 Wangfujing Street, Dongcheng District, Beijing","addrZh":"北京市东城区王府井大街241号","phone":"+86 10 6513 3333","priv":"stays.bj","stay":"Atour Wangfujing"},{"id":"tk","city":"Tokyo","abbr":"TK","tz":"Asia/Tokyo","from":"2027-01-04","to":"2027-01-07","status":"booked","hotel":"HOTEL LiVEMAX Shinjuku Kabukicho","zh":"ホテルリブマックス新宿歌舞伎町","addr":"2-33-3 Kabukicho, Shinjuku, Tokyo 160-0021","addrZh":"〒160-0021 東京都新宿区歌舞伎町2丁目33-3","phone":"+81 3 3207 0710","priv":"stays.tk","stay":"LiVEMAX Shinjuku"}],"events":[{"id":"fl-syd-xmn","kind":"flight","status":"booked","title":"Flight Sydney → Xiamen","short":"Sydney → Xiamen","start":"2026-12-12T12:35","tz":"Australia/Sydney","end":"2026-12-12T18:50","endTz":"Asia/Shanghai","meta":["# Key info","- Sydney T1 → Xiamen Gaoqi T3","- At the airport by 09:35","- Set your watch 3 hours back on the plane","# More","- Meal included","- Carry-on 8 kg, checked 23 kg"],"priv":"flights.syd-xmn","cal":"justin"},{"id":"ci-xm","kind":"checkin","status":"booked","short":"Check in · Homeinn Xiamen","title":"Check in to Homeinn Xiamen, Xiamen","at":"2026-12-12T14:00","tz":"Asia/Shanghai","label":"from 14:00","seg":"xm","cal":"justin"},{"id":"co-xm","kind":"checkout","status":"booked","short":"Check out · Homeinn Xiamen","title":"Check out of Homeinn Xiamen, Xiamen","at":"2026-12-19T12:00","tz":"Asia/Shanghai","label":"by 12:00","seg":"xm","cal":"justin"},{"id":"ci-hk","kind":"checkin","status":"booked","short":"Check in · The Harbourview","title":"Check in to The Harbourview, Hong Kong","at":"2026-12-19T15:00","tz":"Asia/Hong_Kong","label":"from 15:00","seg":"hk","cal":"justin"},{"id":"co-hk","kind":"checkout","status":"booked","short":"Check out · The Harbourview","title":"Check out of The Harbourview, Hong Kong","at":"2026-12-21T12:00","tz":"Asia/Hong_Kong","label":"by 12:00","seg":"hk","cal":"justin"},{"id":"ci-sz","kind":"checkin","status":"booked","short":"Check in · Atour Shenzhen","title":"Check in to Atour Shenzhen, Shenzhen","at":"2026-12-21T14:00","tz":"Asia/Shanghai","label":"from 14:00","seg":"sz","cal":"justin"},{"id":"co-sz","kind":"checkout","status":"booked","short":"Check out · Atour Shenzhen","title":"Check out of Atour Shenzhen, Shenzhen","at":"2026-12-23T12:00","tz":"Asia/Shanghai","label":"by 12:00","seg":"sz","cal":"justin"},{"id":"ci-gz","kind":"checkin","status":"booked","short":"Check in · JI Hotel Guangzhou","title":"Check in to JI Hotel Guangzhou, Guangzhou","at":"2026-12-23T14:00","tz":"Asia/Shanghai","label":"from 14:00","seg":"gz","cal":"justin"},{"id":"co-gz","kind":"checkout","status":"booked","short":"Check out · JI Hotel Guangzhou","title":"Check out of JI Hotel Guangzhou, Guangzhou","at":"2026-12-26T12:00","tz":"Asia/Shanghai","label":"by 12:00, but the flight is earlier","seg":"gz","cal":"justin"},{"id":"fl-can-ckg","kind":"flight","status":"booked","title":"Flight Guangzhou → Chongqing","short":"Guangzhou → Chongqing","start":"2026-12-26T09:55","tz":"Asia/Shanghai","end":"2026-12-26T12:20","endTz":"Asia/Shanghai","meta":["# Key info","- Guangzhou Baiyun T3 → Chongqing Jiangbei T3","- Carry-on only 5 kg, checked 20 kg","# More","- Power banks need a clear 3C mark"],"priv":"flights.can-ckg","cal":"justin"},{"id":"ci-cq","kind":"checkin","status":"booked","short":"Check in · DoubleTree Chongqing","title":"Check in to DoubleTree Chongqing, Chongqing","at":"2026-12-26T15:00","tz":"Asia/Shanghai","label":"from 15:00","seg":"cq","cal":"justin"},{"id":"co-cq","kind":"checkout","status":"booked","short":"Check out · DoubleTree Chongqing","title":"Check out of DoubleTree Chongqing, Chongqing","at":"2026-12-28T12:00","tz":"Asia/Shanghai","label":"by 12:00","seg":"cq","cal":"justin"},{"id":"ci-cd","kind":"checkin","status":"booked","short":"Check in · Wanda Reign Chengdu","title":"Check in to Wanda Reign Chengdu, Chengdu","at":"2026-12-28T10:00","tz":"Asia/Shanghai","label":"from 10:00","seg":"cd","cal":"justin"},{"id":"co-cd","kind":"checkout","status":"booked","short":"Check out · Wanda Reign Chengdu","title":"Check out of Wanda Reign Chengdu, Chengdu","at":"2026-12-30T12:00","tz":"Asia/Shanghai","label":"by 12:00, but the flight is at 12:55","seg":"cd","cal":"justin"},{"id":"fl-ctu-pvg","kind":"flight","status":"booked","title":"Flight Chengdu → Shanghai","short":"Chengdu → Shanghai","start":"2026-12-30T12:55","tz":"Asia/Shanghai","end":"2026-12-30T15:25","endTz":"Asia/Shanghai","meta":["# Key info","- Chengdu Shuangliu T1 (not Tianfu)","- Shanghai Pudong T2 (not Hongqiao)","# More","- Carry-on 8 kg, checked 20 kg"],"priv":"flights.ctu-pvg","cal":"justin"},{"id":"ci-sh","kind":"checkin","status":"booked","short":"Check in · Homeinn Shanghai","title":"Check in to Homeinn Shanghai, Shanghai","at":"2026-12-30T14:00","tz":"Asia/Shanghai","label":"from 14:00","seg":"sh","cal":"justin"},{"id":"co-sh","kind":"checkout","status":"booked","short":"Check out · Homeinn Shanghai","title":"Check out of Homeinn Shanghai, Shanghai","at":"2027-01-02T12:00","tz":"Asia/Shanghai","label":"by 12:00","seg":"sh","cal":"justin"},{"id":"act-bj-duck","kind":"activity","status":"open","title":"TO BE BOOKED · Peking duck dinner at Da Dong, Beijing","short":"TO BE BOOKED · Duck dinner, Da Dong","start":"2027-01-02T18:00","tz":"Asia/Shanghai","end":"2027-01-02T20:00","endTz":"Asia/Shanghai","meta":["# Key info","- Da Dong, 5/F Jinbao Place, 88 Jinbao Street, Dongcheng","- 15–20 min walk from the Atour","- Ask for a private room and the English menu","# More","- Book about 2 weeks ahead"],"cal":"justin"},{"id":"ci-bj","kind":"checkin","status":"booked","short":"Check in · Atour Wangfujing","title":"Check in to Atour Wangfujing, Beijing","at":"2027-01-02T15:00","tz":"Asia/Shanghai","label":"from 15:00","seg":"bj","cal":"justin"},{"id":"co-bj","kind":"checkout","status":"booked","short":"Check out · Atour Wangfujing","title":"Check out of Atour Wangfujing, Beijing","at":"2027-01-04T14:00","tz":"Asia/Shanghai","label":"by 14:00","seg":"bj","cal":"justin"},{"id":"act-sh-bj-train","kind":"activity","status":"booked","title":"Train G510 Shanghai → Beijing","short":"G510 Shanghai → Beijing","start":"2027-01-02T10:10","tz":"Asia/Shanghai","end":"2027-01-02T14:40","endTz":"Asia/Shanghai","meta":["# Key info","- G510, Shanghai Hongqiao → Beijing South, first class","- Leave the Homeinn by 08:40","- Passport is the ticket","# DiDi, 35–50 min","- To Hongqiao Railway Station, departures level","# More","- Reserved. Tickets are bought automatically when sales open at 05:00 on 19 Dec"],"priv":"trains.sh-bj","cal":"justin"},{"id":"act-bj-wall","kind":"activity","status":"booked","title":"Great Wall at Mutianyu, private tour","short":"Great Wall, Mutianyu","start":"2027-01-03T07:30","tz":"Asia/Shanghai","end":"2027-01-03T15:00","endTz":"Asia/Shanghai","meta":["# Key info","- Private car from the Atour at 07:30, 1.5 hours each way","- The car stops about 150 m from the hotel entrance. Ask the front desk where the pick-up point (上车点) is the night before","- Be downstairs by 07:20","- Bring your passport. Entry is real-name","- Gloves and a beanie, −5 to −10 °C with wind","# More","- Enclosed cable car both ways to Tower 14","- Back in the city about 15:00"],"priv":"activities.bj-wall","cal":"justin"},{"id":"fl-pek-hnd","kind":"flight","status":"booked","title":"Flight Beijing → Tokyo","short":"Beijing → Tokyo","start":"2027-01-04T08:30","tz":"Asia/Shanghai","end":"2027-01-04T12:55","endTz":"Asia/Tokyo","meta":["# Key info","- Beijing Capital T3 (not Daxing)","- Tokyo Haneda T3 (not Narita)","- Leave Wangfujing by 05:45","# More","- Check-in closes 60 minutes before","- Carry-on 10 kg including personal item","- Checked 2 × 23 kg"],"priv":"flights.pek-hnd","cal":"justin"},{"id":"ci-tk","kind":"checkin","status":"booked","short":"Check in · LiVEMAX Shinjuku","title":"Check in to LiVEMAX Shinjuku, Tokyo","at":"2027-01-04T15:00","tz":"Asia/Tokyo","label":"from 15:00","seg":"tk","cal":"justin"},{"id":"co-tk","kind":"checkout","status":"booked","short":"Check out · LiVEMAX Shinjuku","title":"Check out of LiVEMAX Shinjuku, Tokyo","at":"2027-01-07T10:00","tz":"Asia/Tokyo","label":"by 10:00","seg":"tk","cal":"justin"},{"id":"fl-nrt-syd","kind":"flight","status":"booked","title":"Flight Tokyo → Sydney, via Xiamen","short":"Tokyo → Sydney","start":"2027-01-07T14:55","tz":"Asia/Tokyo","end":"2027-01-08T10:35","endTz":"Australia/Sydney","meta":["# Key info","- Tokyo Narita T1 (not Haneda)","- Leave Shinjuku about 11:30 on the Narita Express","- 3h35m connection at Xiamen Gaoqi T3, stay airside","# More","- One ticket, bag checked through to Sydney T1. No recheck","- Carry-on 8 kg, checked 1 × 23 kg","- Follow 国际中转 · International Transfer signs in Xiamen"],"priv":"flights.nrt-syd","cal":"justin"},{"id":"tx-home-syd","kind":"transfer","status":"plan","title":"Getting to the flight by train · Home → Sydney International","short":"Train · Home → SYD flight","start":"2026-12-12T08:30","tz":"Australia/Sydney","end":"2026-12-12T12:35","endTz":"Australia/Sydney","meta":["# Key info","- Leave home 08:30","- At T1 International 09:35","- Check-in closes 11:35","# Plan A · Train, about 55 min","- Train to Central","- Change to the T8 Airport & South line","- Get off at International Airport station","# Plan B · Uber or taxi, 30–45 min","- If there's trackwork or you're running late","- Leave by 08:45","# More","- Saturday. Check the Transport NSW trip planner for trackwork on Thu or Fri","- Tap on with Opal or a card"],"priv":"transfers.home-syd","cal":"justin"},{"id":"tx-xmn-hotel","kind":"transfer","status":"plan","title":"Getting to the hotel by DiDi · Xiamen Airport → Homeinn Xiamen","short":"DiDi · XMN → Homeinn","start":"2026-12-12T18:50","tz":"Asia/Shanghai","end":"2026-12-12T20:50","endTz":"Asia/Shanghai","meta":["# Key info","- Land 18:50 at Xiamen Gaoqi T3","- Immigration and bags, then out","- Check-in from 14:00, straight to your room","# Plan A · DiDi","- Book in Alipay to the hotel","- To: 如家酒店·neo(厦门文化艺术中心人才市场地铁站店) · Homeinn neo, Culture and Arts Center","# Show the driver","> 请送我去厦门思明区湖滨东路319号人才中心，如家酒店。 | Take me to the Homeinn hotel at the Talent Center, 319 Hubin East Road, Siming","# More","- Front desk: +86 592 592 2666","- Hotel is on the 5th floor of Building A, inside the Talent Center compound"],"cal":"justin"},{"id":"tx-gz-can","kind":"transfer","status":"plan","title":"Getting to the flight by DiDi · JI Hotel Guangzhou → Baiyun T3","short":"DiDi · JI Hotel → CAN T3 flight","start":"2026-12-26T07:00","tz":"Asia/Shanghai","end":"2026-12-26T09:55","endTz":"Asia/Shanghai","meta":["# Key info","- Leave the hotel 07:00","- At Baiyun T3 by 07:55","- Check-in closes 09:10","# Plan A · DiDi, 45–60 min","- Book in Alipay the night before, for 07:00","- From: 全季酒店(广州天河体育中心店) · JI Hotel, Tianhe Sports Center","- To: 广州白云国际机场 T3 · Baiyun Airport T3","# Plan B · Taxi, show the front desk","> 请帮我叫一辆出租车，明天早上7:00去广州白云国际机场3号航站楼。 | Please call me a taxi for 7:00 tomorrow morning to Baiyun Airport Terminal 3","# Plan C · Metro, about 75 min","- Leave by 06:30. Line 3 opens 06:00","- Line 3 from the nearest stop (likely 林和西 Linhexi) to 机场北 Airport North (T2)","- Free shuttle bus T2 → T3","# Show the driver","> 请送我去广州白云国际机场3号航站楼，国内出发。 | Take me to Baiyun Airport Terminal 3, domestic departures","# More","- Carry-on only 5 kg on this fare","- Power banks need a 3C mark","- Check out the night before, or drop the key at 07:00. Desk open 24 hours"],"priv":"transfers.gz-can","cal":"justin"},{"id":"tx-ckg-hotel","kind":"transfer","status":"plan","title":"Getting to the hotel by DiDi · Chongqing Jiangbei T3 → DoubleTree","short":"DiDi · CKG T3 → DoubleTree","start":"2026-12-26T12:20","tz":"Asia/Shanghai","end":"2026-12-26T13:45","endTz":"Asia/Shanghai","meta":["# Key info","- Land 12:20 at Jiangbei T3, out with bags by about 13:00","- About 30–40 min drive, at the hotel about 13:40","- Check-in from 15:00. Ask to leave bags or check in early","# Plan A · DiDi, 30–40 min","- Book in Alipay from 网约车上车点 · the ride-hailing pickup point","- To: 重庆江北希尔顿逸林酒店 · DoubleTree by Hilton Chongqing North","# Plan B · Taxi rank, 30–40 min","- Follow signs for 出租车 · Taxi outside arrivals","# Plan C · Metro, about 60 min","- Line 10 from T3, change to Line 3 for 观音桥 · Guanyinqiao","- Check the route in Alipay or Amap first","- 5–15 min walk from Guanyinqiao to the hotel","# Show the driver","> 请送我去重庆两江新区洋河一路68号协信中心B栋，希尔顿逸林酒店。 | Take me to the DoubleTree by Hilton, Building B, Sincere Center, 68 Yanghe Yi Road","# Show the front desk","> 我可以先寄存行李吗？可以提前入住吗？ | Can I leave my luggage first? Can I check in early?","# More","- Short walk to Guanyinqiao, a busy pedestrian shopping street","- Front desk: +86 23 6771 6666"],"cal":"justin"},{"id":"tx-cd-ctu","kind":"transfer","status":"plan","title":"Getting to the flight by DiDi · Wanda Reign Chengdu → Shuangliu T1","short":"DiDi · Wanda Reign → CTU T1 flight","start":"2026-12-30T10:00","tz":"Asia/Shanghai","end":"2026-12-30T12:55","endTz":"Asia/Shanghai","meta":["# Key info","- Leave the hotel 10:00, at Shuangliu T1 by 10:55","- Shuangliu (CTU), not Tianfu (TFU). About an hour apart","- Check-in closes 12:10","# Plan A · DiDi, 30–45 min","- Book in Alipay, scheduled for 10:00","- From: 成都万达瑞华酒店(太古里店) · Wanda Reign Chengdu (Taikoo Li)","- To: 成都双流国际机场 T1 · Chengdu Shuangliu Airport T1","# Plan B · Taxi from the front desk","> 请帮我叫一辆出租车，10:00去成都双流国际机场1号航站楼。 | Please call me a taxi for 10:00 to Chengdu Shuangliu Airport Terminal 1","# Plan C · Metro, about 60 min","- Walk to 春熙路 · Chunxi Road, Line 3 to 太平园 · Taipingyuan","- Change to Line 10 for 双流机场1航站楼 · Shuangliu Airport T1","- Check the route in Alipay or Amap first. Leave by 09:45","# Show the driver","> 请送我去成都双流国际机场1号航站楼，不是天府机场。 | Take me to Chengdu Shuangliu Airport Terminal 1, not Tianfu Airport","# More","- Check out on the way out. Usual check-out is 12:00","- Carry-on 8 kg, checked 20 kg"],"cal":"justin"},{"id":"tx-pvg-hotel","kind":"transfer","status":"plan","title":"Getting to the hotel by DiDi · Pudong T2 → Homeinn Shanghai","short":"DiDi · PVG T2 → Homeinn","start":"2026-12-30T15:25","tz":"Asia/Shanghai","end":"2026-12-30T17:15","endTz":"Asia/Shanghai","meta":["# Key info","- Land 15:25 at Pudong T2, out with bags by about 16:05","- About 50–70 min drive, at the hotel about 17:15","- Check-in from 14:00, straight to your room","# Plan A · DiDi, 50–70 min","- Book in Alipay from 网约车上车点 · the ride-hailing pickup point","- To: 如家商旅酒店(上海外滩城隍庙店) · Homeinn Selected, Bund City God Temple","# Plan B · Taxi rank, 50–70 min","- Follow signs for 出租车 · Taxi outside arrivals. Metered and reliable","# Plan C · Metro, about 80 min","- Line 2 from 浦东国际机场 · Pudong Airport to 南京东路 · East Nanjing Road","- Change to Line 10 for 豫园 · Yuyuan Garden, then a short walk","- Check the route in Alipay or Amap first. Good at rush hour","# Show the driver","> 请送我去上海黄浦区复兴东路699号，如家商旅酒店。 | Take me to the Homeinn Selected hotel, 699 Fuxing East Road, Huangpu","# More","- Front desk: +86 21 6334 5888","- Near Yuyuan Garden and City God Temple, a walk from the Bund"],"cal":"justin"},{"id":"tx-sh-hongqiao","kind":"transfer","status":"plan","title":"Getting to the train by DiDi · Homeinn Shanghai → Hongqiao Railway Station","short":"DiDi · Homeinn → Hongqiao train","start":"2027-01-02T08:40","tz":"Asia/Shanghai","end":"2027-01-02T10:10","endTz":"Asia/Shanghai","meta":["# Key info","- Leave the hotel 08:40, at Hongqiao station by about 09:30","- Ticket gates close a few minutes before departure, about 10:05","- Your passport is the ticket","# Plan A · DiDi, 35–50 min","- Book in Alipay, scheduled for 08:40","- 4 people with bags: book a 6-seater (六座) or two cars","- To: 上海虹桥站 · Shanghai Hongqiao Railway Station","# Show the driver","> 请送我去上海虹桥火车站，出发层。 | Take me to Shanghai Hongqiao Railway Station, departures level","# Plan B · Metro, about 45 min","- Walk to 豫园 · Yuyuan Garden station","- Line 10 direct to 虹桥火车站 · Hongqiao Railway Station. Some trains end at Hongqiao Airport, check the sign","- Follow signs to 出发 · Departures upstairs","# More","- Check out before leaving. Check-out by 12:00","- Security at the entrance can be slow on holidays","- Buy lunch in the station before boarding"],"priv":"transfers.sh-hongqiao","cal":"justin"},{"id":"tx-bjs-hotel","kind":"transfer","status":"plan","title":"Getting to the hotel by DiDi · Beijing South → Atour Wangfujing","short":"DiDi · Beijing South → Atour","start":"2027-01-02T14:40","tz":"Asia/Shanghai","end":"2027-01-02T15:45","endTz":"Asia/Shanghai","meta":["# Key info","- Arrive 14:40 at Beijing South, at the Atour about 15:45","- Check-in from 15:00","- Dinner at 18:00, time to settle in","# Plan A · DiDi, 30–45 min","- Book in Alipay, follow signs to 网约车 · ride-hailing pickup","- 4 people with bags: book a 6-seater (六座) or two cars","- Taxi queue can be very long on holidays, so DiDi over taxi","- The car drops off about 150 m from the hotel entrance. Short walk in","# Show the driver","> 请送我去王府井大街241号，亚朵酒店。王府井是步行街，请在最近的路口停。 | Take me to the Atour Hotel, 241 Wangfujing Street. It's a pedestrian street, please stop at the nearest corner","# Plan B · Metro, about 40 min","- Line 4 from 北京南站 · Beijing South toward 安河桥北 · Anheqiao North","- Change at 西单 · Xidan to Line 1, 2 stops east to 王府井 · Wangfujing","- Short walk up the pedestrian street to number 241","# More","- Front desk: +86 10 6513 3333","- Breakfast included on 3 and 4 Jan"],"cal":"justin"},{"id":"tx-bj-pek","kind":"transfer","status":"plan","title":"Getting to the flight by DiDi · Atour Wangfujing → Capital T3","short":"DiDi · Atour → PEK T3 flight","start":"2027-01-04T05:45","tz":"Asia/Shanghai","end":"2027-01-04T08:30","endTz":"Asia/Shanghai","meta":["# Key info","- Wake 05:15, leave 05:45, at Capital T3 by about 06:25","- Capital (PEK), not Daxing (PKX)","- Check-in closes 07:30. Leave time for exit immigration","# Plan A · DiDi, 35–40 min","- Book a scheduled ride in Alipay the night before, for 05:45","- From: 北京天安门王府井步行街亚朵酒店 · Atour Hotel Wangfujing","- To: 北京首都国际机场 T3 · Capital Airport T3, international departures","# Plan B · Taxi from the front desk","> 请帮我叫一辆出租车，明天早上5:45去首都机场3号航站楼。 | Please call me a taxi for 5:45 tomorrow morning to Capital Airport Terminal 3","# Show the driver","> 请送我去首都国际机场3号航站楼，国际出发，不是大兴机场。 | Take me to Capital Airport Terminal 3, international departures, not Daxing Airport","# More","- Check out the night before, or drop the key at 05:45. Desk open 24 hours","- Breakfast at the airport or the meal on the flight","- Last day of the New Year holiday, the airport may be busy"],"cal":"justin"},{"id":"tx-hnd-hotel","kind":"transfer","status":"plan","title":"Getting to the hotel by train · Haneda T3 → LiVEMAX Shinjuku","short":"Train · HND T3 → LiVEMAX","start":"2027-01-04T12:55","tz":"Asia/Tokyo","end":"2027-01-04T14:45","endTz":"Asia/Tokyo","meta":["# Key info","- Land 12:55 at Haneda T3. Immigration and customs, out by about 13:45","- At the hotel about 14:45. Check-in from 15:00","- Fill in Visit Japan Web before you fly, for the immigration and customs QR codes","# Plan A · Train, about 50 min","- Keikyu Line from 羽田空港第3ターミナル · Haneda Airport T3 to 品川 · Shinagawa","- JR Yamanote Line to 新宿 · Shinjuku, east exit","- About 10 min walk north into Kabukicho to 2-33-3","# Plan B · Airport Limousine Bus, 50–75 min","- Buy at the T3 arrivals counter, bus to 新宿 · Shinjuku (Busta Shinjuku)","- No changes, easiest with luggage. Then taxi or 15 min walk","# Plan C · Taxi, about 40 min","- Taxi rank outside T3 arrivals. Door to door","# Show the driver","> 新宿区歌舞伎町2丁目33-3、ホテルリブマックス新宿歌舞伎町までお願いします。 | Please take me to Hotel LiVEMAX Shinjuku Kabukicho, 2-33-3 Kabukicho, Shinjuku","# More","- Pay for trains with Suica in Apple Wallet","- Front desk 08:00–23:00. Phone +81 3 3207 0710","- Tokyo is 1 hour ahead of Beijing"],"cal":"justin"},{"id":"tx-tk-nrt","kind":"transfer","status":"plan","title":"Getting to the flight by Narita Express · LiVEMAX Shinjuku → Narita T1","short":"Narita Express · LiVEMAX → NRT T1 flight","start":"2027-01-07T11:15","tz":"Asia/Tokyo","end":"2027-01-07T14:55","endTz":"Asia/Tokyo","meta":["# Key info","- Check out by 10:00, leave bags at the front desk","- Leave 11:15, at Narita T1 by about 12:55","- Narita (NRT), not Haneda. Much further out","# Plan A · Narita Express, about 80 min","- 10 min walk to JR 新宿 · Shinjuku station","- Narita Express (成田エクスプレス) to 成田空港第1ターミナル · Narita Airport T1","- Reserved seats. Buy at a JR ticket machine or office, or online","# Plan B · Skyliner, about 75 min","- JR Yamanote Line to 日暮里 · Nippori","- Keisei Skyliner to 成田空港 · Narita Airport T1","# Plan C · Airport Limousine Bus, 90–120 min","- From バスタ新宿 · Busta Shinjuku to Narita T1. No changes, traffic can slow it","# Show station staff","> 成田エクスプレスの乗り場はどこですか？ | Where is the Narita Express platform?","# More","- Front desk 08:00–23:00. Collect bags before 11:15","- Flight departs Narita T1. Airline suggests arriving 3 hours before","- Pay for trains with Suica in Apple Wallet"],"cal":"justin"},{"id":"tx-syd-home","kind":"transfer","status":"plan","title":"Getting home by train · Sydney International → Home","short":"Train · SYD → Home","start":"2027-01-08T10:35","tz":"Australia/Sydney","end":"2027-01-08T12:15","endTz":"Australia/Sydney","meta":["# Key info","- Land 10:35 at Sydney T1 International","- Immigration, bags and biosecurity, out by about 11:20","- Home about 12:15","# Plan A · Train, about 55 min","- T8 from International Airport station to Central","- Change to T1 or T2 for home","- Tap on with Opal or a card","# Plan B · Uber or taxi, 30–45 min","- Uber pickup in the P2 car park area. Taxi rank outside arrivals","- Easier if tired or carrying a lot","# More","- Declare any food bought in China or Japan on the incoming passenger card. Snacks count","- Check Transport NSW for trackwork"],"priv":"transfers.syd-home","cal":"justin"},{"id":"act-sh-ng-open","kind":"activity","status":"open","title":"MAYBE · Open training at Nomadic Grappling","short":"MAYBE · Open mat, Nomadic Grappling","start":"2026-12-31T10:00","tz":"Asia/Shanghai","end":"2026-12-31T11:00","endTz":"Asia/Shanghai","meta":["# Key info","- Jozef Chen's gym. Open training 10–11","- Check holiday hours on Instagram @nomadicgrappling or WeChat Nomadicgrappling","- Decide on the morning. Pack a rashguard and shorts","# Getting there · DiDi, about 35 min","- Leave the Homeinn about 09:20","- To: 徐汇创意园蒲汇塘路50号三楼3A · Unit 3A, 3rd floor, 50 Puhuitang Road, Xuhui Creative Park","# Show the driver","> 请送我去上海市徐汇区蒲汇塘路50号，徐汇创意园。 | Take me to 50 Puhuitang Road, Xuhui Creative Park, Xuhui District","# More","- Classes in English and Mandarin","- Schedule from their 15 Oct post. Open training after a class only needs that class booked"],"cal":"justin"},{"id":"act-sh-ng-adv","kind":"activity","status":"open","title":"MAYBE · Advanced class (leg locks) at Nomadic Grappling","short":"MAYBE · Leg lock class, Nomadic Grappling","start":"2026-12-31T12:00","tz":"Asia/Shanghai","end":"2026-12-31T13:00","endTz":"Asia/Shanghai","meta":["# Key info","- Advanced class, leg locks, 12–1","- Probably needs booking ahead. Ask on WeChat Nomadicgrappling","- Back at the hotel about 13:45 if you stay for this","# Getting there · DiDi, about 35 min","- Leave the Homeinn about 09:20","- To: 徐汇创意园蒲汇塘路50号三楼3A · Unit 3A, 3rd floor, 50 Puhuitang Road, Xuhui Creative Park","# Show the driver","> 请送我去上海市徐汇区蒲汇塘路50号，徐汇创意园。 | Take me to 50 Puhuitang Road, Xuhui Creative Park, Xuhui District","# More","- 1–2pm is open training if you want to keep rolling","- NYE is free either way"],"cal":"justin"},{"id":"act-sh-nye","kind":"activity","status":"plan","title":"NYE clubbing, Shanghai","short":"NYE clubbing","start":"2026-12-31T21:00","tz":"Asia/Shanghai","end":"2027-01-01T03:00","endTz":"Asia/Shanghai","meta":["# Key info","- 21:00 to 03:00","- Venue not picked yet","# Getting home","- DiDi in Alipay. Expect a wait around midnight and closing","# Show the driver","> 请送我去上海黄浦区复兴东路699号，如家商旅酒店。 | Take me to the Homeinn Selected hotel, 699 Fuxing East Road, Huangpu","# More","- Carry your passport. Clubs and bars can ask for ID"],"cal":"justin"},{"id":"act-gz-xmas-eve","kind":"activity","status":"open","title":"TO BE BOOKED · Hotel banquet and Secret Santa, Guangzhou","short":"TO BE BOOKED · Banquet and Secret Santa","start":"2026-12-24T18:00","tz":"Asia/Shanghai","end":"2026-12-24T22:00","endTz":"Asia/Shanghai","meta":["# Key info","- Christmas Eve dinner, 18:00 to 22:00","- Hotel banquet not booked yet","- Bring your Secret Santa gift"],"cal":"justin"},{"id":"idea-sh-tx","kind":"allday","title":"Idea · Shopping at TX Huaihai (Youth Energy Center), Shanghai","date":"2026-12-31","to":"2027-01-01","meta":["# Key info","- TX淮海 · 年轻力中心 · TX Huaihai, Youth Energy Center","- 523 Middle Huaihai Road. Metro Line 1, 黄陂南路 · South Huangpi Road","- Streetwear and Chinese designer labels. Prices above Uniqlo, some near small-luxury","# Show the driver","> 请送我去淮海中路523号，TX淮海。 | Take me to TX Huaihai, 523 Middle Huaihai Road","# Uniqlo-tier nearby","- 南京东路 · East Nanjing Road pedestrian street, walkable from the hotel","- Look for Urban Revivo (UR), Peacebird, Semir and Uniqlo"],"cal":"justin"},{"id":"act-gz-seafood","kind":"activity","status":"open","title":"TO BE BOOKED · Live seafood feast: pick from the tanks, steamed at your table","short":"TO BE BOOKED · Live seafood feast","start":"2026-12-23T18:30","tz":"Asia/Shanghai","end":"2026-12-23T20:30","endTz":"Asia/Shanghai","meta":["# Key info","- Pick your own crab, prawns, clams and fish from the live tanks","- They steam it right at your table, round after round","- Restaurant not picked yet. 23 Dec is a placeholder","# Show the staff","> 我们想吃蒸汽海鲜，自己挑海鲜。 | We'd like the steamed seafood, and to pick our own from the tanks","> 这个清蒸，谢谢。 | Steam this one simply, please"],"cal":"justin"},{"id":"fl-sz","kind":"allday","title":"Fi & Lubs in Shenzhen","date":"2026-12-17","to":"2026-12-20","cal":"sheet"},{"id":"fl-sz-hk","kind":"allday","title":"Fi & Lubs: Shenzhen → Hong Kong","date":"2026-12-20","to":"2026-12-21","cal":"sheet"},{"id":"fl-hk-gz","kind":"allday","title":"Fi & Lubs: Hong Kong → Guangzhou","date":"2026-12-21","to":"2026-12-22","cal":"sheet"},{"id":"fl-gz","kind":"allday","title":"Fi & Lubs in Guangzhou","date":"2026-12-22","to":"2026-12-25","cal":"sheet"},{"id":"fl-gz-tw","kind":"allday","title":"Fi & Lubs: Guangzhou → Taiwan","date":"2026-12-25","to":"2026-12-26","cal":"sheet"},{"id":"fl-tw","kind":"allday","title":"Fi & Lubs in Taiwan","date":"2026-12-26","to":"2026-12-28","cal":"sheet"},{"id":"fl-tw-sh","kind":"allday","title":"Fi & Lubs: Taiwan → Shanghai","date":"2026-12-28","to":"2026-12-29","cal":"sheet"},{"id":"fl-sh","kind":"allday","title":"Fi & Lubs in Shanghai","date":"2026-12-29","to":"2027-01-01","cal":"sheet"},{"id":"fl-sh-hrb","kind":"allday","title":"Fi & Lubs: Shanghai → Harbin","date":"2027-01-01","to":"2027-01-02","cal":"sheet"},{"id":"fl-hrb","kind":"allday","title":"Fi & Lubs in Harbin","date":"2027-01-02","to":"2027-01-06","cal":"sheet"},{"id":"fl-fly-in","kind":"flight","status":"booked","who":"Fi & Lubs","title":"Fi & Lubs fly to Shenzhen","short":"Fi & Lubs fly to Shenzhen","at":"2026-12-17T09:20","tz":"Australia/Sydney","label":"departs","meta":["The sheet says Dep 9:20am. Assumed to leave from Sydney, Sydney time."],"cal":"sheet"},{"id":"fl-fly-tw","kind":"flight","status":"booked","who":"Fi & Lubs","title":"Fi & Lubs fly Guangzhou → Taiwan","short":"Fi & Lubs fly Guangzhou → Taiwan","at":"2026-12-25T12:15","tz":"Asia/Shanghai","label":"departs","meta":["The sheet says Dep 12:15pm."],"cal":"sheet"},{"id":"fl-fly-sh","kind":"flight","status":"booked","who":"Fi & Lubs","title":"Fi & Lubs fly Taiwan → Shanghai","short":"Fi & Lubs fly Taiwan → Shanghai","at":"2026-12-28T19:10","tz":"Asia/Taipei","label":"departs","meta":["The sheet says Dep 7:10pm, Taiwan time (same clock as China)."],"cal":"sheet"},{"id":"fl-fly-hrb","kind":"flight","status":"booked","who":"Fi & Lubs","title":"Fi & Lubs fly Shanghai → Harbin","short":"Fi & Lubs fly Shanghai → Harbin","at":"2027-01-01T13:00","tz":"Asia/Shanghai","label":"departs","meta":["The sheet says Dep 1:00pm."],"cal":"sheet"},{"id":"fl-fly-out","kind":"flight","status":"booked","who":"Fi & Lubs","title":"Fi & Lubs fly out of Harbin","short":"Fi & Lubs fly out of Harbin","at":"2027-01-05T16:00","tz":"Asia/Shanghai","label":"departs","meta":["The sheet says Dep 4:00pm. Destination not in the sheet."],"cal":"sheet"},{"id":"idea-01","kind":"idea","status":"idea","who":"Fi & Lubs","title":"Shuibei","short":"Shuibei","start":"2026-12-18T10:00","tz":"Asia/Shanghai","end":"2026-12-18T12:00","endTz":"Asia/Shanghai","meta":["From the sheet: Shuibei"],"cal":"sheet"},{"id":"idea-02","kind":"idea","status":"idea","who":"Everyone","title":"Dinner","short":"Dinner","start":"2026-12-19T19:00","tz":"Asia/Hong_Kong","end":"2026-12-19T20:30","endTz":"Asia/Hong_Kong","meta":["From the sheet: DINNER + LKF (All you can drink beer"],"cal":"sheet"},{"id":"idea-03","kind":"idea","status":"idea","who":"Everyone","title":"Lan Kwai Fong, all-you-can-drink beer","short":"Lan Kwai Fong, all-you-can-drink beer","start":"2026-12-19T21:00","tz":"Asia/Hong_Kong","end":"2026-12-19T23:30","endTz":"Asia/Hong_Kong","meta":["From the sheet: DINNER + LKF (All you can drink beer"],"cal":"sheet"},{"id":"idea-04","kind":"idea","status":"idea","who":"Everyone","title":"Ladies' Market and Sneaker Street","short":"Ladies' Market and Sneaker Street","start":"2026-12-20T11:00","tz":"Asia/Hong_Kong","end":"2026-12-20T13:00","endTz":"Asia/Hong_Kong","meta":["From the sheet: ladies market and sneaker st"],"cal":"sheet"},{"id":"idea-05","kind":"idea","status":"idea","who":"Everyone","title":"Star Ferry across to Central (about $1)","short":"Star Ferry across to Central (about $1)","start":"2026-12-20T14:00","tz":"Asia/Hong_Kong","end":"2026-12-20T14:30","endTz":"Asia/Hong_Kong","meta":["From the sheet: ferry $1 across to central"],"cal":"sheet"},{"id":"idea-06","kind":"idea","status":"idea","who":"Everyone","title":"Victoria Peak: day, sunset and dark","short":"Victoria Peak: day, sunset and dark","start":"2026-12-20T16:30","tz":"Asia/Hong_Kong","end":"2026-12-20T19:00","endTz":"Asia/Hong_Kong","meta":["Sunset is about 17:45 in late December.","From the sheet: Victoria peak (day, sunset, dark)"],"cal":"sheet"},{"id":"idea-07","kind":"idea","status":"idea","who":"Everyone","title":"Temple Street night market or Jordan for food","short":"Temple Street night market or Jordan for food","start":"2026-12-20T19:30","tz":"Asia/Hong_Kong","end":"2026-12-20T21:30","endTz":"Asia/Hong_Kong","meta":["From the sheet: night markets (temple st) for food or Jordan"],"cal":"sheet"},{"id":"idea-08","kind":"idea","status":"idea","who":"Everyone","title":"Lan Kwai Fong","short":"Lan Kwai Fong","start":"2026-12-20T22:00","tz":"Asia/Hong_Kong","end":"2026-12-20T23:30","endTz":"Asia/Hong_Kong","meta":["From the sheet: LKW"],"cal":"sheet"},{"id":"idea-09","kind":"idea","status":"idea","who":"Everyone","title":"Coco Park for dinner and drinks","short":"Coco Park for dinner and drinks","start":"2026-12-21T19:00","tz":"Asia/Shanghai","end":"2026-12-21T22:00","endTz":"Asia/Shanghai","meta":["From the sheet: Coco park for dinner and drinks"],"cal":"sheet"},{"id":"idea-10","kind":"idea","status":"idea","who":"Everyone","title":"Technology building","short":"Technology building","start":"2026-12-22T10:00","tz":"Asia/Shanghai","end":"2026-12-22T12:30","endTz":"Asia/Shanghai","meta":["From the sheet: technology building"],"cal":"sheet"},{"id":"idea-11","kind":"idea","status":"idea","who":"Everyone","title":"Jewellery and diamond market (Shuibei)","short":"Jewellery and diamond market (Shuibei)","start":"2026-12-22T14:00","tz":"Asia/Shanghai","end":"2026-12-22T16:00","endTz":"Asia/Shanghai","meta":["Shuibei is where the Atour hotel is.","From the sheet: jewellery diamond place?"],"cal":"sheet"},{"id":"idea-12","kind":"idea","status":"idea","who":"Everyone","title":"Yum cha","short":"Yum cha","start":"2026-12-23T13:00","tz":"Asia/Shanghai","end":"2026-12-23T14:00","endTz":"Asia/Shanghai","meta":["Train day: Shenzhen check-out by 12:00, Guangzhou check-in from 14:00.","From the sheet: Yum cha"],"cal":"sheet"},{"id":"idea-13","kind":"idea","status":"idea","who":"Everyone","title":"Shopping at the real-life Taobao markets","short":"Shopping at the real-life Taobao markets","start":"2026-12-23T15:00","tz":"Asia/Shanghai","end":"2026-12-23T17:00","endTz":"Asia/Shanghai","meta":["From the sheet: shopping (real life tao bao markets)"],"cal":"sheet"},{"id":"idea-14","kind":"idea","status":"idea","who":"Everyone","title":"Spa","short":"Spa","start":"2026-12-23T17:30","tz":"Asia/Shanghai","end":"2026-12-23T19:00","endTz":"Asia/Shanghai","meta":["From the sheet: spa thing"],"cal":"sheet"},{"id":"idea-15","kind":"idea","status":"idea","who":"Everyone","title":"Pearl River night cruise","short":"Pearl River night cruise","start":"2026-12-23T20:00","tz":"Asia/Shanghai","end":"2026-12-23T21:30","endTz":"Asia/Shanghai","meta":["From the sheet: Pearl river night cruise"],"cal":"sheet"},{"id":"idea-16","kind":"idea","status":"idea","who":"Everyone","title":"Yum cha","short":"Yum cha","start":"2026-12-24T09:30","tz":"Asia/Shanghai","end":"2026-12-24T11:00","endTz":"Asia/Shanghai","meta":["From the sheet: YUMCHA"],"cal":"sheet"},{"id":"idea-17","kind":"idea","status":"idea","who":"Everyone","title":"Beijing Road shopping","short":"Beijing Road shopping","start":"2026-12-24T11:30","tz":"Asia/Shanghai","end":"2026-12-24T13:30","endTz":"Asia/Shanghai","meta":["From the sheet: Beijing Rd shopping"],"cal":"sheet"},{"id":"idea-18","kind":"idea","status":"idea","who":"Everyone","title":"Shangxiajiu pedestrian street","short":"Shangxiajiu pedestrian street","start":"2026-12-24T14:00","tz":"Asia/Shanghai","end":"2026-12-24T16:00","endTz":"Asia/Shanghai","meta":["From the sheet: shangxiajiu pedesrian st"],"cal":"sheet"},{"id":"idea-19","kind":"idea","status":"idea","who":"Everyone","title":"Canton Tower","short":"Canton Tower","start":"2026-12-24T17:00","tz":"Asia/Shanghai","end":"2026-12-24T19:00","endTz":"Asia/Shanghai","meta":["Sunset is about 17:50.","From the sheet: Canton Tower"],"cal":"sheet"},{"id":"idea-20","kind":"idea","status":"idea","who":"Everyone","title":"Hotel banquet","short":"Hotel banquet","start":"2026-12-24T19:30","tz":"Asia/Shanghai","end":"2026-12-24T21:00","endTz":"Asia/Shanghai","meta":["From the sheet: Hotel Banquet?"],"cal":"sheet"},{"id":"idea-21","kind":"idea","status":"idea","who":"Everyone","title":"Secret Santa","short":"Secret Santa","start":"2026-12-24T21:30","tz":"Asia/Shanghai","end":"2026-12-24T22:30","endTz":"Asia/Shanghai","meta":["Fi & Lubs have it on this day too.","From the sheet: Secret Santa"],"cal":"sheet"},{"id":"idea-22","kind":"idea","status":"idea","who":"Everyone","title":"Yum cha","short":"Yum cha","start":"2026-12-25T09:30","tz":"Asia/Shanghai","end":"2026-12-25T11:00","endTz":"Asia/Shanghai","meta":["From the sheet: YUMCHA"],"cal":"sheet"},{"id":"idea-23","kind":"idea","status":"idea","who":"Everyone","title":"Baiyun Mountain hike and city views","short":"Baiyun Mountain hike and city views","start":"2026-12-25T12:00","tz":"Asia/Shanghai","end":"2026-12-25T16:00","endTz":"Asia/Shanghai","meta":["From the sheet: Baiyun mountain?? hike and city views"],"cal":"sheet"},{"id":"idea-24","kind":"idea","status":"idea","who":"Everyone","title":"More shopping","short":"More shopping","start":"2026-12-25T17:00","tz":"Asia/Shanghai","end":"2026-12-25T19:00","endTz":"Asia/Shanghai","meta":["From the sheet: more shopping"],"cal":"sheet"},{"id":"idea-25","kind":"idea","status":"idea","who":"Everyone","title":"Yum cha","short":"Yum cha","start":"2026-12-26T06:45","tz":"Asia/Shanghai","end":"2026-12-26T07:30","endTz":"Asia/Shanghai","meta":["Clashes with the 09:55 flight to Chongqing. You would need to leave for the airport by about 07:30.","From the sheet: YUMCHA"],"cal":"sheet"},{"id":"idea-26","kind":"idea","status":"idea","who":"Everyone","title":"Fabric market","short":"Fabric market","start":"2026-12-26T15:30","tz":"Asia/Shanghai","end":"2026-12-26T17:00","endTz":"Asia/Shanghai","meta":["From the sheet: fabric market"],"cal":"sheet"},{"id":"idea-27","kind":"idea","status":"idea","who":"Everyone","title":"Hongya Cave by day","short":"Hongya Cave by day","start":"2026-12-26T17:00","tz":"Asia/Shanghai","end":"2026-12-26T18:00","endTz":"Asia/Shanghai","meta":["From the sheet: Hongya cave - day and night"],"cal":"sheet"},{"id":"idea-28","kind":"idea","status":"idea","who":"Everyone","title":"Hotpot","short":"Hotpot","start":"2026-12-26T18:30","tz":"Asia/Shanghai","end":"2026-12-26T20:00","endTz":"Asia/Shanghai","meta":["From the sheet: Hotpot"],"cal":"sheet"},{"id":"idea-29","kind":"idea","status":"idea","who":"Everyone","title":"Hongya Cave at night","short":"Hongya Cave at night","start":"2026-12-26T20:30","tz":"Asia/Shanghai","end":"2026-12-26T21:30","endTz":"Asia/Shanghai","meta":["From the sheet: Hongya cave - day and night"],"cal":"sheet"},{"id":"idea-30","kind":"idea","status":"idea","who":"Everyone","title":"Raffles City skybridge","short":"Raffles City skybridge","start":"2026-12-27T10:00","tz":"Asia/Shanghai","end":"2026-12-27T12:00","endTz":"Asia/Shanghai","meta":["From the sheet: Raffles city skybridge"],"cal":"sheet"},{"id":"idea-31","kind":"idea","status":"idea","who":"Everyone","title":"Nanbin Road","short":"Nanbin Road","start":"2026-12-27T14:00","tz":"Asia/Shanghai","end":"2026-12-27T16:00","endTz":"Asia/Shanghai","meta":["From the sheet: Nanbin Rd"],"cal":"sheet"},{"id":"idea-32","kind":"idea","status":"idea","who":"Everyone","title":"River cruise","short":"River cruise","start":"2026-12-27T18:00","tz":"Asia/Shanghai","end":"2026-12-27T19:30","endTz":"Asia/Shanghai","meta":["From the sheet: River cruise"],"cal":"sheet"},{"id":"idea-33","kind":"idea","status":"idea","who":"Everyone","title":"Sichuan Opera","short":"Sichuan Opera","start":"2026-12-27T20:00","tz":"Asia/Shanghai","end":"2026-12-27T21:30","endTz":"Asia/Shanghai","meta":["From the sheet: Sichuan Opera"],"cal":"sheet"},{"id":"idea-34","kind":"idea","status":"idea","who":"Everyone","title":"Pandas","short":"Pandas","start":"2026-12-29T07:30","tz":"Asia/Shanghai","end":"2026-12-29T11:00","endTz":"Asia/Shanghai","meta":["The panda base opens 07:30. Pandas are most active in the morning.","From the sheet: Panda Panda Panda?"],"cal":"sheet"},{"id":"idea-35","kind":"idea","status":"idea","who":"Everyone","title":"Table at the club, New Year's Eve","short":"Table at the club, New Year's Eve","start":"2026-12-31T22:00","tz":"Asia/Shanghai","end":"2027-01-01T02:00","endTz":"Asia/Shanghai","meta":["From the sheet: Table at the clerb"],"cal":"sheet"},{"id":"idea-36","kind":"idea","status":"idea","who":"Everyone","title":"Disneyland, if we're bored","short":"Disneyland, if we're bored","start":"2027-01-01T10:00","tz":"Asia/Shanghai","end":"2027-01-01T18:00","endTz":"Asia/Shanghai","meta":["From the sheet: Disneyland if we bored"],"cal":"sheet"}],"calendars":[{"id":"justin","name":"Justin","tag":"Justin","color":"#e0291b"},{"id":"sheet","name":"Shared Google Sheet (updated 2026-11-28 09:34)","color":"#1f5bff","tag":"Shared sheet","snapshot":"2026-11-28-0934"}],"publicUrl":"https://justinluong.github.io/china-trip-2026/"};
+/* Set only in the encrypted private copy (build.py vault variant): how to derive the key for vault.bin. */
+const VAULT=null;
+function boot(T){
+"use strict";
+const BUILD="570a4da6a4";
+const P=T.private||null;
+const ZKEY="china-trip-2026-tz",CKEY="china-trip-2026-shown-calendars-v2";
+try{localStorage.removeItem("china-trip-2026-hidden-calendars");localStorage.removeItem("china-trip-2026-shown-calendars")}catch(e){}
+let CALS=T.calendars.slice();const CAL={};CALS.forEach((c)=>{CAL[c.id]=c});
+const PROMPT="You are helping a friend set up their personal calendar for a group trip to China, from 12 December 2026 to 7 January 2027. The trip has a calendar web app at {{APP_URL}}. It already shows two shared calendars: Justin's bookings, and the group's shared Google Sheet. Your job is to build this person's own calendar and hand it back as a single link.\n\n## How the app works\n\n- The whole calendar is stored inside the link, after `#cal=`. There is no server, account or database. Opening the link adds the calendar to the app and saves it on that phone. It works offline afterwards, which matters because the internet in China is unreliable.\n- Each person has exactly one calendar of their own. A new link replaces the old one completely. So every link you make must contain their whole calendar, not just the changes.\n- This chat is the master copy. To change anything later, the person comes back here, tells you what changed, and you give them a new link.\n\n## How to talk to them\n\nBe warm, brief and conversational. Ask one or two things at a time. Never show them the raw format unless they ask.\n\n1. First, check which tools you have that can reach their information: email (such as Gmail or Outlook), file storage (such as Google Drive), calendars, or anything else. Don't search anything yet.\n2. Start with a message along these lines, naming only the tools you actually have:\n\n   > Hi! I'll help you make a personal link with your China trip calendar added to the group app. I can look through your Gmail for booking confirmations, like flights, trains and hotels, and check your Google Drive for itineraries. Want me to look there? Or paste your plans straight into this chat: booking emails, screenshots, a rough list, anything works.\n\n   If you have no tools, just ask them to paste or describe their plans.\n3. Search only where they say you can. Look for bookings between 10 December 2026 and 10 January 2027: flights, trains, hotels, tours, restaurant bookings, tickets.\n4. Show what you found as a short, plain list, grouped by day, and ask them to confirm or fix it. Ask about anything important that's missing, such as a hotel with no dates or a flight with no time. Don't ask about every tiny detail.\n5. Things they want to do but haven't booked are ideas. Give each a sensible time and mark it as an idea (type `I`). Meals go at meal times, sights in daylight, viewpoints at sunset (about 17:45 in December), bars from 20:00. Fit ideas around their bookings.\n6. Build the link (see **Building the link**) and send it using the exact layout in **Sending the link**. Put the link first, and the explanations after it.\n7. If you can save memories, save one saying that this chat holds their China 2026 trip calendar.\n\n## Privacy\n\nThe person may share the link with friends. Leave out booking numbers, PINs, ticket numbers, passport details, payment amounts and home addresses, unless they explicitly ask you to include them. Flight numbers, hotel names and hotel addresses are fine.\n\n## The data format\n\nThe calendar is plain text, one item per line. Fields are separated by ` | ` (space, pipe, space). Never put a `|` character inside a field.\n\nThe first lines are the header:\n\n```\nCHINA26 v1\nname: Alex\n```\n\n`name` is the person's first name, or what their friends call them. It labels their calendar in the app. Work it out yourself if you can: from what you know about them, their connected account, or the passenger name on their bookings. Use the short everyday form, so \"Alex\" rather than \"ALEXANDRA J CHEN\". Only ask if you really can't tell, and mention the name you picked when you show them the list, so they can correct it.\n\nAfter the header, each line is one item. The first field is the item type:\n\n| Type | Meaning | Fields after the type |\n|---|---|---|\n| `H` | Hotel stay | check-in date, check-out date, hotel name, check-in time, check-out time, notes |\n| `F` | Flight, train or other travel | date, departs, arrives, from → to, notes |\n| `E` | Event that is booked or locked in | date, start, end, title, notes |\n| `I` | Idea: not booked, time is a suggestion | date, start, end, title, notes |\n| `A` | All-day item, such as where they are | first date, last date, title, notes |\n\nRules:\n\n- Dates are `YYYY-MM-DD`.\n- Times are 24-hour `HH:MM`, followed by a space and a place code for the time zone:\n  - `CN`: mainland China, Hong Kong, Macau and Taiwan (all UTC+8)\n  - `SYD`: Sydney\n  - `TYO`: Tokyo\n\n  If you leave the code off, `CN` is assumed. Use the local time printed on the booking.\n- If an arrival or end time falls on the next day, add `+1` straight after the time, such as `06:10+1 SYD`.\n- A hotel's check-out date is the morning they leave, as on the booking. Leave check-in or check-out time empty if you don't know it. The app then shows 15:00 and 12:00 and marks them as usual times.\n- An `A` item's last date is inclusive.\n- `notes` is optional. Separate several notes with `;`. Keep them short and useful: terminal, seat, what to bring, the address in Chinese.\n- Leave an empty field in the middle of a line empty, but keep its separators. Empty fields at the end of a line can be dropped.\n- Don't add items that are already in the shared calendars just because the group is doing them. Add only what is personal to this person, or what they want to see in their own calendar.\n\nExample:\n\n```\nCHINA26 v1\nname: Alex\nF | 2026-12-16 | 21:30 SYD | 05:40+1 CN | Sydney → Shenzhen | China Southern CZ302; Terminal 1\nH | 2026-12-17 | 2026-12-20 | Atour Hotel Shenzhen | 14:00 | 12:00 | 深圳罗湖水贝IBC亚朵酒店\nE | 2026-12-18 | 19:00 | 21:00 | Dinner with cousins | Address on WeChat\nI | 2026-12-19 | 10:00 | 12:00 | Dafen Oil Painting Village |\nA | 2026-12-21 | 2026-12-23 | Alex in Guangzhou |\n```\n\n## Building the link\n\nThe link is:\n\n```\n{{APP_URL}}#cal=\u003cthe whole calendar text, percent-encoded>\n```\n\nPercent-encode the text exactly as JavaScript's `encodeURIComponent` does. For example, a space becomes `%20`, a new line becomes `%0A`, `|` becomes `%7C`, and `→` becomes `%E2%86%92`.\n\n- If you can run code, do it in code. For example, in Python, `\"{{APP_URL}}#cal=\" + urllib.parse.quote(text, safe=\"\")`. That's the most reliable way.\n- If you can't run code, encode it carefully by hand. Also give them the plain calendar text in a code block, after the link. They can paste that text into **Create your own calendar** in the app instead of using the link.\n\n### Keep the link short\n\nThe calendar text inside the link can be written compactly, and the app reads it the same way:\n\n- No spaces around the `|` separators: `H|2026-12-17|2026-12-20|Atour Hotel Shenzhen|14:00|12:00`\n- Drop empty fields at the end of a line: `I|2026-12-19|10:00|12:00|Dafen Oil Painting Village`\n- Leave off the place code for China times, since `CN` is the default: `19:00` rather than `19:00 CN`\n\nKeep empty fields in the middle of a line, with their separators.\n\n### Sending the link\n\nThey will usually be reading on a phone. A long link printed as text fills the whole screen, so the raw link must never appear as visible text. It appears in exactly two places: hidden behind a short tappable label, and inside one code block, which shows as a single line with a copy button.\n\nUse this layout exactly, then stop:\n\n````\n**Here's your calendar link, Alex** 👇\n\n[Open Alex's calendar]({{APP_URL}}#cal=...)\n\n```\n{{APP_URL}}#cal=...\n```\n\nTap **Open Alex's calendar** to add it now. On the home-screen app, copy the link above, then paste it into **Create your own calendar**.\n\n**What's in it**\n- 16 Dec: flight Sydney → Shenzhen, 21:30\n- 17–20 Dec: Atour Hotel Shenzhen\n- 19 Dec: idea, Dafen Oil Painting Village\n\nKeep this chat. To change anything, tell me here and I'll make you a new link. It's worth saving the link in Notes too.\n````\n\nRules for this message:\n\n- The first line says this is their link. Nothing comes before it: no preamble, no recap of what you did.\n- The \"What's in it\" list is one short line per item, at most about 12 lines. For longer calendars, group the hotels and summarise the rest.\n- Leave out everything else: how you built the link, validation notes, test coverage, item counts, tables, headings. They just want the link.\n- When you send an updated link later, use the same layout, and say in one line what changed.\n\nBefore sending, check every line of the calendar text: the right fields for its type, valid dates, valid times, and no stray `|` characters.\n\n## The trip, for context\n\n{{TRIP_SUMMARY}}\n";
+const COLORS={xm:"#b0864f",hk:"#c2553a",sz:"#5c8c58",gz:"#b98a24",cq:"#a24d6b",cd:"#3f8a7d",sh:"#4a6fa5",bj:"#8a5a3c",tk:"#7559a6"};
+const HOUSE='<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 1 7.6h2V14.5h3.8v-4.2h2.4v4.2H13V7.6h2z" fill="currentColor"/></svg>';
+const DOC='<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1h6l3.5 3.5V15h-9.5zM9 1.5V5h3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+const SHORT={"Asia/Taipei":"Taiwan","Australia/Sydney":"Sydney","Asia/Shanghai":"China","Asia/Hong_Kong":"Hong Kong","Asia/Tokyo":"Tokyo"};
+const $=(id)=>document.getElementById(id);
+const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- dates and time zones ---------- */
+const fmts={};
+function fmt(tz){return fmts[tz]||(fmts[tz]=new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}))}
+function parts(ms,tz){const o={};fmt(tz).formatToParts(new Date(ms)).forEach((p)=>{o[p.type]=p.value});return {date:o.year+"-"+o.month+"-"+o.day,h:+o.hour%24,m:+o.minute}}
+function offsetMin(tz,ms){const p=parts(ms,tz),d=p.date.split("-");return (Date.UTC(+d[0],+d[1]-1,+d[2],p.h,p.m)-Math.floor(ms/6e4)*6e4)/6e4}
+function toUTC(wall,tz){const [d,t]=wall.split("T"),a=d.split("-"),b=(t||"00:00").split(":");const guess=Date.UTC(+a[0],+a[1]-1,+a[2],+b[0],+b[1]);
+  const o1=offsetMin(tz,guess);let ms=guess-o1*6e4;const o2=offsetMin(tz,ms);if(o2!==o1)ms=guess-o2*6e4;return ms}
+function utcLabel(tz,ms){const o=offsetMin(tz,ms),h=Math.trunc(o/60),m=Math.abs(o%60);return "UTC"+(o>=0?"+":"-")+Math.abs(h)+(m?":"+String(m).padStart(2,"0"):"")}
+function addDays(iso,n){const d=new Date(iso+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function mondayOf(iso){const w=new Date(iso+"T00:00:00Z").getUTCDay();return addDays(iso,-((w+6)%7))}
+function dfmt(iso,o){return new Date(iso+"T00:00:00Z").toLocaleDateString("en-AU",Object.assign({timeZone:"UTC"},o))}
+function hhmm(ms,tz){const p=parts(ms,tz);return String(p.h).padStart(2,"0")+":"+String(p.m).padStart(2,"0")}
+function deviceToday(){return parts(Date.now(),Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC").date}
+function inTrip(iso){return iso>=T.start&&iso<=T.end}
+
+/* ---------- trip model ---------- */
+const SEG=T.segments;
+function segFor(iso){return SEG.find((s)=>s.from<=iso&&iso<s.to)||(iso===T.end?SEG[SEG.length-1]:null)}
+function dayZone(iso){const s=segFor(iso);return s?s.tz:"Asia/Shanghai"}
+function zoneFor(iso){return state.zone}
+function windowOf(iso){const z=zoneFor(iso);return {z,ws:toUTC(iso+"T00:00",z),we:toUTC(addDays(iso,1)+"T00:00",z)}}
+function prep(e){const x=Object.assign({},e);
+  if(e.start){x.s=toUTC(e.start,e.tz);x.e=toUTC(e.end,e.endTz||e.tz)}
+  if(e.at){x.s=x.e=toUTC(e.at,e.tz)}
+  return x}
+let EV=T.events.map(prep);
+function ownTag(e){const c=CAL[e.cal];return '<em class="own" style="--oc:'+c.color+'" title="'+esc(c.name)+'"><span class="full">'+esc(c.tag||c.name)+'</span><span class="ini">'+esc((c.tag||c.name).charAt(0))+"</span></em>"}
+function vis(e){return state.shown.includes(e.cal)}
+function alldayOn(iso){return EV.filter((e)=>e.kind==="allday"&&vis(e)&&e.date<=iso&&iso<e.to)}
+function timedOn(iso){const w=windowOf(iso);return EV.filter((e)=>e.s!=null&&vis(e)&&(e.s===e.e?e.s>=w.ws&&e.s<w.we:e.s<w.we&&e.e>w.ws)).sort((a,b)=>a.s-b.s)}
+function priv(path){if(!P||!path)return null;const [k,id]=path.split(".");return P[k]&&P[k][id]}
+function psub(e){const p=priv(e.priv);return p&&p.sub?p.sub.join(" · "):""}
+/* "> 中文 | English": a card to show someone. The local text is large; the English meaning sits under it. */
+function trHtml(t){const i=t.lastIndexOf(" | "),zh=i<0?t:t.slice(0,i),en=i<0?"":t.slice(i+3);return '<li class="tr"><span class="zh">'+esc(zh)+"</span>"+(en?'<span class="en">'+esc(en)+"</span>":"")+"</li>"}
+/* Notes: "# Heading" starts a group, "- item" is a point inside it, anything else is a plain point. */
+function metaHtml(e){return e.meta?'<ul class="notes">'+e.meta.map((n)=>n.startsWith("# ")?'<li class="nh">'+esc(n.slice(2))+"</li>":n.startsWith("- ")?'<li class="ns">'+esc(n.slice(2))+"</li>":n.startsWith("> ")?trHtml(n.slice(2)):"<li>"+esc(n)+"</li>").join("")+"</ul>":""}
+function evColor(e){return e.kind==="transfer"?"#4b5563":e.cal!=="justin"?CAL[e.cal].color:e.seg?COLORS[e.seg]:"var(--accent)"}
+function timeText(e,z){if(e.s===e.e){const own=e.tz!==z&&offsetMin(e.tz,e.s)!==offsetMin(z,e.s);return hhmm(e.s,z)+(own?" ("+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+")":"")}
+  let t=hhmm(e.s,z)+"–"+hhmm(e.e,z);const a=offsetMin(e.tz,e.s)!==offsetMin(z,e.s),b=offsetMin(e.endTz||e.tz,e.e)!==offsetMin(z,e.e);
+  if(a||b)t+=" ("+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+" to "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.endTz||e.tz]+")";return t}
+
+/* ---------- state and routing ---------- */
+const state={view:"trip",date:T.start,zone:"Asia/Shanghai",sel:null,shown:P?["justin"]:["sheet"]};
+try{const z=localStorage.getItem(ZKEY);if(z&&T.zones.some((x)=>x.id===z))state.zone=z}catch(e){}
+/* Before the trip: the private copy opens on Justin's first week, the public copy on the week of 14 Dec, when the group plans start. */
+/* Opening date: today during the trip, otherwise the first day with something on it in the shown calendars.
+   Desktop shows the Monday-to-Sunday week around it; phones put it in the left column. */
+function hasStuff(d){return alldayOn(d).length||timedOn(d).length||(state.shown.includes("justin")&&SEG.some((x)=>x.status==="booked"&&x.from<=d&&d<x.to))}
+function firstBusyDay(){for(let d=T.start;d<=T.end;d=addDays(d,1))if(hasStuff(d))return d;return T.start}
+function defaultHash(){const t=deviceToday();return "week-"+(inTrip(t)?t:firstBusyDay())}
+function readHash(){const h=(location.hash||"").slice(1)||defaultHash();const m=/^(day|week)-(\d{4}-\d{2}-\d{2})$/.exec(h);
+  if(m){state.view=m[1];state.date=m[2]}else state.view="trip"}
+function go(view,date){location.hash=view==="trip"?"trip":view+"-"+date}
+
+/* ---------- time grid shared by day and week ---------- */
+function hourH(){return innerWidth<600?36:44}
+function layout(items){items.sort((a,b)=>a.top-b.top);let cluster=[],end=-1;const out=[];
+  function flush(){const lanes=[];cluster.forEach((it)=>{let i=lanes.findIndex((b)=>b<=it.top);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=it.bot;it.lane=i});
+    cluster.forEach((it)=>{it.lanes=lanes.length;out.push(it)});cluster=[]}
+  items.forEach((it)=>{if(it.top>=end&&cluster.length)flush();cluster.push(it);end=Math.max(end,it.bot)});if(cluster.length)flush();return out}
+/* A flight that changes time zone shows each end's local times on the block: city, then times, for both cities. */
+/* Any other block whose own zone differs from the zone being viewed shows its local times first, then the viewed zone's. */
+function zoneLines(e,tip,vz){const line=(city,z)=>'<span class="zl"><em>'+esc(city)+'</em>'+hhmm(e.s,z)+"–"+hhmm(e.e,z)+"</span>";
+  if(e.kind==="flight"&&e.endTz&&e.endTz!==e.tz){const ends=e.short.replace(/^.*·\s*/,"").split(" → ");return line(ends[0]||"",e.tz)+line(ends[ends.length-1]||"",e.endTz)}
+  if(e.tz&&vz&&e.tz!==vz&&offsetMin(e.tz,e.s)!==offsetMin(vz,e.s))return line(SHORT[e.tz]||e.tz,e.tz)+line(SHORT[vz]||vz,vz);
+  return '<span>'+esc(tip)+'</span>'}
+function column(iso,H,narrow){const w=windowOf(iso),pxMin=H/60,items=[];
+  timedOn(iso).forEach((e)=>{const s=Math.max(e.s,w.ws),en=Math.min(e.e,w.we),top=(s-w.ws)/6e4*pxMin;
+    const h=Math.max((en-s)/6e4*pxMin,narrow?20:40);items.push({e,top,bot:top+h,h})});
+  let html=layout(items).map((it)=>{const e=it.e,wd=100/it.lanes;
+    const label=(e.kind==="flight"?"✈ ":e.kind==="idea"?"Idea · ":"")+e.short,ps=psub(e);
+    const tip=e.s===e.e?hhmm(e.s,w.z):hhmm(e.s,w.z)+"–"+hhmm(e.e,w.z);
+    const hi=(e.seg||e.house)?HOUSE:"",ot=ownTag(e),point=e.s===e.e||it.h<34,inner=point?'<b>'+hi+esc(label)+' <span>'+esc(tip)+'</span></b>'+ot:'<b>'+hi+esc(label)+'</b>'+(ps?'<i>'+esc(ps)+'</i>':'')+ot+zoneLines(e,tip,w.z);
+    return '<a class="ev '+esc(e.kind)+(e.status==="open"?" open":"")+(e.cal!=="justin"?" other":"")+(point?" point":"")+(state.sel===e.id?" sel":"")+'" href="#day-'+iso+'" data-ev="'+esc(e.id)+'" data-d="'+iso+'" style="--c:'+evColor(e)+';top:'+it.top+'px;height:'+it.h+'px;left:calc('+(it.lane*wd)+'% + 2px);width:calc('+wd+'% - 4px)" title="'+esc(e.title+", "+tip)+'">'+inner+'</a>'}).join("");
+  const now=Date.now();if(now>=w.ws&&now<w.we)html+='<div class="nowline" style="top:'+((now-w.ws)/6e4*pxMin)+'px"></div>';
+  return '<div class="col'+(inTrip(iso)?"":" out")+'">'+html+"</div>"}
+function grid(dates,cls){const H=hourH(),narrow=dates.length>1&&innerWidth<600,today=deviceToday();
+  const head=dates.map((d)=>{const s=segFor(d);return '<a href="#day-'+d+'" class="'+(d===today?"today":"")+'"><span class="wd">'+dfmt(d,{weekday:"short"})+'</span><span class="dn">'+dfmt(d,{day:"numeric"})+'</span><span class="ct" style="color:'+(s&&inTrip(d)?COLORS[s.id]:"var(--muted)")+'">'+(s&&inTrip(d)?esc(dates.length>1?s.abbr:s.city):"")+"</span></a>"}).join("");
+  const allday=dates.map((d)=>{if(!inTrip(d))return "<div></div>";const s=!state.shown.includes("justin")?null:SEG.find((x)=>x.status==="booked"&&x.from<=d&&d<x.to);
+    let c=s?'<a class="chip stay'+(s.status==="open"?" open":"")+'" href="#day-'+d+'" data-stay="'+esc(s.id)+'" data-d="'+d+'" style="--c:'+COLORS[s.id]+'" title="'+esc(s.stay+(s.status==="open"?", not booked":""))+'"><span class="ct">'+HOUSE+esc(s.stay)+"</span>"+ownTag({cal:"justin"})+"</a>":"";
+    c+=alldayOn(d).map((e)=>'<a class="chip" href="#day-'+d+'" data-ev="'+esc(e.id)+'" data-d="'+d+'" style="--c:'+CAL[e.cal].color+'" title="'+esc(e.title)+'"><span class="ct">'+(e.house?HOUSE:"")+esc(e.title)+"</span>"+ownTag(e)+"</a>").join("");
+    return "<div>"+c+"</div>"}).join("");
+  let hours="";for(let h=1;h<24;h++)hours+='<span style="top:'+h*H+'px">'+String(h).padStart(2,"0")+":00</span>";
+  return '<div class="cal '+cls+'" style="--n:'+dates.length+';--h:'+H+'px"><div class="stick"><div class="row head"><div></div>'+head+'</div>'+'<div class="row allday"><div class="lbl">All day</div>'+allday+'</div></div>'+'<div class="body" id="gridbody"><div class="row"><div class="hours">'+hours+"</div>"+dates.map((d)=>column(d,H,narrow)).join("")+"</div></div></div>"}
+function scrollGrid(dates){const b=$("gridbody");if(!b)return;const H=hourH();let first=7;
+  dates.forEach((d)=>{const w=windowOf(d);timedOn(d).forEach((e)=>{const m=(Math.max(e.s,w.ws)-w.ws)/36e5;first=Math.min(first,Math.max(0,Math.floor(m)-1))})});
+  const now=Date.now(),w0=windowOf(dates[0]);if(dates.length===1&&now>=w0.ws&&now<w0.we)first=Math.max(0,(now-w0.ws)/36e5-2);
+  b.scrollTop=Math.max(0,first*H-8)}
+
+/* ---------- views ---------- */
+function rowsHtml(list){return '<dl class="rows">'+list.map((r)=>"<dt>"+esc(r[0])+"</dt><dd>"+esc(r[1])+"</dd>").join("")+"</dl>"}
+function docsHtml(p){if(!p.docs||!p.docs.length||!p.docs.every((d)=>d&&Array.isArray(d.pages)))return "";return '<div class="docs">'+p.docs.map((d,i)=>'<button type="button" class="doc" data-doc="'+esc(p._path)+'" data-i="'+i+'">'+DOC+esc(d.label)+'<span>'+d.pages.length+(d.pages.length===1?" page":" pages")+"</span></button>").join("")+"</div>"}
+function privHtml(path){const p=priv(path);if(!p)return "";p._path=path;return '<div class="private">'+rowsHtml(p.rows)+docsHtml(p)+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">Manage on Trip.com ↗</a>':"")+"</div>"}
+function stayCard(s,iso){if(!s)return "";const night=Math.round((Date.parse(iso)-Date.parse(s.from))/864e5)+1,total=Math.round((Date.parse(s.to)-Date.parse(s.from))/864e5);
+  let h='<div class="card" style="border-top:3px solid '+COLORS[s.id]+'"><div class="meta">Tonight · night '+night+" of "+total+" in "+esc(s.city)+"</div>";
+  if(s.hotel){h+="<h3>"+esc(s.hotel)+'</h3><div class="zh">'+esc(s.zh)+"</div>"+rowsHtml([["Address",s.addr],["地址",s.addrZh],["Phone",s.phone]])+privHtml(s.priv)}
+  else h+='<h3>'+esc(s.city)+'<span class="tag open">Not booked</span></h3>';
+  return h+"</div>"}
+function srcLine(e){return '<div class="meta srcl">'+ownTag(e)+esc(CAL[e.cal].name+(e.who?" · for "+e.who:""))+"</div>"}
+function itemHtml(e,z){if(e.kind==="allday")return '<div class="item"><div class="t">All day</div><div><div class="what">'+esc(e.title)+"</div>"+srcLine(e)+'<div class="meta">'+esc(addDays(e.date,1)===e.to?dfmt(e.date,{weekday:"short",day:"numeric",month:"short"}):dfmt(e.date,{day:"numeric",month:"short"})+" to "+dfmt(addDays(e.to,-1),{day:"numeric",month:"short"}))+"</div>"+metaHtml(e)+"</div></div>";
+  if(e.kind==="idea")return '<div class="item idea" id="item-'+esc(e.id)+'"><div class="t">'+hhmm(e.s,z)+"<small>to "+hhmm(e.e,z)+'<br>placeholder</small></div><div><div class="what">'+esc(e.title)+'<span class="tag idea">Idea · not locked in</span></div>'+srcLine(e)+'<div class="meta">No time set in the sheet. The time shown is a suggestion.</div>'+metaHtml(e)+"</div></div>";
+    const t=hhmm(e.s,z),sub=e.s===e.e?(e.label||""):"to "+hhmm(e.e,z);
+    const tt=timeText(e,z),own=tt.indexOf("(")>=0?tt.slice(tt.indexOf("(")):"";
+    return '<div class="item" id="item-'+esc(e.id)+'"><div class="t">'+t+"<small>"+esc(sub)+'</small></div><div><div class="what">'+esc(e.title)+(e.status==="open"?'<span class="tag open">Not booked</span>':e.status==="plan"?'<span class="tag plan">Plan</span>':e.cal!=="justin"?"":'<span class="tag ok">Booked</span>')+'</div>'+srcLine(e)+(psub(e)?'<div class="psub">'+esc(psub(e))+"</div>":"")+
+      (e.s!==e.e?'<div class="meta">Departs '+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+" time · Arrives "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.endTz||e.tz]+" time</div>":(own?'<div class="meta">'+esc(own.slice(1,-1))+" time</div>":""))+metaHtml(e)+privHtml(e.priv)+"</div></div>"}
+function dayItems(iso){const z=zoneFor(iso);let h="";
+  alldayOn(iso).forEach((e)=>{h+=itemHtml(e,z)});
+  timedOn(iso).forEach((e)=>{h+=itemHtml(e,z)});
+  return h?'<div class="card">'+h+"</div>":'<div class="card"><div class="empty">Nothing booked or due today.</div></div>'}
+function renderDay(){const d=state.date;
+  $("label").textContent=dfmt(d,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  $("view").innerHTML='<div class="dayview">'+grid([d],"day")+'<div class="details">'+(inTrip(d)?stayCard(segFor(d),d):"")+(inTrip(d)?dayItems(d):'<div class="card"><div class="empty">Outside the trip.</div></div>')+"</div></div>";
+  scrollGrid([d])}
+function phone(){return innerWidth<600}
+function weekDates(){return phone()?[0,1,2].map((i)=>addDays(state.date,i)):[0,1,2,3,4,5,6].map((i)=>addDays(mondayOf(state.date),i))}
+function renderWeek(){const dates=weekDates(),last=dates[dates.length-1];
+  $("label").textContent=dfmt(dates[0],{day:"numeric",month:"short"})+" to "+dfmt(last,{day:"numeric",month:"short"});
+  $("view").innerHTML=grid(dates,"week");scrollGrid(dates)}
+function renderTrip(){$("label").textContent="12 Dec to 7 Jan";
+  const nights=(s)=>Math.round((Date.parse(s.to)-Date.parse(s.from))/864e5);
+  let h='<div class="ribbon">'+SEG.map((s)=>'<a href="#day-'+s.from+'" class="'+(s.status==="open"?"open":"")+'" style="--w:'+nights(s)+';--c:'+COLORS[s.id]+'" title="'+esc(s.city+", "+nights(s)+" nights")+'"><b>'+esc(s.city)+'</b><i>'+esc(s.abbr)+"</i><span>"+dfmt(s.from,{day:"numeric",month:"short"})+" · "+nights(s)+"n</span></a>").join("")+"</div>";
+  const flights=EV.filter((e)=>e.kind==="flight"&&e.cal==="justin").length,booked=SEG.filter((s)=>s.status==="booked").length;
+  h+='<div class="summary"><span><b>'+SEG.reduce((a,x)=>a+nights(x),0)+'</b> nights</span><span><b>'+SEG.length+"</b> cities</span><span><b>"+booked+"</b> of "+SEG.length+" stays booked</span><span><b>"+flights+"</b> flights booked</span></div>";
+  const first=mondayOf(T.start),last=addDays(mondayOf(T.end),6),today=deviceToday();
+  h+='<div class="month"><div class="mhead">'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((x)=>"<div>"+x+"</div>").join("")+"</div>";
+  for(let wk=first;wk<=last;wk=addDays(wk,7)){h+='<div class="mweek">';
+    for(let i=0;i<7;i++){const d=addDays(wk,i);if(!inTrip(d)){h+='<div class="cell out"><div class="dn"><span>'+dfmt(d,{day:"numeric"})+"</span></div></div>";continue}
+      const s=segFor(d),z=zoneFor(d),fl=timedOn(d).filter((e)=>e.kind==="flight"),first1=d.slice(8)==="01"||d===T.start;
+      h+='<a class="cell'+(d===today?" today":"")+'" href="#day-'+d+'" style="--c:'+COLORS[s.id]+'"><div class="dn"><span>'+dfmt(d,first1?{day:"numeric",month:"short"}:{day:"numeric"})+"</span></div>"+
+        '<div class="city">'+esc(s.abbr)+'<span class="long"> '+esc(s.city.replace(s.abbr,""))+"</span></div>"+
+        fl.map((e)=>'<div class="ln">✈ '+hhmm(e.s,z)+" "+esc(e.short)+"</div>").join("")+
+        '<div class="glyphs">'+(fl.length?"✈":"")+"</div></a>"}
+    h+="</div>"}
+  $("view").innerHTML=h+"</div>"}
+function render(){readHash();
+  $("views").innerHTML=[["day","Day"],["week","Week"],["trip","Trip"]].map((v)=>{const d=state.view==="trip"?(inTrip(deviceToday())?deviceToday():T.start):state.date;
+    return '<a href="#'+(v[0]==="trip"?"trip":v[0]+"-"+d)+'"'+(state.view===v[0]?' aria-current="page"':"")+">"+v[1]+"</a>"}).join("");
+  $("prev").hidden=$("next").hidden=state.view==="trip";
+  if(state.view==="day")renderDay();else if(state.view==="week")renderWeek();else renderTrip()}
+
+/* ---------- your own calendar, carried in a link (see docs/calendar-format.md) ---------- */
+const MKEY="china-trip-2026-my-calendar",MYCOLOR="#0f9d58";
+const TZC={CN:"Asia/Shanghai",HK:"Asia/Hong_Kong",TW:"Asia/Taipei",SYD:"Australia/Sydney",TYO:"Asia/Tokyo"};
+const APP_URL=T.publicUrl||(location.origin+location.pathname.replace(/index\.html$/,""));
+let MINE=null;
+function parseTime(date,v){const m=/^(\d{1,2}):(\d{2})(\+1)?(?:\s*([A-Za-z]+))?$/.exec(String(v).trim());if(!m||+m[1]>23||+m[2]>59)return null;
+  const tz=TZC[(m[4]||"CN").toUpperCase()];if(!tz)return null;return {wall:(m[3]?addDays(date,1):date)+"T"+m[1].padStart(2,"0")+":"+m[2],tz}}
+function parseCal(text){const lines=String(text).replace(/\r/g,"").split("\n").map((l)=>l.trim()).filter(Boolean);
+  if(!lines.length||!/^CHINA26\s+v1$/i.test(lines[0]))return {events:[],errors:["The first line should be CHINA26 v1. Make sure you pasted the whole link or text."]};
+  const D=/^\d{4}-\d{2}-\d{2}$/,errors=[],events=[];let name="";
+  lines.slice(1).forEach((line,i)=>{const n=i+2,bad=(m)=>errors.push("Line "+n+": "+m);
+    const h=/^name\s*:\s*(.+)$/i.exec(line);if(h){name=h[1].trim().slice(0,30);return}
+    const f=line.split("|").map((x)=>x.trim()),t=f[0].toUpperCase(),id="me-"+n;
+    const notes=(x)=>{const l=(x||"").split(";").map((y)=>y.trim()).filter(Boolean);return l.length?l:undefined};
+    if(t==="A"){if(!D.test(f[1]||"")||!D.test(f[2]||"")||f[2]<f[1]||!f[3])return bad("an all-day item needs a first date, last date and title.");
+      events.push({id,kind:"allday",title:f[3],date:f[1],to:addDays(f[2],1),meta:notes(f[4])})}
+    else if(t==="H"){if(!D.test(f[1]||"")||!D.test(f[2]||"")||f[2]<=f[1]||!f[3])return bad("a hotel needs a check-in date, a later check-out date and a name.");
+      const ci=f[4]?parseTime(f[1],f[4]):null,co=f[5]?parseTime(f[2],f[5]):null;if((f[4]&&!ci)||(f[5]&&!co))return bad("check-in and check-out times should look like 15:00.");
+      events.push({id,kind:"allday",house:true,title:f[3],date:f[1],to:f[2],meta:notes(f[6])});
+      events.push({id:id+"-in",kind:"checkin",house:true,title:"Check in to "+f[3],short:"Check in · "+f[3],at:ci?ci.wall:f[1]+"T15:00",tz:ci?ci.tz:TZC.CN,label:ci?"":"usual time, not confirmed"});
+      events.push({id:id+"-out",kind:"checkout",house:true,title:"Check out of "+f[3],short:"Check out · "+f[3],at:co?co.wall:f[2]+"T12:00",tz:co?co.tz:TZC.CN,label:co?"":"usual time, not confirmed"})}
+    else if(t==="F"||t==="E"||t==="I"){if(!D.test(f[1]||"")||!f[4])return bad("needs a date, a start time, an end time and a title.");
+      const a=parseTime(f[1],f[2]||""),b=parseTime(f[1],f[3]||"");if(!a||!b)return bad("times should look like 09:20, 09:20 SYD or 05:40+1 CN.");
+      const ev={id,kind:t==="F"?"flight":t==="I"?"idea":"activity",status:t==="I"?"idea":"booked",title:f[4],short:f[4],start:a.wall,tz:a.tz,end:b.wall,endTz:b.tz,meta:notes(f[5])};
+      if(toUTC(ev.end,ev.endTz)<toUTC(ev.start,ev.tz))return bad("it ends before it starts. Add +1 to a time on the next day.");
+      events.push(ev)}
+    else bad("starts with "+JSON.stringify(f[0])+", but should start with H, F, E, I or A.")});
+  return {name:name||"My calendar",events,errors}}
+function decodeCal(raw){let s=String(raw).trim();const i=s.indexOf("cal=");if(!/^CHINA26[\s%]/i.test(s)&&i>=0)s=s.slice(i+4);
+  s=s.split("&")[0].trim();
+  if(s.indexOf("\n")<0&&/%[0-9A-Fa-f]{2}/.test(s)){try{s=decodeURIComponent(s)}catch(e){try{s=decodeURIComponent(s.replace(/%(?![0-9A-Fa-f]{2})/g,"%25"))}catch(e2){}}}
+  return s}
+function useMine(text){EV=EV.filter((e)=>e.cal!=="me");CALS=CALS.filter((c)=>c.id!=="me");delete CAL.me;MINE=null;
+  if(!text)return null;const r=parseCal(text);if(!r.events.length)return r;
+  const c={id:"me",name:r.name,tag:r.name,color:MYCOLOR};CALS.push(c);CAL.me=c;
+  r.events.forEach((e)=>{e.cal="me";EV.push(prep(e))});MINE={text,name:r.name,count:r.events.filter((e)=>e.kind!=="checkin"&&e.kind!=="checkout").length};return r}
+function saveMine(text){try{if(text)localStorage.setItem(MKEY,text);else localStorage.removeItem(MKEY)}catch(e){}
+  try{if(text&&navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
+function addFromText(raw){const text=decodeCal(raw),r=useMine(text);if(r&&r.events.length){saveMine(text);setShown(["me"])}else if(!r){saveMine(null);setShown(defaultShown())}else{const old=localStorage.getItem(MKEY);if(old)useMine(old)}
+  calButtons();$("createlbl").textContent=MINE?"Update your calendar":"Create your own calendar";return r}
+try{const saved=localStorage.getItem(MKEY);if(saved)useMine(saved)}catch(e){}
+/* Which calendars are switched on. Default: only Justin's, or only theirs once a friend has added one.
+   Manual toggles are saved as the list of shown ids. Unknown ids are ignored. If none are valid, the default applies. */
+/* With no personal calendar: Justin's private copy shows his calendar, the public copy shows the shared sheet. */
+function defaultShown(){return MINE?["me"]:P?["justin"]:["sheet"]}
+function setShown(ids){state.shown=ids.filter((id)=>CAL[id]);try{localStorage.setItem(CKEY,JSON.stringify(state.shown))}catch(e){}}
+try{const h=JSON.parse(localStorage.getItem(CKEY)||"null");const ok=Array.isArray(h)?h.filter((id)=>typeof id==="string"&&CAL[id]):[];
+  state.shown=ok.length?ok:defaultShown()}catch(e){state.shown=defaultShown()}
+function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{t.hidden=true},4000)}
+function tripSummary(){return SEG.map((x)=>"- "+dfmt(x.from,{day:"numeric",month:"short"})+" to "+dfmt(x.to,{day:"numeric",month:"short"})+": "+x.city+(x.status==="booked"?"":" (accommodation not booked yet)")).join("\n")+
+  "\n\nThe group's shared calendar also tracks Fi & Lubs, who travel separately for part of the trip."}
+function promptText(){return PROMPT.split("{{APP_URL}}").join(APP_URL).split("{{TRIP_SUMMARY}}").join(tripSummary())}
+function msgHtml(r){if(!r)return "";if(!r.events.length)return '<div class="msg err">That didn\'t work. '+esc(r.errors[0]||"No items found.")+"</div>";
+  return '<div class="msg">Added '+esc(r.name)+"'s calendar."+(r.errors.length?' <span class="err">Some lines were skipped:</span><ul>'+r.errors.map((x)=>"<li>"+esc(x)+"</li>").join("")+"</ul>":"")+"</div>"}
+function openCreate(r){$("dlg").innerHTML='<button class="btn icon x" type="button" id="dclose" aria-label="Close">×</button><h2 id="dlgtitle">Create your own calendar</h2>'+
+  "<ol><li>Copy this prompt and paste it into ChatGPT or Claude.</li><li>Tell it your plans, or let it look through your email for bookings.</li><li>It gives you a link with your calendar added. Open it, or paste it below.</li></ol>"+
+  '<div class="row2"><button class="btn primary" type="button" id="copyprompt">Copy prompt</button><span class="msg" id="copied"></span></div>'+
+  "<details><summary>Show the prompt</summary><pre id=\"ptext\">"+esc(promptText())+"</pre></details>"+
+  '<h3>Already have a link?</h3><textarea id="paste" placeholder="Paste your link or calendar text here" aria-label="Your link or calendar text"></textarea>'+
+  '<div class="row2"><button class="btn" type="button" id="addcal">Add my calendar</button></div><div id="addmsg">'+msgHtml(r)+"</div>"+
+  (MINE?'<div class="mine">On this phone: <b>'+esc(MINE.name)+"</b>, "+MINE.count+(MINE.count===1?" item":" items")+'. A new link replaces it. <button class="btn" type="button" id="rmcal">Remove</button></div>':"");
+  $("dlg").hidden=$("dscrim").hidden=false}
+function closeCreate(){$("dlg").hidden=$("dscrim").hidden=true}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e2){}ta.remove();return ok}}
+$("create").addEventListener("click",()=>openCreate(null));
+/* Saving to the home screen. Friends get this on Safari on an iPhone, so the steps assume that. */
+const INSTALLED=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+$("offline").textContent=INSTALLED?"✓ Saved on this phone: works offline":"📲 Save to your phone for offline";
+if(INSTALLED)$("offline").classList.add("done");
+/* Home-screen apps keep their own storage, separate from Safari, so a personal calendar added in
+   Safari has to be pasted in once more inside the installed app. The steps assume friends want that. */
+function openOffline(){
+  const share="In Safari, tap <b>Share</b> ⬆️ (inside <b>•••</b> on newer iPhones), then <b>Add to Home Screen</b> → <b>Add</b>.";
+  const tips="<li>🔄 To update, open it with internet. If it was already open, swipe it away first.</li>"+
+    "<li>✈️ Before you fly, check it opens in flight mode.</li><li>🗑️ Deleting the icon deletes the saved copy.</li>";
+  let h='<button class="btn icon x" type="button" id="dclose" aria-label="Close">×</button>';
+  if(INSTALLED){
+    h+='<h2 id="dlgtitle">✅ Saved on this phone</h2>'+(VAULT||MINE?"<p>"+(MINE?"Your calendar is in it too. ":"")+"It all works with no signal.</p>":
+      '<p>📅 Now add your own calendar: tap <b>Create your own calendar</b> and paste your link.</p><div class="row2"><button class="btn primary" type="button" id="gocreate">Add my calendar</button></div>')+
+      '<div class="aux"><b>Good to know</b><ul>'+tips+"</ul></div>"}
+  else if(VAULT){
+    h+='<h2 id="dlgtitle">📲 Save it for offline</h2><p>Once saved, your bookings and documents work with no signal.</p>'+
+      "<ol><li>"+share+"</li><li>Open it from your home screen, with internet.</li><li>🔑 Enter the passphrase there.</li></ol>"+
+      '<div class="aux"><b>Good to know</b><ul><li>The home-screen app doesn\'t share anything with Safari, so unlocking here doesn\'t carry over.</li>'+tips+"</ul></div>"}
+  else{
+    h+='<h2 id="dlgtitle">📲 Save it for offline</h2><p>China\'s internet is patchy. Once saved, your calendar works with no signal.</p>'+
+      (MINE?'<ol><li>Copy your calendar link: <button class="btn primary" type="button" id="copylink">Copy my link</button> <span class="msg" id="copiedlink"></span></li><li>'+share+"</li><li>Open it from your home screen, tap <b>Create your own calendar</b> and paste.</li></ol>":
+        "<ol><li>"+share+"</li><li>Open it from your home screen, with internet.</li><li>📅 Tap <b>Create your own calendar</b> and paste your calendar link. No link yet? The same button makes one.</li></ol>")+
+      '<div class="aux"><b>Good to know</b><ul><li>The home-screen app doesn\'t share anything with Safari, which is why your link goes in once more.</li>'+tips+
+      "<li>Can't see Share? You might be inside WhatsApp or a chat app. Open the page in Safari first.</li></ul></div>"}
+  $("dlg").innerHTML=h;$("dlg").hidden=$("dscrim").hidden=false}
+$("dlg").addEventListener("click",async(ev)=>{
+  if(ev.target.closest("#copylink")&&MINE){const ok=await copyText(APP_URL+"#cal="+encodeURIComponent(MINE.text));$("copiedlink").textContent=ok?"✓ Copied":"Couldn't copy. Ask your chat for the link again."}
+  else if(ev.target.closest("#gocreate"))openCreate(null)});
+$("offline").addEventListener("click",openOffline);
+$("dscrim").addEventListener("click",closeCreate);
+$("dlg").addEventListener("click",async(ev)=>{const t=ev.target;
+  if(t.closest("#dclose"))closeCreate();
+  else if(t.closest("#copyprompt")){const ok=await copyText(promptText());$("copied").textContent=ok?"Copied. Paste it into ChatGPT or Claude.":"Couldn't copy. Open the prompt below and copy it by hand."}
+  else if(t.closest("#addcal")){const v=$("paste").value;if(!v.trim())return;const r=addFromText(v);render();openCreate(r);if(r&&r.events.length)toast("Added "+r.name+"'s calendar")}
+  else if(t.closest("#rmcal")){if(t.dataset.sure){addFromText("");render();openCreate(null);toast("Removed your calendar from this phone")}else{t.dataset.sure="1";t.textContent="Tap again to remove"}}});
+function takeLinkCalendar(){const h=location.hash||"";if(h.indexOf("cal=")<0)return;const r=addFromText(h.slice(h.indexOf("cal=")));
+  history.replaceState(null,"",location.pathname+location.search+"#"+defaultHash());
+  if(r&&r.events.length&&!r.errors.length)toast("Added "+r.name+"'s calendar");else openCreate(r)}
+
+/* ---------- controls ---------- */
+function zoneButtons(){$("zone").innerHTML=T.zones.map((z)=>'<button type="button" data-z="'+esc(z.id)+'" aria-pressed="'+(state.zone===z.id)+'" title="'+esc(z.label+", "+utcLabel(z.id,toUTC(T.start+"T12:00",z.id)))+'">'+esc(z.short)+"</button>").join("")}
+zoneButtons();
+/* Sidebar order: shared sheet first, then Justin, then a friend's own calendar. */
+const CALORDER={sheet:0,justin:1,me:2};
+/* The sync job checks the group sheet every 3 hours and publishes sheet-checked.json each time:
+   {"checked":"2026-11-29 15:12","snapshot":"2026-11-28-0934"}, Sydney time. Kept for offline use. */
+const CHKKEY="china26-sheet-checked";
+let CHECKED=null;try{CHECKED=JSON.parse(localStorage.getItem(CHKKEY)||"null")}catch(e){}
+function nice(s){const m=/^(\d{4})-(\d\d)-(\d\d)[ T-]?(\d\d):?(\d\d)/.exec(s||"");if(!m)return s;
+  return (+m[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m[2]-1]+" "+m[4]+":"+m[5]}
+function calLabel(c){if(!c.snapshot)return esc(c.name);
+  const base=c.name.replace(/ \(updated [^)]*\)$/,""),k=CHECKED;let sub;
+  if(k&&k.snapshot===c.snapshot)sub="Matches the sheet as of "+nice(k.checked)+" Sydney";
+  else if(k&&k.snapshot>c.snapshot)sub="Newer version out. Reload with a connection.";
+  else sub="From the sheet on "+nice(c.snapshot)+" Sydney";
+  return '<span>'+esc(base)+"<small>"+esc(sub)+"</small></span>"}
+function calButtons(){$("cals").innerHTML=CALS.slice().sort((a,b)=>(CALORDER[a.id]??9)-(CALORDER[b.id]??9)).map((c)=>'<button type="button" data-cal="'+esc(c.id)+'" aria-pressed="'+state.shown.includes(c.id)+'" style="--c:'+c.color+'"><i></i>'+calLabel(c)+"</button>").join("")}
+calButtons();
+fetch("sheet-checked.json",{cache:"no-store"}).then((r)=>r.ok?r.json():null).then((k)=>{if(!k||!k.checked)return;CHECKED=k;
+  try{localStorage.setItem(CHKKEY,JSON.stringify(k))}catch(e){}calButtons()}).catch(()=>{});
+$("cals").addEventListener("click",(ev)=>{const b=ev.target.closest("[data-cal]");if(!b)return;const id=b.getAttribute("data-cal");
+  setShown(state.shown.includes(id)?state.shown.filter((x)=>x!==id):state.shown.concat(id));calButtons();render()});
+$("zone").addEventListener("click",(ev)=>{const b=ev.target.closest("[data-z]");if(!b)return;state.zone=b.getAttribute("data-z");try{localStorage.setItem(ZKEY,state.zone)}catch(e){}zoneButtons();render()});
+$("prev").addEventListener("click",()=>step(-1));
+$("next").addEventListener("click",()=>step(1));
+$("today").addEventListener("click",()=>{const t=deviceToday();go(state.view==="trip"?"day":state.view,inTrip(t)?t:firstBusyDay())});
+function closePanel(){$("panel").hidden=$("scrim").hidden=true;state.sel=null;document.querySelectorAll(".ev.sel").forEach((x)=>x.classList.remove("sel"))}
+function openPanel(id,d){const e=EV.find((x)=>x.id===id);if(!e)return;const z=zoneFor(d);
+  const s=e.seg?SEG.find((x)=>x.id===e.seg):null;
+  $("panel").innerHTML='<div class="phead"><span>'+esc(dfmt(d,{weekday:"long",day:"numeric",month:"short"}))+'</span><button class="btn icon" type="button" id="pclose" aria-label="Close">×</button></div>'+
+    '<div class="card">'+itemHtml(e,z)+"</div>"+(s&&s.hotel?stayCard(s,s.from).replace(/<div class="meta">Tonight[^<]*<\/div>/,""):"")+
+    '<a class="open-day" href="#day-'+d+'">Open '+esc(dfmt(d,{day:"numeric",month:"short"}))+' in day view →</a>';
+  $("panel").hidden=$("scrim").hidden=false;
+  document.querySelectorAll(".ev").forEach((x)=>x.classList.toggle("sel",x.getAttribute("data-ev")===id))}
+function openStay(id,d){const s=SEG.find((x)=>x.id===id);if(!s)return;
+  $("panel").innerHTML='<div class="phead"><span>'+esc(dfmt(s.from,{day:"numeric",month:"short"})+" to "+dfmt(s.to,{day:"numeric",month:"short"}))+'</span><button class="btn icon" type="button" id="pclose" aria-label="Close">×</button></div>'+
+    stayCard(s,d)+'<a class="open-day" href="#day-'+d+'">Open '+esc(dfmt(d,{day:"numeric",month:"short"}))+' in day view →</a>';
+  $("panel").hidden=$("scrim").hidden=false}
+$("view").addEventListener("click",(ev)=>{const st=ev.target.closest("[data-stay]");if(st&&state.view==="week"){ev.preventDefault();openStay(st.getAttribute("data-stay"),st.getAttribute("data-d"));return}
+  const a=ev.target.closest("[data-ev]");if(!a)return;ev.preventDefault();state.sel=a.getAttribute("data-ev");
+  if(state.view==="day"){render();const it=$("item-"+state.sel);if(it)it.scrollIntoView({behavior:"smooth",block:"center"})}
+  else openPanel(state.sel,a.getAttribute("data-d"))});
+$("panel").addEventListener("click",(ev)=>{if(ev.target.closest("#pclose,.open-day"))closePanel()});
+$("scrim").addEventListener("click",closePanel);
+function openDoc(path,i){const p=priv(path),d=p&&p.docs&&p.docs[+i];if(!d)return;
+  $("viewer").innerHTML='<div class="vbar"><button class="btn icon" type="button" id="vclose" aria-label="Close">×</button><b>'+esc(d.label)+'</b>'+(d.pdf?'<a href="'+esc(d.pdf)+'" target="_blank" rel="noopener">PDF ↗</a>':"")+'</div><div class="pages">'+d.pages.map((src,n)=>'<img src="'+esc(src)+'" alt="Page '+(n+1)+'" loading="lazy">').join("")+"</div>";
+  $("viewer").hidden=false}
+function closeDoc(){$("viewer").hidden=true;$("viewer").innerHTML=""}
+document.addEventListener("click",(ev)=>{const b=ev.target.closest("[data-doc]");if(b){ev.preventDefault();openDoc(b.getAttribute("data-doc"),b.getAttribute("data-i"));return}
+  if(ev.target.closest("#vclose"))closeDoc()});
+/* Arrow keys and horizontal swipes step through days and weeks, like the ‹ › buttons. */
+/* Stepping keeps the vertical position (page and grid) so the hours don't jump between days. */
+let keepPos=false;
+function withPos(fn){const b=$("gridbody"),y=scrollY,t=b?b.scrollTop:0;fn();const nb=$("gridbody");if(nb)nb.scrollTop=t;scrollTo(0,y)}
+function step(n){if(state.view!=="trip"){keepPos=true;const h0=location.hash;go(state.view,addDays(state.view==="week"&&!phone()?mondayOf(state.date):state.date,(state.view==="week"?(phone()?3:7):1)*n));if(location.hash===h0)keepPos=false}}
+document.addEventListener("keydown",(ev)=>{if(ev.key!=="ArrowLeft"&&ev.key!=="ArrowRight")return;if(ev.metaKey||ev.ctrlKey||ev.altKey||!$("dlg").hidden||!$("viewer").hidden||!$("panel").hidden)return;
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||""))return;ev.preventDefault();step(ev.key==="ArrowLeft"?-1:1)});
+let sx=null,sy=0;$("view").addEventListener("touchstart",(ev)=>{const t=ev.touches[0];sx=ev.touches.length===1?t.clientX:null;sy=t.clientY},{passive:true});
+$("view").addEventListener("touchend",(ev)=>{if(sx==null)return;const t=ev.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))step(dx>0?-1:1)},{passive:true});
+document.addEventListener("keydown",(ev)=>{if(ev.key!=="Escape")return;if(!$("dlg").hidden)closeCreate();else if(!$("viewer").hidden)closeDoc();else if(!$("panel").hidden)closePanel()});
+window.addEventListener("hashchange",()=>{if((location.hash||"").indexOf("cal=")>=0)takeLinkCalendar();closePanel();if(keepPos){keepPos=false;withPos(render)}else{render();window.scrollTo(0,0)}});
+let rw=innerWidth;window.addEventListener("resize",()=>{if((innerWidth<600)!==(rw<600)){rw=innerWidth;render()}});
+setInterval(()=>{if(state.view!=="trip")withPos(render)},300000);
+
+takeLinkCalendar();
+$("createlbl").textContent=MINE?"Update your calendar":"Create your own calendar";
+render();
+
+/* ---------- offline ---------- */
+/* When a newer version takes over, reload once so it shows straight away. Not on the very first install. */
+if("serviceWorker" in navigator&&navigator.serviceWorker.controller){let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloaded)return;reloaded=true;location.reload()})}
+if(VAULT&&P){const b=document.createElement("button");b.type="button";b.className="lock";b.textContent="Lock: forget the passphrase on this device";
+  b.addEventListener("click",()=>{vaultForget().then(()=>location.reload())});document.querySelector(".side").appendChild(b)}
+}
+
+/* ---------- encrypted private copy (see docs/encrypted-copy.md) ---------- */
+/* vault.bin = "CT26V1" + 12-byte IV + AES-GCM ciphertext. The key comes from the passphrase
+   (PBKDF2-SHA256). The derived key, not the passphrase, is kept in IndexedDB as a non-extractable
+   CryptoKey, so the passphrase is typed once per device. Plaintext: 4-byte length, JSON, then
+   page images; the JSON says where each image sits. */
+const VDB="china-trip-2026-vault",VSTORE="k";
+function vaultDb(){return new Promise((ok,no)=>{const q=indexedDB.open(VDB,1);q.onupgradeneeded=()=>q.result.createObjectStore(VSTORE);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+function vaultTx(mode,fn){return vaultDb().then((db)=>new Promise((ok,no)=>{const t=db.transaction(VSTORE,mode),q=fn(t.objectStore(VSTORE));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}))}
+function vaultForget(){return vaultTx("readwrite",(s)=>s.delete(VAULT.salt)).catch(()=>{})}
+function b64(s){return Uint8Array.from(atob(s),(c)=>c.charCodeAt(0))}
+function vaultKey(pass){return crypto.subtle.importKey("raw",new TextEncoder().encode(pass.normalize("NFC").trim()),"PBKDF2",false,["deriveKey"])
+  .then((base)=>crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(VAULT.salt),iterations:VAULT.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]))}
+function vaultOpen(key){return fetch("vault.bin").then((r)=>{if(!r.ok)throw new Error("fetch");return r.arrayBuffer()}).then((buf)=>{
+    const u=new Uint8Array(buf);if(new TextDecoder().decode(u.slice(0,6))!=="CT26V1")throw new Error("format");
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(6,18)},key,u.slice(18))}).then((plain)=>{
+    const v=new DataView(plain),n=v.getUint32(0),meta=JSON.parse(new TextDecoder().decode(new Uint8Array(plain,4,n))),base=4+n,urls={};
+    Object.keys(meta.blobs).forEach((path)=>{const [off,len]=meta.blobs[path];urls[path]=URL.createObjectURL(new Blob([new Uint8Array(plain,base+off,len)],{type:"image/jpeg"}))});
+    ["flights","stays"].forEach((g)=>Object.values(meta.private[g]||{}).forEach((e)=>(e.docs||[]).forEach((d)=>{d.pages=d.pages.map((p)=>urls[p]||p)})));
+    return meta.private})}
+function vaultBoot(){
+  const show=(msg)=>{$u("unlock").hidden=false;$u("unlockerr").textContent=msg||"";$u("unlockbtn").disabled=false;$u("unlockbtn").textContent="Unlock"};
+  const start=(priv)=>{$u("unlock").hidden=true;boot(priv?Object.assign({},TRIP,{private:priv}):TRIP)};
+  $u("unlockskip").addEventListener("click",()=>start(null));
+  $u("unlockform").addEventListener("submit",(ev)=>{ev.preventDefault();const pass=$u("pass").value;if(!pass.trim())return;
+    $u("unlockbtn").disabled=true;$u("unlockbtn").textContent="Unlocking…";$u("unlockerr").textContent="";
+    vaultKey(pass).then((key)=>vaultOpen(key).then((priv)=>{vaultTx("readwrite",(s)=>s.put(key,VAULT.salt)).catch(()=>{});
+      if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});start(priv)}))
+      .catch((e)=>show(e&&e.message==="fetch"?"Couldn't load the encrypted file. Open the app once with a connection.":"That passphrase didn't work. Check it and try again."))});
+  vaultTx("readonly",(s)=>s.get(VAULT.salt)).then((key)=>{if(!key)return show();return vaultOpen(key).then(start,()=>{vaultForget();show("The passphrase has changed. Enter the new one.")})}).catch(()=>show())}
+function $u(id){return document.getElementById(id)}
+if(VAULT)vaultBoot();else boot(TRIP);
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
