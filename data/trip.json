@@ -27,8 +27,14 @@
    "tz": "Asia/Shanghai",
    "from": "2026-12-12",
    "to": "2026-12-19",
-   "status": "open",
-   "stay": "Xiamen hotel"
+   "status": "booked",
+   "hotel": "Homeinn · neo (Xiamen Culture and Arts Center)",
+   "zh": "如家酒店·neo(厦门文化艺术中心人才市场地铁站店)",
+   "addr": "5th Floor, Building A, Talent Center Compound, No. 319 Hubin East Road, Siming District, Xiamen",
+   "addrZh": "福建厦门思明区湖滨东路319号人才中心院内A栋5层",
+   "phone": "+86 592 592 2666",
+   "priv": "stays.xm",
+   "stay": "Homeinn Xiamen"
   },
   {
    "id": "hk",
@@ -180,6 +186,28 @@
     "- Carry-on 8 kg, checked 23 kg"
    ],
    "priv": "flights.syd-xmn"
+  },
+  {
+   "id": "ci-xm",
+   "kind": "checkin",
+   "status": "booked",
+   "short": "Check in · Homeinn Xiamen",
+   "title": "Check in to Homeinn Xiamen, Xiamen",
+   "at": "2026-12-12T14:00",
+   "tz": "Asia/Shanghai",
+   "label": "from 14:00",
+   "seg": "xm"
+  },
+  {
+   "id": "co-xm",
+   "kind": "checkout",
+   "status": "booked",
+   "short": "Check out · Homeinn Xiamen",
+   "title": "Check out of Homeinn Xiamen, Xiamen",
+   "at": "2026-12-19T12:00",
+   "tz": "Asia/Shanghai",
+   "label": "by 12:00",
+   "seg": "xm"
   },
   {
    "id": "ci-hk",
@@ -535,8 +563,8 @@
    "id": "tx-xmn-hotel",
    "kind": "transfer",
    "status": "plan",
-   "title": "Getting to the hotel by DiDi · Xiamen Airport → hotel",
-   "short": "DiDi · XMN → hotel",
+   "title": "Getting to the hotel by DiDi · Xiamen Airport → Homeinn Xiamen",
+   "short": "DiDi · XMN → Homeinn",
    "start": "2026-12-12T18:50",
    "tz": "Asia/Shanghai",
    "end": "2026-12-12T20:50",
@@ -545,11 +573,15 @@
     "# Key info",
     "- Land 18:50 at Xiamen Gaoqi T3",
     "- Immigration and bags, then out",
-    "- Hotel not booked yet",
+    "- Check-in from 14:00, straight to your room",
     "# Plan A · DiDi",
     "- Book in Alipay to the hotel",
+    "- To: 如家酒店·neo(厦门文化艺术中心人才市场地铁站店) · Homeinn neo, Culture and Arts Center",
     "# Show the driver",
-    "> 请带我去这个地址 | Please take me to this address"
+    "> 请送我去厦门思明区湖滨东路319号人才中心，如家酒店。 | Take me to the Homeinn hotel at the Talent Center, 319 Hubin East Road, Siming",
+    "# More",
+    "- Front desk: +86 592 592 2666",
+    "- Hotel is on the 5th floor of Building A, inside the Talent Center compound"
    ]
   },
   {
