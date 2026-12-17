@@ -383,8 +383,9 @@
       "id": "act-bj-duck",
       "kind": "activity",
       "status": "open",
-      "title": "TO BE BOOKED · Peking duck dinner at Da Dong, Beijing",
-      "short": "TO BE BOOKED · Duck dinner, Da Dong",
+      "title": "Peking duck dinner at Da Dong, Beijing",
+      "short": "Duck dinner, Da Dong",
+      "organise": true,
       "start": "2027-01-02T18:00",
       "tz": "Asia/Shanghai",
       "end": "2027-01-02T20:00",
@@ -949,18 +950,122 @@
       ]
     },
     {
-      "id": "act-sh-nye",
+      "id": "act-cd-park",
       "kind": "activity",
       "status": "plan",
+      "title": "Optional · People's Park teahouse, Chengdu",
+      "short": "Optional · People's Park",
+      "optional": true,
+      "start": "2026-12-29T11:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-29T13:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- People's Park 人民公园. Heming Teahouse 鹤鸣茶社 has bamboo chairs and tea",
+        "- An easy late morning before the 14:00 shopping at Eastern Suburb Memory",
+        "- The time is a suggestion",
+        "# Show the driver",
+        "> 请送我去青羊区人民公园。 | Take me to People's Park, Qingyang"
+      ]
+    },
+    {
+      "id": "act-cd-shopping",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Shopping at Eastern Suburb Memory, Chengdu",
+      "short": "Shopping, Eastern Suburb Memory",
+      "start": "2026-12-29T14:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-29T16:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- Eastern Suburb Memory 东郊记忆, Chenghua District",
+        "- The time is a suggestion",
+        "# Show the driver",
+        "> 请送我去成都市成华区东郊记忆。 | Take me to Eastern Suburb Memory, Chenghua District, Chengdu"
+      ]
+    },
+    {
+      "id": "act-sh-bund",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Yu Garden and the Bund, Shanghai",
+      "short": "Yu Garden and the Bund",
+      "start": "2026-12-30T18:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-30T22:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Start: Yu Garden 豫园",
+        "- Old-town streets by the hotel, lit up at night with lots of snacks",
+        "- The garden itself is closed by evening",
+        "# Then: the Bund 外滩",
+        "- About a 20 minute walk, for the skyline",
+        "- Be there by about 20:30. The lights may go off around 22:00",
+        "# Show the driver to get back",
+        "> 请送我去上海黄浦区复兴东路699号，如家商旅酒店。 | Take me to the Homeinn Selected hotel, 699 Fuxing East Road, Huangpu"
+      ]
+    },
+    {
+      "id": "act-sh-huaihai",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Huaihai Road and the Former French Concession, Shanghai",
+      "short": "Huaihai Road",
+      "start": "2026-12-31T14:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-31T18:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- TX Huaihai (Youth Energy Center) for shopping",
+        "- Leafy streets around it with cafes and small shops",
+        "- Head back to change before dinner",
+        "- The time is a suggestion",
+        "# Show the driver",
+        "> 请送我去黄浦区淮海中路TX淮海。 | Take me to TX Huaihai, Huaihai Middle Road"
+      ]
+    },
+    {
+      "id": "act-sh-nye-dinner",
+      "kind": "activity",
+      "status": "open",
+      "title": "Optional · New Year's Eve dinner, Shanghai",
+      "short": "Optional · NYE dinner",
+      "organise": true,
+      "optional": true,
+      "start": "2026-12-31T19:30",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-31T21:30",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- Restaurant not picked yet",
+        "- Book early. New Year's Eve tables go fast",
+        "- Before clubbing at 22:00",
+        "- The time is a suggestion until it is booked"
+      ]
+    },
+    {
+      "id": "act-sh-nye",
+      "kind": "activity",
+      "status": "open",
       "title": "NYE clubbing, Shanghai",
       "short": "NYE clubbing",
-      "start": "2026-12-31T21:00",
+      "organise": true,
+      "organiser": "James",
+      "people": 15,
+      "peopleApprox": true,
+      "priority": 1,
+      "start": "2026-12-31T22:00",
       "tz": "Asia/Shanghai",
       "end": "2027-01-01T03:00",
       "endTz": "Asia/Shanghai",
       "meta": [
         "# Key info",
-        "- 21:00 to 03:00",
+        "- 22:00 to 03:00. The time is a suggestion until it is booked",
         "- Venue not picked yet",
         "# Getting home",
         "- DiDi in Alipay. Expect a wait around midnight and closing",
@@ -974,8 +1079,13 @@
       "id": "act-gz-xmas-eve",
       "kind": "activity",
       "status": "open",
-      "title": "TO BE BOOKED · Hotel banquet and Secret Santa, Guangzhou",
-      "short": "TO BE BOOKED · Banquet and Secret Santa",
+      "title": "Secret Santa dinner in a private room, Guangzhou",
+      "short": "Secret Santa dinner, private room",
+      "organise": true,
+      "organiser": "James",
+      "people": 10,
+      "peopleApprox": true,
+      "priority": 1,
       "start": "2026-12-24T18:00",
       "tz": "Asia/Shanghai",
       "end": "2026-12-24T22:00",
@@ -983,7 +1093,8 @@
       "meta": [
         "# Key info",
         "- Christmas Eve dinner, 18:00 to 22:00",
-        "- Hotel banquet not booked yet",
+        "- Needs a private room. Restaurant not picked yet",
+        "- The time is a suggestion until it is booked",
         "- Bring your Secret Santa gift"
       ]
     },
@@ -1009,287 +1120,891 @@
       "id": "act-gz-seafood",
       "kind": "activity",
       "status": "open",
-      "title": "TO BE BOOKED · Live seafood feast: pick from the tanks, steamed at your table",
-      "short": "TO BE BOOKED · Live seafood feast",
-      "start": "2026-12-23T18:30",
+      "title": "Live seafood feast: pick from the tanks, steamed at your table",
+      "short": "Live seafood dinner",
+      "organise": true,
+      "organiser": "James",
+      "people": 10,
+      "peopleApprox": true,
+      "start": "2026-12-23T18:00",
       "tz": "Asia/Shanghai",
-      "end": "2026-12-23T20:30",
+      "end": "2026-12-23T21:00",
       "endTz": "Asia/Shanghai",
       "meta": [
         "# Key info",
         "- Pick your own crab, prawns, clams and fish from the live tanks",
         "- They steam it right at your table, round after round",
-        "- Restaurant not picked yet. 23 Dec is a placeholder",
+        "- Restaurant not picked yet",
+        "- The time is a suggestion until it is booked",
         "# Show the staff",
         "> 我们想吃蒸汽海鲜，自己挑海鲜。 | We'd like the steamed seafood, and to pick our own from the tanks",
         "> 这个清蒸，谢谢。 | Steam this one simply, please"
       ]
     },
     {
-      "id": "act-idea-hk-goose",
+      "id": "act-xm-banquet",
       "kind": "activity",
       "status": "open",
-      "title": "IDEA · Wan Chai roast goose",
-      "short": "IDEA · Wan Chai roast goose",
+      "title": "Hotel banquet, Xiamen",
+      "short": "Hotel banquet",
+      "organise": true,
+      "organiser": "James",
+      "people": 3,
+      "priority": 1,
+      "start": "2026-12-18T18:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-18T21:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- Hotel not picked yet",
+        "- The time is a suggestion until it is booked"
+      ]
+    },
+    {
+      "id": "act-hk-night",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Lan Kwai Fong: dinner and drinks, Hong Kong",
+      "short": "Lan Kwai Fong",
       "start": "2026-12-19T18:00",
-      "end": "2026-12-19T19:00",
       "tz": "Asia/Hong_Kong",
+      "end": "2026-12-20T02:00",
       "endTz": "Asia/Hong_Kong",
       "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- Kam's Roast Goose 甘牌燒鵝, 226 Hennessy Road, Wan Chai. Roast goose (燒鵝 / siu ngou).",
-        "- Addresses and opening hours should be checked before visiting."
+        "# Key info",
+        "- Bar streets in Central. Wander between places, no booking needed",
+        "- Dinner around here too. Yung Kee is the optional pick",
+        "# More",
+        "- Carry your passport. Clubs and bars can ask for ID"
       ]
     },
     {
-      "id": "act-idea-hk-bars",
+      "id": "act-hk-yungkee",
       "kind": "activity",
       "status": "open",
-      "title": "IDEA · Central cocktail bars",
-      "short": "IDEA · Central cocktail bars",
-      "start": "2026-12-19T21:00",
-      "end": "2026-12-19T23:00",
+      "title": "Optional · Roast goose dinner at Yung Kee, Hong Kong",
+      "short": "Yung Kee",
+      "organise": true,
+      "optional": true,
+      "start": "2026-12-19T19:30",
       "tz": "Asia/Hong_Kong",
+      "end": "2026-12-19T21:00",
       "endTz": "Asia/Hong_Kong",
       "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- Bar Leone, 15 Bridges Street, Sheung Wan: olives and martini.",
-        "- Savoury Project, 4 Staunton Street, Central: savoury cocktails.",
-        "- Penicillin, 23 Hollywood Road, Central.",
-        "- 27 Kebab House: late-night kebab option; verify branch and hours.",
-        "- Addresses and opening hours should be checked before visiting."
+        "# Key info",
+        "- Needs to be booked. It's a Saturday night",
+        "- Yung Kee 鏞記酒家, 32-40 Wellington Street, Central. Next to Lan Kwai Fong",
+        "- The time is a suggestion until it is booked"
       ]
     },
     {
-      "id": "act-idea-hk-sai-kung",
+      "id": "act-hk-yumcha",
       "kind": "activity",
       "status": "open",
-      "title": "IDEA · Sai Kung yum cha",
-      "short": "IDEA · Sai Kung yum cha",
-      "start": "2026-12-20T09:30",
-      "end": "2026-12-20T11:30",
+      "title": "Yum cha at Luk Yu Tea House, Hong Kong",
+      "short": "Yum cha, Luk Yu",
+      "organise": true,
+      "start": "2026-12-20T11:00",
       "tz": "Asia/Hong_Kong",
+      "end": "2026-12-20T12:30",
       "endTz": "Asia/Hong_Kong",
       "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- Chuen Kee 全記海鮮菜館, Sai Kung waterfront. Dim sum; confirm serving hours.",
-        "- Addresses and opening hours should be checked before visiting."
+        "# Key info",
+        "- Luk Yu Tea House 陸羽茶室, 24-26 Stanley Street, Central",
+        "- Call to book: +852 2523 5464. It fills up quickly",
+        "- One listing says it closes at 15:00 on Sundays, so check when you call",
+        "- The time is a suggestion until it is booked"
       ]
     },
     {
-      "id": "act-idea-hk-peak",
+      "id": "act-hk-peak",
       "kind": "activity",
-      "status": "open",
-      "title": "IDEA · Victoria Peak",
-      "short": "IDEA · Victoria Peak",
-      "start": "2026-12-20T14:30",
-      "end": "2026-12-20T16:30",
+      "status": "plan",
+      "title": "Optional · Victoria Peak for sunset, Hong Kong",
+      "short": "Optional · Victoria Peak",
+      "optional": true,
+      "start": "2026-12-20T16:30",
       "tz": "Asia/Hong_Kong",
+      "end": "2026-12-20T19:00",
       "endTz": "Asia/Hong_Kong",
       "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- Peak Tram from Garden Road, Central; weather-dependent.",
-        "- Do not go to Messina at the Peak. Friend recommends HK-exclusive flavours elsewhere only if desired.",
-        "- Addresses and opening hours should be checked before visiting."
+        "# Key info",
+        "- Sunset is about 17:45. Stay for the city lights",
+        "- Peak Tram goes from Garden Road, Central. Expect a queue on a Sunday",
+        "- The time is a suggestion. Skip it if the Peak is in cloud"
       ]
     },
     {
-      "id": "act-idea-hk-ssp",
+      "id": "act-hk-kowloon",
       "kind": "activity",
-      "status": "open",
-      "title": "IDEA · Sham Shui Po food crawl",
-      "short": "IDEA · Sham Shui Po food crawl",
+      "status": "plan",
+      "title": "Kowloon: dinner and night markets, Hong Kong",
+      "short": "Kowloon",
       "start": "2026-12-20T18:00",
-      "end": "2026-12-20T20:00",
       "tz": "Asia/Hong_Kong",
+      "end": "2026-12-21T00:00",
       "endTz": "Asia/Hong_Kong",
       "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- Oi Man Sang 愛文生, 1 Shek Kip Mei Street: beef and potato, razor clams.",
-        "- Man Kee Cart Noodles 文記車仔麵: cart noodles.",
-        "- Hop Yik Tai 合益泰小食, 121 Kweilin Street: rice noodle rolls, fish balls and snacks.",
-        "- Addresses and opening hours should be checked before visiting."
+        "# Places to wander",
+        "- Temple Street night market. The easiest stop after dinner",
+        "- Ladies' Market and Sneaker Street, Mong Kok",
+        "- Tsim Sha Tsui harbourfront for the skyline. Star Ferry back if it's still running",
+        "# Key info",
+        "- Dinner is at Oi Man Sang in Sham Shui Po",
+        "- These are spread out. Take the MTR or a taxi between them"
       ]
     },
     {
-      "id": "act-idea-hk-central",
+      "id": "act-hk-ssp",
       "kind": "activity",
-      "status": "open",
-      "title": "IDEA · Central breakfast and bakery crawl",
-      "short": "IDEA · Central breakfast and bakery crawl",
-      "start": "2026-12-21T08:30",
-      "end": "2026-12-21T10:30",
+      "status": "plan",
+      "title": "Dai pai dong dinner at Oi Man Sang, Sham Shui Po",
+      "short": "Oi Man Sang dinner",
+      "start": "2026-12-20T20:00",
       "tz": "Asia/Hong_Kong",
+      "end": "2026-12-20T22:00",
       "endTz": "Asia/Hong_Kong",
       "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- Luk Yu Tea House 陸羽茶室, 24–26 Stanley Street (tentative match for Yu): yum cha.",
-        "- Tai Cheong Bakery 泰昌餅家, 35 Lyndhurst Terrace: egg tarts.",
-        "- Bakehouse: sourdough egg tarts; choose nearby branch.",
-        "- Kau Kee 九記牛腩, 21 Gough Street: beef brisket noodles; likely better as lunch, check opening hours.",
-        "- Tsim Chai Kee 沾仔記, 98 Wellington Street: wonton noodles.",
-        "- Cheung Hing Kee 祥興記: pan-fried buns, check Central branch.",
-        "- Prioritise breakfast and leave time for hotel checkout and Shenzhen transfer.",
-        "- Addresses and opening hours should be checked before visiting."
+        "# What to order",
+        "- Beef and potatoes",
+        "- Razor clams",
+        "# Key info",
+        "- Oi Man Sang 愛文生, 1 Shek Kip Mei Street, Sham Shui Po",
+        "- Open from late afternoon to about 23:00. Listings differ",
+        "- Not clear if it takes bookings. Expect a wait",
+        "- The time is a suggestion"
       ]
+    },
+    {
+      "id": "act-sz-dongmen",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Shuibei and Dongmen: explore and dinner, Shenzhen",
+      "short": "Shuibei and Dongmen",
+      "start": "2026-12-21T15:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-21T21:30",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Afternoon: Shuibei 水贝",
+        "- Gold and jewellery market area, right by the hotel",
+        "- Go before about 18:00, when most of it winds down",
+        "# Evening: Dongmen 东门老街",
+        "- Pedestrian streets with cheap shopping, street food and casual dinner spots",
+        "- About 10 minutes by DiDi from the hotel",
+        "# Show the driver",
+        "> 请送我去罗湖区东门步行街。 | Take me to Dongmen Pedestrian Street, Luohu"
+      ]
+    },
+    {
+      "id": "act-sz-night",
+      "kind": "activity",
+      "status": "open",
+      "title": "Night out, Shenzhen",
+      "short": "Night out",
+      "organise": true,
+      "people": 10,
+      "peopleApprox": true,
+      "start": "2026-12-21T22:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-22T02:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- Venue not picked yet",
+        "- The time is a suggestion until it is booked",
+        "# More",
+        "- Carry your passport. Clubs and bars can ask for ID"
+      ]
+    },
+    {
+      "id": "act-sz-costco",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Costco seafood lunch, Shenzhen",
+      "short": "Costco seafood lunch",
+      "start": "2026-12-22T12:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-22T14:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- 68 Minda Road, Minzhi, Longhua District",
+        "- Metro: Hongshan Station (红山), Line 4 or 6, exit B",
+        "- The time is a suggestion",
+        "- Check opening hours and whether you need a membership before going",
+        "# Show the driver",
+        "> 请送我去深圳市龙华区民达路68号，开市客Costco。 | Take me to Costco, 68 Minda Road, Longhua District, Shenzhen"
+      ]
+    },
+    {
+      "id": "act-sz-upperhills",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Optional · UpperHills: explore and dinner, Shenzhen",
+      "short": "Optional · UpperHills",
+      "optional": true,
+      "start": "2026-12-22T15:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-22T21:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- UpperHills 深业上城, Futian. Design shops and places to eat",
+        "- Head here after the Costco lunch",
+        "- Stay for dinner if something looks good",
+        "- The time is a suggestion",
+        "# Show the driver",
+        "> 请送我去福田区深业上城。 | Take me to UpperHills, Futian"
+      ]
+    },
+    {
+      "id": "act-gz-tianhe",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Short explore of Tianhe Road, Guangzhou",
+      "short": "Tianhe Road",
+      "start": "2026-12-23T15:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-23T17:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- Tianhe Road 天河路, the main shopping street near the JI Hotel",
+        "- Malls along it: Taikoo Hui, TeeMall and Parc Central",
+        "- Tea stops in Taikoo Hui, about 0.9 km from the hotel: 阿嬷手作 and 入续 Ruxu",
+        "- The seafood dinner is at 18:00"
+      ]
+    },
+    {
+      "id": "act-gz-clubbing",
+      "kind": "activity",
+      "status": "open",
+      "title": "Night out clubbing, Guangzhou",
+      "short": "Clubbing",
+      "organise": true,
+      "organiser": "James",
+      "people": 10,
+      "peopleApprox": true,
+      "start": "2026-12-23T22:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-24T02:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- After the live seafood dinner. Venue not picked yet",
+        "- The time is a suggestion until it is booked",
+        "# More",
+        "- Carry your passport. Clubs and bars can ask for ID"
+      ]
+    },
+    {
+      "id": "act-gz-yumcha",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Optional · Yum cha at Tao Tao Ju 陶陶居, Guangzhou",
+      "short": "Optional · Yum cha, Tao Tao Ju",
+      "optional": true,
+      "start": "2026-12-24T11:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-24T12:30",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- The old flagship is on Dishifu Road 第十甫路 in Liwan, by Shangxiajiu",
+        "- Check which branch is open and whether it takes bookings",
+        "- Expect a queue",
+        "- The time is a suggestion"
+      ]
+    },
+    {
+      "id": "act-gz-liwan",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Explore Liwan, old Guangzhou",
+      "short": "Liwan",
+      "start": "2026-12-24T11:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-24T16:30",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Places to wander",
+        "- Optional: yum cha first, at Tao Tao Ju",
+        "- Yongqing Fang 永庆坊. Restored lanes with cafes and small shops. Start the wander here",
+        "- Litchi Bay 荔枝湾. Canal and park next to it",
+        "- Shangxiajiu 上下九. Old arcade shopping street with snacks",
+        "# Key info",
+        "- About 30 minutes from the hotel by DiDi or metro. That's a rough estimate",
+        "- Head back by 16:30 to change and grab your Secret Santa gift before the 18:00 dinner",
+        "# Show the driver",
+        "> 请送我去荔湾区永庆坊。 | Take me to Yongqing Fang, Liwan"
+      ]
+    },
+    {
+      "id": "act-gz-huadu",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Optional · Family village visit in Huadu, Guangzhou",
+      "short": "Optional · Huadu village",
+      "optional": true,
+      "start": "2026-12-25T10:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-25T16:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Before you go",
+        "- Get the village name in Chinese characters, and the town it's in, from family",
+        "- Book the return car in advance",
+        "# Key info",
+        "- Huadu 花都 is roughly 45 to 60 minutes each way by DiDi. That's a rough estimate",
+        "- The time is a suggestion"
+      ]
+    },
+    {
+      "id": "act-gz-zhujiang",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Optional · Zhujiang New Town and Canton Tower, Guangzhou",
+      "short": "Optional · Zhujiang New Town",
+      "optional": true,
+      "start": "2026-12-25T18:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-25T21:30",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Places to wander",
+        "- Huacheng Square 花城广场. Walk through to the river for the lit-up skyline",
+        "- Dinner around there",
+        "- Canton Tower or a Pearl River cruise if you feel like it. Decide on the night",
+        "# Key info",
+        "- About 2 to 3 km from the hotel. That's a rough estimate",
+        "- Keep it early. The airport DiDi is at 07:00 the next morning",
+        "# Show the driver",
+        "> 请送我去天河区花城广场。 | Take me to Huacheng Square, Tianhe"
+      ]
+    },
+    {
+      "id": "act-cq-hotpot",
+      "kind": "activity",
+      "status": "open",
+      "title": "Hotpot dinner, Chongqing: the iShowSpeed one",
+      "short": "Hotpot dinner",
+      "organise": true,
+      "organiser": "James",
+      "people": 10,
+      "peopleApprox": true,
+      "priority": 1,
+      "start": "2026-12-26T18:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-26T21:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- Book this one quickly",
+        "- James's recommendation, the hotpot place linked to iShowSpeed",
+        "- The time is a suggestion until it is booked"
+      ]
+    },
+    {
+      "id": "act-cq-clubbing",
+      "kind": "activity",
+      "status": "open",
+      "title": "Clubbing, Chongqing",
+      "short": "Clubbing",
+      "organise": true,
+      "organiser": "James",
+      "people": 15,
+      "peopleApprox": true,
+      "start": "2026-12-26T22:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-27T02:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- Sienny's group joins",
+        "- After the hotpot dinner. Venue not picked yet",
+        "- The time is a suggestion until it is booked",
+        "# More",
+        "- Carry your passport. Clubs and bars can ask for ID"
+      ]
+    },
+    {
+      "id": "act-cq-shopping",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Shopping downstairs from the hotel, Chongqing",
+      "short": "Shopping downstairs",
+      "start": "2026-12-27T14:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-27T16:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- Downstairs from the DoubleTree",
+        "- The time is a suggestion"
+      ]
+    },
+    {
+      "id": "act-cq-hongya",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Hongya Cave and the river lights, Chongqing",
+      "short": "Hongya Cave and river lights",
+      "start": "2026-12-27T18:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-27T22:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- Hongya Cave 洪崖洞, lit-up stilt buildings by the Jialing River",
+        "- Best photo is from Qiansimen Bridge 千厮门大桥, looking back",
+        "- Jiefangbei 解放碑 is a short walk away for dinner",
+        "- Lights usually go off about 23:00. Go before dinner or straight after",
+        "- Sunday night will be crowded",
+        "- The time is a suggestion",
+        "# Show the driver",
+        "> 请送我去渝中区洪崖洞。 | Take me to Hongya Cave, Yuzhong"
+      ]
+    },
+    {
+      "id": "act-cd-taikooli",
+      "kind": "activity",
+      "status": "plan",
+      "title": "Optional · Taikoo Li and Chunxi Road, Chengdu",
+      "short": "Optional · Taikoo Li",
+      "optional": true,
+      "start": "2026-12-28T14:30",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-28T17:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- Taikoo Li 太古里, open-air lanes around Daci Temple 大慈寺",
+        "- Chunxi Road 春熙路 is next door, with the climbing panda on the IFS building",
+        "- About 1 km from the hotel (rough estimate). Drop bags first",
+        "- Be back before the 18:00 banquet",
+        "# Show the driver",
+        "> 请送我去锦江区太古里。 | Take me to Taikoo Li, Jinjiang"
+      ]
+    },
+    {
+      "id": "act-cd-banquet",
+      "kind": "activity",
+      "status": "open",
+      "title": "Hotel banquet, Chengdu",
+      "short": "Hotel banquet",
+      "organise": true,
+      "organiser": "James",
+      "people": 10,
+      "peopleApprox": true,
+      "priority": 2,
+      "start": "2026-12-28T18:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-28T21:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- Hotel not picked yet",
+        "- The time is a suggestion until it is booked"
+      ]
+    },
+    {
+      "id": "act-cd-clubbing",
+      "kind": "activity",
+      "status": "open",
+      "title": "MAYBE · Clubbing, Chengdu",
+      "short": "MAYBE · Clubbing",
+      "organise": true,
+      "priority": "low",
+      "optional": true,
+      "start": "2026-12-28T22:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-29T02:00",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- Optional. Some people might see the pandas the next day, which is an early start",
+        "- The time is a suggestion. No time is set yet",
+        "# More",
+        "- Carry your passport. Clubs and bars can ask for ID"
+      ]
+    },
+    {
+      "id": "act-idea-hk-goose",
+      "kind": "allday",
+      "title": "Hong Kong ideas",
+      "date": "2026-12-19",
+      "to": "2026-12-21",
+      "ideaSections": [
+        {
+          "title": "Breakfast and bakery stops",
+          "ideas": [
+            {
+              "name": "Luk Yu Tea House 陸羽茶室",
+              "location": "24–26 Stanley Street, Central",
+              "category": "Yum cha",
+              "description": "Settle in over tea and share a few baskets of dim sum. This is the likely match for the friend's “Yu” recommendation.",
+              "hotelDistanceKm": 1.6,
+              "driveMinutes": 5
+            },
+            {
+              "name": "Tai Cheong Bakery 泰昌餅家",
+              "location": "35 Lyndhurst Terrace, Central",
+              "category": "Egg tarts",
+              "description": "Pick up a classic custard tart to eat on the walk through Central.",
+              "hotelDistanceKm": 1.8,
+              "driveMinutes": 5
+            },
+            {
+              "name": "Bakehouse",
+              "location": "SoHo, Central",
+              "category": "Bakery",
+              "description": "Try the sourdough egg tart and compare its flaky shell with Tai Cheong’s version.",
+              "hotelDistanceKm": 1.8,
+              "driveMinutes": 5
+            }
+          ]
+        },
+        {
+          "title": "Noodles, roast meats and street snacks",
+          "ideas": [
+            {
+              "name": "Kam’s Roast Goose 甘牌燒鵝",
+              "location": "226 Hennessy Road, Wan Chai",
+              "category": "Cantonese roast meat",
+              "description": "Order siu ngou for the contrast between crisp skin and rich goose meat.",
+              "hotelDistanceKm": 0.6,
+              "driveMinutes": 5
+            },
+            {
+              "name": "Tsim Chai Kee 沾仔記",
+              "location": "98 Wellington Street, Central",
+              "category": "Wonton noodles",
+              "description": "A bowl of wontons and springy noodles makes an easy lunch on the Central walk.",
+              "hotelDistanceKm": 1.7,
+              "driveMinutes": 5
+            },
+            {
+              "name": "27 Kebab House",
+              "location": "27 Hollywood Road, Central",
+              "category": "Late-night food",
+              "description": "An easy kebab stop after drinks on Hollywood Road.",
+              "hotelDistanceKm": 1.8,
+              "driveMinutes": 5
+            },
+            {
+              "name": "Cheung Hing Kee 祥興記",
+              "location": "48 Lyndhurst Terrace, Central",
+              "category": "Pan-fried buns",
+              "description": "Bite carefully into a crisp-bottomed bun while the filling is still hot.",
+              "hotelDistanceKm": 1.8,
+              "driveMinutes": 5
+            },
+            {
+              "name": "Kau Kee 九記牛腩",
+              "location": "21 Gough Street, Central",
+              "category": "Beef brisket noodles",
+              "description": "Save this one for lunch and make the slow-cooked brisket the centrepiece of your bowl.",
+              "hotelDistanceKm": 2.0,
+              "driveMinutes": 5
+            },
+            {
+              "name": "Oi Man Sang 愛文生",
+              "location": "1 Shek Kip Mei Street, Sham Shui Po",
+              "category": "Wok cooking",
+              "description": "Share the beef and potatoes and a plate of razor clams to start a Sham Shui Po food crawl.",
+              "hotelDistanceKm": 5,
+              "driveMinutes": 10
+            },
+            {
+              "name": "Hop Yik Tai 合益泰小食",
+              "location": "121 Kweilin Street, Sham Shui Po",
+              "category": "Street snacks",
+              "description": "Try the silky rice noodle rolls with fish balls on the side.",
+              "hotelDistanceKm": 6,
+              "driveMinutes": 10
+            },
+            {
+              "name": "Man Kee Cart Noodles 文記車仔麵",
+              "location": "Sham Shui Po, Kowloon",
+              "category": "Cart noodles",
+              "description": "Build a bowl around your favourite toppings or split one to leave room for the next stop.",
+              "hotelDistanceKm": 6,
+              "driveMinutes": 10
+            }
+          ]
+        },
+        {
+          "title": "Outings",
+          "ideas": [
+            {
+              "name": "Victoria Peak",
+              "location": "Peak Tram lower terminus, Garden Road, Central",
+              "category": "Scenic viewpoint",
+              "description": "Ride up on a clear day for the view across Victoria Harbour.",
+              "hotelDistanceKm": 1.3,
+              "driveMinutes": 5
+            },
+            {
+              "name": "Messina",
+              "location": "37–43 Pottinger Street, Central",
+              "category": "Gelato",
+              "description": "A friend’s pick for Hong Kong-exclusive flavours if you pass a shop elsewhere in town.",
+              "hotelDistanceKm": 1.7,
+              "driveMinutes": 5
+            },
+            {
+              "name": "Chuen Kee 全記海鮮菜館",
+              "location": "Sai Kung waterfront",
+              "category": "Waterfront yum cha",
+              "description": "Make a morning of dim sum by the water. Check dim sum serving hours before heading out.",
+              "hotelDistanceKm": 15,
+              "driveMinutes": 30
+            }
+          ]
+        },
+        {
+          "title": "Cocktail bars",
+          "ideas": [
+            {
+              "name": "Penicillin",
+              "location": "23 Hollywood Road, Central",
+              "category": "Cocktail bar",
+              "description": "Finish the Central bar crawl here, just a few doors from the kebab stop.",
+              "hotelDistanceKm": 1.8,
+              "driveMinutes": 5
+            },
+            {
+              "name": "The Savory Project",
+              "location": "4 Staunton Street, Central",
+              "category": "Savoury cocktails",
+              "description": "Choose this stop if a salty or savoury drink sounds more interesting than a sweet one.",
+              "hotelDistanceKm": 1.9,
+              "driveMinutes": 5
+            },
+            {
+              "name": "Bar Leone",
+              "location": "15 Bridges Street, Sheung Wan",
+              "category": "Martini bar",
+              "description": "Pair a martini with the olives for a small first round.",
+              "hotelDistanceKm": 2.1,
+              "driveMinutes": 5
+            }
+          ]
+        }
+      ],
+      "distanceOrigin": "The Harbourview (Chinese YMCA of Hong Kong)"
     },
     {
       "id": "act-idea-sz-luohu",
-      "kind": "activity",
-      "status": "open",
-      "title": "IDEA · Luohu shopping and dinner",
-      "short": "IDEA · Luohu shopping and dinner",
-      "start": "2026-12-21T16:00",
-      "end": "2026-12-21T19:30",
-      "tz": "Asia/Shanghai",
-      "endTz": "Asia/Shanghai",
-      "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- 深圳万象城 (The MixC), Luohu, near Grand Theatre: high-end mall.",
-        "- 珮姐重庆火锅: Chongqing hotpot; choose a nearby branch.",
-        "- 洪大厨鸡煲: chicken claypot, alternative dinner; check branch.",
-        "- Addresses and opening hours should be checked before visiting."
-      ]
-    },
-    {
-      "id": "act-idea-sz-malls",
-      "kind": "activity",
-      "status": "open",
-      "title": "IDEA · Shenzhen shopping or theme park",
-      "short": "IDEA · Shenzhen shopping or theme park",
-      "start": "2026-12-22T10:00",
-      "end": "2026-12-22T16:00",
-      "tz": "Asia/Shanghai",
-      "endTz": "Asia/Shanghai",
-      "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- 深圳万象天地 (MixC World), Nanshan, near Hi-Tech Park: fashion and restaurants.",
-        "- 世界之窗 (Window of the World), Nanshan: theme park; alternative to mall hopping.",
-        "- 深业上城 (UpperHills), Futian: design-focused mall and restaurants.",
-        "- 深圳前海壹方城 (Uniwalk), Bao'an/Qianhai: large mall, farther west; optional instead of other malls.",
-        "- Pick one or two; not all four in one day.",
-        "- Addresses and opening hours should be checked before visiting."
-      ]
+      "kind": "allday",
+      "title": "Shenzhen ideas",
+      "date": "2026-12-21",
+      "to": "2026-12-23",
+      "ideaSections": [
+        {
+          "title": "Shopping and sightseeing",
+          "ideas": [
+            {
+              "name": "The MixC 深圳万象城",
+              "location": "Luohu, near Grand Theatre station",
+              "category": "Luxury shopping",
+              "description": "Browse designer shops here before dinner in Luohu.",
+              "hotelDistanceKm": 4,
+              "driveMinutes": 5
+            },
+            {
+              "name": "UpperHills 深业上城",
+              "location": "Futian",
+              "category": "Design and shopping",
+              "description": "Browse design shops and stay for a meal if something catches your eye.",
+              "hotelDistanceKm": 6,
+              "driveMinutes": 5
+            },
+            {
+              "name": "Window of the World 世界之窗",
+              "location": "Nanshan",
+              "category": "Theme park",
+              "description": "Spend the afternoon walking between miniature versions of famous landmarks.",
+              "hotelDistanceKm": 17,
+              "driveMinutes": 15
+            },
+            {
+              "name": "MixC World 深圳万象天地",
+              "location": "Nanshan, near Hi-Tech Park",
+              "category": "Fashion and dining",
+              "description": "Pair a fashion browse with a meal in the same complex.",
+              "hotelDistanceKm": 18,
+              "driveMinutes": 15
+            },
+            {
+              "name": "Uniwalk 深圳前海壹方城",
+              "location": "Bao’an, west Shenzhen",
+              "category": "Shopping centre",
+              "description": "Choose this sprawling mall if you’re already heading west and want plenty of shops in one stop.",
+              "hotelDistanceKm": 24,
+              "driveMinutes": 20
+            }
+          ]
+        },
+        {
+          "title": "Dinner",
+          "ideas": [
+            {
+              "name": "Peijie 珮姐重庆火锅",
+              "location": "Guomao, Luohu",
+              "category": "Chongqing hotpot",
+              "description": "Gather around a spicy broth and cook slices of meat at the table.",
+              "hotelDistanceKm": 4,
+              "driveMinutes": 5
+            },
+            {
+              "name": "Hong Da Chu 洪大厨鸡煲",
+              "location": "2332 Houhai Avenue, Nanshan",
+              "category": "Chicken claypot",
+              "description": "Order a bubbling pot of chicken to share after exploring Nanshan.",
+              "hotelDistanceKm": 20,
+              "driveMinutes": 20
+            }
+          ]
+        }
+      ],
+      "distanceOrigin": "Atour Hotel (Luohu Shuibei IBC)"
     },
     {
       "id": "act-idea-gz-dinner",
-      "kind": "activity",
-      "status": "open",
-      "title": "IDEA · Guangzhou arrival snacks",
-      "short": "IDEA · Guangzhou arrival snacks",
-      "start": "2026-12-23T16:00",
-      "end": "2026-12-23T17:00",
-      "tz": "Asia/Shanghai",
-      "endTz": "Asia/Shanghai",
-      "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- 阿嬷手作: handmade milk tea; choose nearby branch.",
-        "- CHAGEE 霸王茶姬: tea drinks.",
-        "- 入续: desserts; confirm branch.",
-        "- Keep existing seafood dinner free of conflicts.",
-        "- Addresses and opening hours should be checked before visiting."
-      ]
-    },
-    {
-      "id": "act-idea-gz-dimsum",
-      "kind": "activity",
-      "status": "open",
-      "title": "IDEA · Guangzhou dim sum and Cantonese lunch ideas",
-      "short": "IDEA · Guangzhou dim sum and Cantonese lunch ideas",
-      "start": "2026-12-24T10:00",
-      "end": "2026-12-24T12:00",
-      "tz": "Asia/Shanghai",
-      "endTz": "Asia/Shanghai",
-      "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- 陶陶居: dim sum, choose Tianhe branch.",
-        "- 昇运来云吞面: large wonton noodles; confirm branch.",
-        "- 惠食佳: Cantonese claypot dishes, alternative lunch.",
-        "- 大鸽饭: roast pigeon, alternative lunch.",
-        "- Existing evening banquet / Secret Santa takes priority.",
-        "- Addresses and opening hours should be checked before visiting."
-      ]
-    },
-    {
-      "id": "act-idea-gz-food",
-      "kind": "activity",
-      "status": "open",
-      "title": "IDEA · Guangzhou lunch options",
-      "short": "IDEA · Guangzhou lunch options",
-      "start": "2026-12-25T12:00",
-      "end": "2026-12-25T14:00",
-      "tz": "Asia/Shanghai",
-      "endTz": "Asia/Shanghai",
-      "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- 蟹叁寳: crab roe rice and noodles.",
-        "- 阿强家川菜: Sichuan food.",
-        "- 大鸽饭: pigeon if not tried already.",
-        "- Choose nearby branch.",
-        "- Addresses and opening hours should be checked before visiting."
-      ]
-    },
-    {
-      "id": "act-idea-gz-hotpot",
-      "kind": "activity",
-      "status": "open",
-      "title": "IDEA · Guangzhou hotpot dinner options",
-      "short": "IDEA · Guangzhou hotpot dinner options",
-      "start": "2026-12-25T18:00",
-      "end": "2026-12-25T20:00",
-      "tz": "Asia/Shanghai",
-      "endTz": "Asia/Shanghai",
-      "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- 椰客: Hainan coconut chicken hotpot.",
-        "- 赏鲜悦木牛肉火锅: premium beef hotpot.",
-        "- Choose one, check nearby branch.",
-        "- Addresses and opening hours should be checked before visiting."
-      ]
-    },
-    {
-      "id": "act-idea-gz-bars",
-      "kind": "activity",
-      "status": "open",
-      "title": "IDEA · Guangzhou cocktail bars",
-      "short": "IDEA · Guangzhou cocktail bars",
-      "start": "2026-12-25T20:30",
-      "end": "2026-12-25T22:00",
-      "tz": "Asia/Shanghai",
-      "endTz": "Asia/Shanghai",
-      "meta": [
-        "# Idea only · Not locked in",
-        "- Suggested day/time only; no reservations.",
-        "# Options",
-        "- Black Bamboo: friend recommends the bar at the back.",
-        "- Chinese Lounge: fortune-draw cocktails.",
-        "- Confirm exact locations and opening hours; early flight next morning.",
-        "- Addresses and opening hours should be checked before visiting."
-      ]
+      "kind": "allday",
+      "title": "Guangzhou ideas",
+      "date": "2026-12-23",
+      "to": "2026-12-26",
+      "ideaSections": [
+        {
+          "title": "Tea and sweets",
+          "ideas": [
+            {
+              "name": "阿嬷手作",
+              "location": "Taikoo Hui, Tianhe",
+              "category": "Handmade milk tea",
+              "description": "Take a shopping break with a creamy handmade milk tea.",
+              "hotelDistanceKm": 0.9,
+              "driveMinutes": 5
+            },
+            {
+              "name": "入续 Ruxu",
+              "location": "Taikoo Hui, Tianhe",
+              "category": "Cantonese desserts",
+              "description": "Split a bowl of sweet dessert soup after lunch.",
+              "hotelDistanceKm": 0.9,
+              "driveMinutes": 5
+            },
+            {
+              "name": "CHAGEE 霸王茶姬",
+              "location": "Link Plaza Tianhe, Liede",
+              "category": "Tea drinks",
+              "description": "Pick a fragrant tea latte to sip on the walk through Liede.",
+              "hotelDistanceKm": 3,
+              "driveMinutes": 5
+            }
+          ]
+        },
+        {
+          "title": "Dim sum, noodles and lunch",
+          "ideas": [
+            {
+              "name": "陶陶居 Tao Tao Ju",
+              "location": "Grandview Mall, 228 Tianhe Road, level 6, Tianhe",
+              "category": "Cantonese dim sum",
+              "description": "Order a few bamboo baskets for the table so everyone can try something different.",
+              "hotelDistanceKm": 1,
+              "driveMinutes": 5
+            },
+            {
+              "name": "昇运来云吞面",
+              "location": "181 Guangzhou Avenue Central, Yuexiu",
+              "category": "Wonton noodles",
+              "description": "Come for the oversized wontons in a bowl of Hong Kong-style noodles.",
+              "hotelDistanceKm": 3,
+              "driveMinutes": 5
+            },
+            {
+              "name": "阿强家川菜",
+              "location": "Beijing Road Teemall, Yuexiu",
+              "category": "Sichuan cooking",
+              "description": "Bring a group for sour pickled-vegetable fish and a few spicy dishes to share.",
+              "hotelDistanceKm": 6,
+              "driveMinutes": 10
+            },
+            {
+              "name": "大鸽饭",
+              "location": "Beijing Road area, Yuexiu",
+              "category": "Roast pigeon",
+              "description": "Split a roast pigeon for its crisp skin and order the pigeon rice alongside.",
+              "hotelDistanceKm": 6,
+              "driveMinutes": 10
+            },
+            {
+              "name": "蟹叁寳",
+              "location": "Beijing Road, Yuexiu",
+              "category": "Crab roe rice and noodles",
+              "description": "Choose rice or noodles to catch the rich crab roe sauce.",
+              "hotelDistanceKm": 6,
+              "driveMinutes": 10
+            },
+            {
+              "name": "惠食佳",
+              "location": "Binjiang branch, Haizhu",
+              "category": "Cantonese claypot",
+              "description": "Share a sizzling claypot and spoon the juices over rice.",
+              "hotelDistanceKm": 8,
+              "driveMinutes": 10
+            }
+          ]
+        },
+        {
+          "title": "Hotpot dinners",
+          "ideas": [
+            {
+              "name": "椰客",
+              "location": "Teemall, 208 Tianhe Road, level 7, Tianhe",
+              "category": "Hainan coconut chicken hotpot",
+              "description": "Start with a sip of the gently sweet coconut broth before dipping the chicken.",
+              "hotelDistanceKm": 1,
+              "driveMinutes": 5
+            },
+            {
+              "name": "赏鲜悦木牛肉火锅",
+              "location": "Guangyue Tiandi, Liede, Tianhe",
+              "category": "Beef hotpot",
+              "description": "Order several cuts and compare their textures straight from the broth.",
+              "hotelDistanceKm": 3,
+              "driveMinutes": 5
+            }
+          ]
+        },
+        {
+          "title": "Cocktail bars",
+          "ideas": [
+            {
+              "name": "Chinese Lounge by No Social",
+              "location": "Tiande Plaza, Tianhe",
+              "category": "Fortune-draw cocktails",
+              "description": "Let a fortune draw choose your drink in a room styled like a Chinese study.",
+              "hotelDistanceKm": 3,
+              "driveMinutes": 5
+            },
+            {
+              "name": "Black Bamboo 黑竹",
+              "location": "North gate of Guangyue Tiandi, Tianhe",
+              "category": "Cocktail bar",
+              "description": "Head for the bar at the back, the part your friend singled out.",
+              "hotelDistanceKm": 3,
+              "driveMinutes": 5
+            }
+          ]
+        }
+      ],
+      "distanceOrigin": "JI Hotel (Tianhe Sports Center)"
     }
   ]
 }

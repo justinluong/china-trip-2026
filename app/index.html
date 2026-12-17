@@ -90,6 +90,25 @@ main{padding-bottom:48px}
 .ev.point span{font-weight:400}
 .ev.transfer{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,var(--surface)) 0 6px,color-mix(in srgb,var(--c) 6%,var(--surface)) 6px 12px);border-left:3px solid var(--c)}
 .ev.open{background:transparent;border:1px dashed color-mix(in srgb,var(--c) 60%,var(--line));border-left:3px dashed var(--c);color:var(--muted)}
+/* Group dinners and nights out to organise: priority, who books, how many */
+.ev .org{display:block;white-space:normal;color:var(--ink);font-size:11.5px;font-weight:500;overflow-wrap:break-word}
+.ev.p1{background:var(--accent-soft);border:2px solid var(--accent);border-left-width:5px;color:var(--ink)}
+.ev.p2{border-style:solid;color:var(--ink)}
+.pri{display:inline-block;font-size:11px;font-weight:700;line-height:1.2;padding:1px 5px;border-radius:4px;border:1.5px solid var(--ink);color:var(--ink);white-space:nowrap}
+.pri.p1,.ev .pri.p1{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--surface)}
+.ev .pri.p2{color:var(--ink)}
+.pri.plow,.ev .pri.plow{border:1px dotted var(--muted);color:var(--muted);font-weight:500}
+.ev.plow,.ev.plow .org{color:var(--muted)}.ev.plow{border:1px dotted var(--muted);border-left:3px dotted var(--muted)}.ev.plow b{font-weight:500}
+.orglist .norm{font-size:12px;color:var(--muted)}
+.orglist{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 14px;overflow:clip}
+.orglist h3{font:600 16px/1.2 var(--display);margin:0;padding:12px 14px}
+.orglist a{display:grid;grid-template-columns:54px 92px minmax(0,1fr) 110px 150px;gap:2px 12px;align-items:baseline;padding:9px 14px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
+.orglist a:hover{background:var(--sunk)}
+.orglist a>b{font-weight:600}.orglist small{font-size:13px;font-weight:400;color:var(--muted)}
+/* Who books it: amber = nobody named yet, purple = James, teal = Justin */
+.bk,.ev .bk{--bk:#b45309;display:inline-block;font-size:11px;font-weight:700;line-height:1.3;padding:1px 6px;border-radius:4px;white-space:nowrap;background:color-mix(in srgb,var(--bk) 20%,var(--surface));color:color-mix(in srgb,var(--bk) 65%,var(--ink))}
+.bk.james,.ev .bk.james{--bk:#7c3aed}.bk.justin,.ev .bk.justin{--bk:#0f766e}.what .bk{margin-left:6px;font-size:12px;vertical-align:1px}
+@media (max-width:700px){.orglist a{grid-template-columns:52px auto minmax(0,1fr)}.orglist a>.d{grid-column:2/4}.orglist a>b{grid-column:2/4}.orglist a>.n{grid-column:2}.orglist a>.w{grid-column:3}}
 .ico{width:.95em;height:.95em;vertical-align:-.1em;margin-right:.3em}
 .own{font-style:normal;font-size:10px;font-weight:600;line-height:1;padding:2px 5px;border-radius:999px;background:var(--oc);color:#fff;margin-right:5px;vertical-align:1px;display:inline-block}
 .own .ini{display:none}
@@ -118,6 +137,10 @@ main{padding-bottom:48px}
 .tag.ok{background:color-mix(in srgb,#3f8f5f 18%,var(--surface));color:color-mix(in srgb,#3f8f5f 75%,var(--ink))}
 .tag.open{background:var(--accent-soft);color:var(--accent-ink)}
 .tag.plan{background:color-mix(in srgb,#4b5563 14%,var(--surface));color:color-mix(in srgb,#4b5563 80%,var(--ink))}
+.city-section{margin-top:20px}
+.city-section h4{margin:0;font-size:1em}
+.city-section article{margin:12px 0 16px}
+.city-section article p{margin:3px 0}
 ul.notes{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
 ul.notes li.nh{list-style:none;margin:20px 0 3px -18px;font-weight:600;color:var(--ink)}ul.notes li.nh:first-child{margin-top:4px}ul.notes li.ns{margin:1px 0}ul.notes li.tr{list-style:none;margin:6px 0 6px -18px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sunk)}ul.notes li.tr .zh{display:block;font-size:18px;line-height:1.35;color:var(--ink)}ul.notes li.tr .en{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
 dl.rows{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:6px 0 0;font-size:14px}
@@ -229,6 +252,7 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
   h1{font-size:28px}
   .row{grid-template-columns:36px repeat(var(--n),minmax(0,1fr))}
   .week .ev span,.week .ev i,.week .chip .long{display:none}
+  .week .ev .org{display:block;font-size:11px;line-height:1.25}.week .ev .org .pri{display:inline-block;font-size:10px;padding:0 4px}
   .week .own{display:none}
   .week .ev b{overflow-wrap:anywhere;hyphens:auto}
   .week .ev.point{height:auto!important;min-height:20px;z-index:1}.week .ev:not(.point) b{display:block}
@@ -355,6 +379,23 @@ function timeText(e,z){if(e.s===e.e){const own=e.tz!==z&&offsetMin(e.tz,e.s)!==o
   let t=hhmm(e.s,z)+"–"+hhmm(e.e,z);const a=offsetMin(e.tz,e.s)!==offsetMin(z,e.s),b=offsetMin(e.endTz||e.tz,e.e)!==offsetMin(z,e.e);
   if(a||b)t+=" ("+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+" to "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.endTz||e.tz]+")";return t}
 
+/* ---------- dinners and nights out to organise ---------- */
+/* Priority, highest first: 1 and 2 are both high, then normal (no priority given), then low. */
+const PRI={1:{rank:0,tag:"High 1",full:"High 1 (highest)",cls:"p1"},2:{rank:1,tag:"High 2",full:"High 2 (after High 1)",cls:"p2"},low:{rank:3,tag:"Low",full:"Low",cls:"plow"}},NORMAL={rank:2,tag:"",full:"Normal",cls:""};
+function pri(e){return PRI[e.priority]||NORMAL}
+function priTag(e){const p=pri(e);return p.tag?'<span class="pri '+p.cls+'" title="Priority: '+esc(p.full)+'">'+esc(p.tag)+"</span>":""}
+function bkTag(e){if(!e.organise||e.status!=="open")return "";const w=e.organiser||"",c={James:" james",Justin:" justin"}[w]||"";return '<span class="bk'+c+'">'+esc(w?w+" to book":"To be booked")+"</span>"}
+function orgLine(e){if(!e.organise)return "";const t=e.status!=="open"&&e.organiser?[e.organiser+" booked"]:[];
+  if(e.people)t.unshift((e.peopleApprox?"~":"")+e.people+" ppl");
+  return '<span class="org">'+(e.priority?priTag(e)+" ":"")+bkTag(e)+(t.length?" "+esc(t.join(" · ").replace(" ppl","\u00a0ppl")):"")+"</span>"}
+function peopleText(e){return e.people?(e.peopleApprox?"About ":"")+e.people+" people":"Not set"}
+function orgRows(e){if(!e.organise)return "";const r=[["Who books",e.organiser||"Not set"],["People",peopleText(e)],["Priority",pri(e).full]];
+  if(e.optional)r.push(["Optional","Yes, skip it if you like"]);return rowsHtml(r)}
+function organiseHtml(){const list=EV.filter((e)=>e.organise&&e.status==="open").sort((a,b)=>pri(a).rank-pri(b).rank||a.s-b.s);
+  if(!list.length)return "";
+  return '<section class="orglist"><h3>To organise</h3>'+list.map((e)=>{const d=e.start.slice(0,10),s=segFor(d);
+    return '<a href="#day-'+d+'" data-org="'+esc(e.id)+'"><span>'+(priTag(e)||'<span class="norm">Normal</span>')+'</span><span class="d">'+esc(dfmt(d,{weekday:"short",day:"numeric",month:"short"}))+"</span><b>"+esc(e.short.replace(/^MAYBE · /,""))+" <small>"+esc((s?s.city:"")+(e.optional?" · optional":""))+'</small></b><span class="n">'+esc(e.people?peopleText(e):"People not set")+'</span><span class="w">'+bkTag(e)+"</span></a>"}).join("")+"</section>"}
+
 /* ---------- state and routing ---------- */
 const state={view:"trip",date:T.start,zone:"Asia/Shanghai",sel:null,shown:P?["justin"]:["sheet"]};
 try{const z=localStorage.getItem(ZKEY);if(z&&T.zones.some((x)=>x.id===z))state.zone=z}catch(e){}
@@ -386,8 +427,8 @@ function column(iso,H,narrow){const w=windowOf(iso),pxMin=H/60,items=[];
   let html=layout(items).map((it)=>{const e=it.e,wd=100/it.lanes;
     const label=(e.kind==="flight"?"✈ ":e.kind==="idea"?"Idea · ":"")+e.short,ps=psub(e);
     const tip=e.s===e.e?hhmm(e.s,w.z):hhmm(e.s,w.z)+"–"+hhmm(e.e,w.z);
-    const hi=(e.seg||e.house)?HOUSE:"",ot=ownTag(e),point=e.s===e.e||it.h<34,inner=point?'<b>'+hi+esc(label)+' <span>'+esc(tip)+'</span></b>'+ot:'<b>'+hi+esc(label)+'</b>'+(ps?'<i>'+esc(ps)+'</i>':'')+ot+zoneLines(e,tip,w.z);
-    return '<a class="ev '+esc(e.kind)+(e.status==="open"?" open":"")+(e.cal!=="justin"?" other":"")+(point?" point":"")+(state.sel===e.id?" sel":"")+'" href="#day-'+iso+'" data-ev="'+esc(e.id)+'" data-d="'+iso+'" style="--c:'+evColor(e)+';top:'+it.top+'px;height:'+it.h+'px;left:calc('+(it.lane*wd)+'% + 2px);width:calc('+wd+'% - 4px)" title="'+esc(e.title+", "+tip)+'">'+inner+'</a>'}).join("");
+    const hi=(e.seg||e.house)?HOUSE:"",ot=ownTag(e),point=e.s===e.e||it.h<34,inner=point?'<b>'+hi+esc(label)+' <span>'+esc(tip)+'</span></b>'+ot:'<b>'+hi+esc(label)+'</b>'+orgLine(e)+(ps?'<i>'+esc(ps)+'</i>':'')+ot+zoneLines(e,tip,w.z);
+    return '<a class="ev '+esc(e.kind)+(e.status==="open"||e.optional?" open":"")+(e.organise&&pri(e).cls?" "+pri(e).cls:"")+(e.cal!=="justin"?" other":"")+(point?" point":"")+(state.sel===e.id?" sel":"")+'" href="#day-'+iso+'" data-ev="'+esc(e.id)+'" data-d="'+iso+'" style="--c:'+evColor(e)+';top:'+it.top+'px;height:'+it.h+'px;left:calc('+(it.lane*wd)+'% + 2px);width:calc('+wd+'% - 4px)" title="'+esc(e.title+", "+tip)+'">'+inner+'</a>'}).join("");
   const now=Date.now();if(now>=w.ws&&now<w.we)html+='<div class="nowline" style="top:'+((now-w.ws)/6e4*pxMin)+'px"></div>';
   return '<div class="col'+(inTrip(iso)?"":" out")+'">'+html+"</div>"}
 function grid(dates,cls){const H=hourH(),narrow=dates.length>1&&innerWidth<600,today=deviceToday();
@@ -399,7 +440,7 @@ function grid(dates,cls){const H=hourH(),narrow=dates.length>1&&innerWidth<600,t
   let hours="";for(let h=1;h<24;h++)hours+='<span style="top:'+h*H+'px">'+String(h).padStart(2,"0")+":00</span>";
   return '<div class="cal '+cls+'" style="--n:'+dates.length+';--h:'+H+'px"><div class="stick"><div class="row head"><div></div>'+head+'</div>'+'<div class="row allday"><div class="lbl">All day</div>'+allday+'</div></div>'+'<div class="body" id="gridbody"><div class="row"><div class="hours">'+hours+"</div>"+dates.map((d)=>column(d,H,narrow)).join("")+"</div></div></div>"}
 function scrollGrid(dates){const b=$("gridbody");if(!b)return;const H=hourH();let first=7;
-  dates.forEach((d)=>{const w=windowOf(d);timedOn(d).forEach((e)=>{const m=(Math.max(e.s,w.ws)-w.ws)/36e5;first=Math.min(first,Math.max(0,Math.floor(m)-1))})});
+  dates.forEach((d)=>{const w=windowOf(d);timedOn(d).forEach((e)=>{if(e.s<w.ws)return;const m=(Math.max(e.s,w.ws)-w.ws)/36e5;first=Math.min(first,Math.max(0,Math.floor(m)-1))})});
   const now=Date.now(),w0=windowOf(dates[0]);if(dates.length===1&&now>=w0.ws&&now<w0.we)first=Math.max(0,(now-w0.ws)/36e5-2);
   b.scrollTop=Math.max(0,first*H-8)}
 
@@ -413,12 +454,19 @@ function stayCard(s,iso){if(!s)return "";const night=Math.round((Date.parse(iso)
   else h+='<h3>'+esc(s.city)+'<span class="tag open">Not booked</span></h3>';
   return h+"</div>"}
 function srcLine(e){return '<div class="meta srcl">'+ownTag(e)+esc(CAL[e.cal].name+(e.who?" · for "+e.who:""))+"</div>"}
-function itemHtml(e,z){if(e.kind==="allday")return '<div class="item"><div class="t">All day</div><div><div class="what">'+esc(e.title)+"</div>"+srcLine(e)+'<div class="meta">'+esc(addDays(e.date,1)===e.to?dfmt(e.date,{weekday:"short",day:"numeric",month:"short"}):dfmt(e.date,{day:"numeric",month:"short"})+" to "+dfmt(addDays(e.to,-1),{day:"numeric",month:"short"}))+"</div>"+metaHtml(e)+"</div></div>";
+function cityIdeasHtml(event){
+  const sections=event.ideaSections.map((section)=>{
+    const items=section.ideas.map((idea)=>'<article><strong>'+esc(idea.name)+'</strong><p class="meta">'+esc(idea.location)+' · ≈ '+esc(idea.hotelDistanceKm)+' km from hotel · DiDi ≈ '+esc(idea.driveMinutes)+' min</p><p class="meta">'+esc(idea.category)+'</p><p>'+esc(idea.description)+'</p></article>').join("");
+    return '<section class="city-section"><h4>'+esc(section.title)+'</h4>'+items+'</section>';
+  }).join("");
+  return '<p class="meta">From '+esc(event.distanceOrigin)+'. Each section lists the closest places first by straight-line distance. DiDi times estimate the drive, excluding pickup and traffic delays.</p>'+sections;
+}
+function itemHtml(e,z){if(e.kind==="allday")return '<div class="item"><div class="t">All day</div><div><div class="what">'+esc(e.title)+"</div>"+srcLine(e)+'<div class="meta">'+esc(addDays(e.date,1)===e.to?dfmt(e.date,{weekday:"short",day:"numeric",month:"short"}):dfmt(e.date,{day:"numeric",month:"short"})+" to "+dfmt(addDays(e.to,-1),{day:"numeric",month:"short"}))+"</div>"+metaHtml(e)+(e.ideaSections?cityIdeasHtml(e):"")+"</div></div>";
   if(e.kind==="idea")return '<div class="item idea" id="item-'+esc(e.id)+'"><div class="t">'+hhmm(e.s,z)+"<small>to "+hhmm(e.e,z)+'<br>placeholder</small></div><div><div class="what">'+esc(e.title)+'<span class="tag idea">Idea · not locked in</span></div>'+srcLine(e)+'<div class="meta">No time set in the sheet. The time shown is a suggestion.</div>'+metaHtml(e)+"</div></div>";
     const t=hhmm(e.s,z),sub=e.s===e.e?(e.label||""):"to "+hhmm(e.e,z);
     const tt=timeText(e,z),own=tt.indexOf("(")>=0?tt.slice(tt.indexOf("(")):"";
-    return '<div class="item" id="item-'+esc(e.id)+'"><div class="t">'+t+"<small>"+esc(sub)+'</small></div><div><div class="what">'+esc(e.title)+(e.status==="open"?'<span class="tag open">Not booked</span>':e.status==="plan"?'<span class="tag plan">Plan</span>':e.cal!=="justin"?"":'<span class="tag ok">Booked</span>')+'</div>'+srcLine(e)+(psub(e)?'<div class="psub">'+esc(psub(e))+"</div>":"")+
-      (e.s!==e.e?'<div class="meta">Departs '+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+" time · Arrives "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.endTz||e.tz]+" time</div>":(own?'<div class="meta">'+esc(own.slice(1,-1))+" time</div>":""))+metaHtml(e)+privHtml(e.priv)+"</div></div>"}
+    return '<div class="item" id="item-'+esc(e.id)+'"><div class="t">'+t+"<small>"+esc(sub)+'</small></div><div><div class="what">'+esc(e.title)+(e.status==="open"?(bkTag(e)||'<span class="tag open">Not booked</span>'):e.status==="plan"?'<span class="tag plan">'+(e.optional?"Optional":"Plan")+'</span>':e.cal!=="justin"?"":'<span class="tag ok">Booked</span>')+'</div>'+srcLine(e)+(psub(e)?'<div class="psub">'+esc(psub(e))+"</div>":"")+
+      (e.organise?'<div class="meta">'+hhmm(e.s,e.tz)+" to "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.tz]+" time</div>"+orgRows(e):e.s!==e.e?'<div class="meta">Departs '+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+" time · Arrives "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.endTz||e.tz]+" time</div>":(own?'<div class="meta">'+esc(own.slice(1,-1))+" time</div>":""))+metaHtml(e)+privHtml(e.priv)+"</div></div>"}
 function dayItems(iso){const z=zoneFor(iso);let h="";
   alldayOn(iso).forEach((e)=>{h+=itemHtml(e,z)});
   timedOn(iso).forEach((e)=>{h+=itemHtml(e,z)});
@@ -436,14 +484,14 @@ function renderTrip(){$("label").textContent="12 Dec to 7 Jan";
   const nights=(s)=>Math.round((Date.parse(s.to)-Date.parse(s.from))/864e5);
   let h='<div class="ribbon">'+SEG.map((s)=>'<a href="#day-'+s.from+'" class="'+(s.status==="open"?"open":"")+'" style="--w:'+nights(s)+';--c:'+COLORS[s.id]+'" title="'+esc(s.city+", "+nights(s)+" nights")+'"><b>'+esc(s.city)+'</b><i>'+esc(s.abbr)+"</i><span>"+dfmt(s.from,{day:"numeric",month:"short"})+" · "+nights(s)+"n</span></a>").join("")+"</div>";
   const flights=EV.filter((e)=>e.kind==="flight"&&e.cal==="justin").length,booked=SEG.filter((s)=>s.status==="booked").length;
-  h+='<div class="summary"><span><b>'+SEG.reduce((a,x)=>a+nights(x),0)+'</b> nights</span><span><b>'+SEG.length+"</b> cities</span><span><b>"+booked+"</b> of "+SEG.length+" stays booked</span><span><b>"+flights+"</b> flights booked</span></div>";
+  h+='<div class="summary"><span><b>'+SEG.reduce((a,x)=>a+nights(x),0)+'</b> nights</span><span><b>'+SEG.length+"</b> cities</span><span><b>"+booked+"</b> of "+SEG.length+" stays booked</span><span><b>"+flights+"</b> flights booked</span></div>"+organiseHtml();
   const first=mondayOf(T.start),last=addDays(mondayOf(T.end),6),today=deviceToday();
   h+='<div class="month"><div class="mhead">'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((x)=>"<div>"+x+"</div>").join("")+"</div>";
   for(let wk=first;wk<=last;wk=addDays(wk,7)){h+='<div class="mweek">';
     for(let i=0;i<7;i++){const d=addDays(wk,i);if(!inTrip(d)){h+='<div class="cell out"><div class="dn"><span>'+dfmt(d,{day:"numeric"})+"</span></div></div>";continue}
       const s=segFor(d),z=zoneFor(d),fl=timedOn(d).filter((e)=>e.kind==="flight"),first1=d.slice(8)==="01"||d===T.start;
-      h+='<a class="cell'+(d===today?" today":"")+'" href="#day-'+d+'" style="--c:'+COLORS[s.id]+'"><div class="dn"><span>'+dfmt(d,first1?{day:"numeric",month:"short"}:{day:"numeric"})+"</span></div>"+
-        '<div class="city">'+esc(s.abbr)+'<span class="long"> '+esc(s.city.replace(s.abbr,""))+"</span></div>"+
+      h+='<a class="cell'+(d===today?" today":"")+'" href="#day-'+d+'" style="--c:'+(s?COLORS[s.id]:"var(--line)")+'"><div class="dn"><span>'+dfmt(d,first1?{day:"numeric",month:"short"}:{day:"numeric"})+"</span></div>"+
+        (s?'<div class="city">'+esc(s.abbr)+'<span class="long"> '+esc(s.city.replace(s.abbr,""))+"</span></div>":"")+
         fl.map((e)=>'<div class="ln">✈ '+hhmm(e.s,z)+" "+esc(e.short)+"</div>").join("")+
         '<div class="glyphs">'+(fl.length?"✈":"")+"</div></a>"}
     h+="</div>"}
@@ -598,9 +646,11 @@ function openStay(id,d){const s=SEG.find((x)=>x.id===id);if(!s)return;
   $("panel").innerHTML='<div class="phead"><span>'+esc(dfmt(s.from,{day:"numeric",month:"short"})+" to "+dfmt(s.to,{day:"numeric",month:"short"}))+'</span><button class="btn icon" type="button" id="pclose" aria-label="Close">×</button></div>'+
     stayCard(s,d)+'<a class="open-day" href="#day-'+d+'">Open '+esc(dfmt(d,{day:"numeric",month:"short"}))+' in day view →</a>';
   $("panel").hidden=$("scrim").hidden=false}
-$("view").addEventListener("click",(ev)=>{const st=ev.target.closest("[data-stay]");if(st&&state.view==="week"){ev.preventDefault();openStay(st.getAttribute("data-stay"),st.getAttribute("data-d"));return}
+$("view").addEventListener("click",(ev)=>{const og=ev.target.closest("[data-org]");if(og){/* these are Justin's events: make sure that calendar is on before the day opens */
+    const c=EV.find((e)=>e.id===og.getAttribute("data-org")).cal;if(!state.shown.includes(c)){setShown(state.shown.concat(c));calButtons()}return}
+  const st=ev.target.closest("[data-stay]");if(st&&state.view==="week"){ev.preventDefault();openStay(st.getAttribute("data-stay"),st.getAttribute("data-d"));return}
   const a=ev.target.closest("[data-ev]");if(!a)return;ev.preventDefault();state.sel=a.getAttribute("data-ev");
-  if(state.view==="day"){render();const it=$("item-"+state.sel);if(it)it.scrollIntoView({behavior:"smooth",block:"center"})}
+  if(state.view==="day"&&!EV.find((e)=>e.id===state.sel)?.ideaSections){render();const it=$("item-"+state.sel);if(it)it.scrollIntoView({behavior:"smooth",block:"center"})}
   else openPanel(state.sel,a.getAttribute("data-d"))});
 $("panel").addEventListener("click",(ev)=>{if(ev.target.closest("#pclose,.open-day"))closePanel()});
 $("scrim").addEventListener("click",closePanel);

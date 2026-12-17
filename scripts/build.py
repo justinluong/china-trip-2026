@@ -139,9 +139,37 @@ def validate(trip: dict) -> None:
             isinstance(event["meta"], list) and all(isinstance(m, str) for m in event["meta"])
         ):
             fail(f"event {event['id']} field 'meta' must be a list of text")
+        validate_organising(event)
         for key in ("tz", "endTz"):
             if key in event and not known_zone(event[key]):
                 fail(f"event {event['id']} uses unknown time zone {event[key]!r}")
+
+
+def validate_organising(event: dict) -> None:
+    """Group dinners and nights out: "organise" puts one in the Trip view's To organise list.
+
+    organiser, people, peopleApprox, priority and optional are each left out when not known.
+    Priority runs 1 (highest), 2 (also high), left out (normal), "low".
+    """
+    details = {"organiser", "people", "peopleApprox", "priority"} & event.keys()
+    if details and event.get("organise") is not True:
+        fail(f"event {event['id']} has {sorted(details)} but not 'organise': true")
+    for key in ("organise", "peopleApprox", "optional"):
+        if key in event and not isinstance(event[key], bool):
+            fail(f"event {event['id']} field {key!r} must be true or false")
+    organiser = event.get("organiser", "someone")
+    if not isinstance(organiser, str) or not organiser.strip():
+        fail(f"event {event['id']} field 'organiser' must be text")
+    people = event.get("people", 1)
+    if type(people) is not int or people < 1:
+        fail(f"event {event['id']} field 'people' must be a whole number above 0")
+    if "peopleApprox" in event and "people" not in event:
+        fail(f"event {event['id']} has peopleApprox but no people")
+    priority = event.get("priority", 1)
+    if isinstance(priority, bool) or priority not in (1, 2, "low"):
+        fail(f"event {event['id']} field 'priority' must be 1, 2 or \"low\"")
+    if event.get("organise") and "start" not in event:
+        fail(f"event {event['id']} has organise but no start time")
 
 
 def secrets(private: dict) -> set[str]:
