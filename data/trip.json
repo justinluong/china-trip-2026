@@ -422,6 +422,66 @@
       "seg": "bj"
     },
     {
+      "id": "act-xm-hk-train",
+      "kind": "activity",
+      "status": "booked",
+      "title": "Train G921 Xiamen → Hong Kong",
+      "short": "G921 Xiamen → Hong Kong",
+      "start": "2026-12-19T10:15",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-19T14:20",
+      "endTz": "Asia/Hong_Kong",
+      "meta": [
+        "# Key info",
+        "- G921, Xiamen → Hong Kong West Kowloon, second class, 3 people",
+        "- Be at the station by 09:15",
+        "- Leaves from Xiamen Station 厦门站, not Xiamen North 厦门北站",
+        "- Passport is the ticket",
+        "# More",
+        "- Border and immigration checks are part of this trip. Keep your passport handy"
+      ],
+      "priv": "trains.xm-hk"
+    },
+    {
+      "id": "act-sz-gz-train",
+      "kind": "activity",
+      "status": "booked",
+      "title": "Train C8014 Shenzhen → Guangzhou",
+      "short": "C8014 Shenzhen → Guangzhou",
+      "start": "2026-12-23T13:00",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-23T13:57",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- C8014, Shenzhen → Guangzhou East, second class, 9 people",
+        "- Be at the station by 12:00",
+        "- Leaves from Shenzhen Station 深圳站 in Luohu, not Shenzhen North 深圳北站",
+        "- Arrives at Guangzhou East 广州东站",
+        "- Passport is the ticket"
+      ],
+      "priv": "trains.sz-gz"
+    },
+    {
+      "id": "act-cq-cd-train",
+      "kind": "activity",
+      "status": "booked",
+      "title": "Train G8534 Chongqing → Chengdu",
+      "short": "G8534 Chongqing → Chengdu",
+      "start": "2026-12-28T09:33",
+      "tz": "Asia/Shanghai",
+      "end": "2026-12-28T10:58",
+      "endTz": "Asia/Shanghai",
+      "meta": [
+        "# Key info",
+        "- G8534, Chongqing North → Chengdu East, second class, 9 people",
+        "- Be at the station by 08:33",
+        "- Leaves from Chongqing North 重庆北站, arrives at Chengdu East 成都东站",
+        "- Passport is the ticket"
+      ],
+      "priv": "trains.cq-cd"
+    },
+    {
       "id": "act-sh-bj-train",
       "kind": "activity",
       "status": "booked",
