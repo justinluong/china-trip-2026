@@ -22,7 +22,7 @@
    LAYOUT title and controls on top; the grid fills the rest. Day view puts details beside the grid on a laptop, below it on a phone */
 /* Signal palette: white, cool hairlines, black selected states, red as the one loud colour.
    Calendars: Justin red, shared sheet blue, a friend's own calendar green. */
-:root{--bg:#ffffff;--surface:#ffffff;--sunk:#f4f5f7;--line:#e4e7eb;--ink:#0b0b0c;--muted:#5f6368;--accent:#e0291b;--accent-ink:#b81f13;--accent-soft:#fde7e5;--now:#e0291b;
+:root{--area:#c026d3;--bg:#ffffff;--surface:#ffffff;--sunk:#f4f5f7;--line:#e4e7eb;--ink:#0b0b0c;--muted:#5f6368;--accent:#e0291b;--accent-ink:#b81f13;--accent-soft:#fde7e5;--now:#e0291b;
   --display:"Avenir Next","Futura","Helvetica Neue",-apple-system,"Segoe UI",sans-serif;--seal:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
   --serif:ui-serif,"New York",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0e0f11;--surface:#16181b;--sunk:#1d2024;--line:#2b2f35;--ink:#f5f6f7;--muted:#9aa0a6;--accent:#ff4b3e;--accent-ink:#ff7a70;--accent-soft:#3a1714;--now:#ff4b3e;color-scheme:dark}}
@@ -88,6 +88,14 @@ main{padding-bottom:48px}
 .ev.point{padding-block:3px}
 .ev .zl{display:block}.ev .zl em{display:block;font-style:normal;font-weight:600;color:var(--ink);margin-top:2px}
 .ev.point span{font-weight:400}
+/* How far from the hotel, on the block itself. Wraps instead of clipping in narrow week columns. */
+.ev .fh{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:2px 0;padding:1px 5px;border-radius:4px;font-style:normal;font-size:11px;font-weight:700;line-height:1.3;white-space:normal;overflow-wrap:break-word;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+.ev .fh .ico{margin-right:.3em}
+/* An event inside an area block sits on top of it: solid, with a thin edge so it lifts off the area's colour. */
+.ev .cut{display:none!important}.ev b.clamp{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:var(--ln,1);overflow:hidden}
+.ev.half{left:calc(50% + 1px)!important;width:calc(50% - 3px)!important}.ev.halfpad{padding-right:calc(50% + 3px)}
+.ev .bk{white-space:normal}.ev .org .n{color:inherit}
+.ev.in{box-shadow:0 0 0 1.5px var(--surface)}.ev.in.open{background:var(--surface)}.ev.in.sel{box-shadow:0 0 0 2px var(--accent)}
 .ev.transfer{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,var(--surface)) 0 6px,color-mix(in srgb,var(--c) 6%,var(--surface)) 6px 12px);border-left:3px solid var(--c)}
 .ev.open{background:transparent;border:1px dashed color-mix(in srgb,var(--c) 60%,var(--line));border-left:3px dashed var(--c);color:var(--muted)}
 /* Group dinners and nights out to organise: priority, who books, how many */
@@ -137,6 +145,10 @@ main{padding-bottom:48px}
 .tag.ok{background:color-mix(in srgb,#3f8f5f 18%,var(--surface));color:color-mix(in srgb,#3f8f5f 75%,var(--ink))}
 .tag.open{background:var(--accent-soft);color:var(--accent-ink)}
 .tag.plan{background:color-mix(in srgb,#4b5563 14%,var(--surface));color:color-mix(in srgb,#4b5563 80%,var(--ink))}
+/* Area blocks: time to wander one district. One colour in every city, so it reads as a kind of block, not a place. */
+.tag.area{background:color-mix(in srgb,var(--area) 18%,var(--surface));color:color-mix(in srgb,var(--area) 70%,var(--ink))}
+.tag.hotel{background:var(--ink);color:var(--surface)}.tag.hotel .ico{margin-right:.35em}
+.blurb{margin:4px 0 2px;font-size:15px;line-height:1.45;color:var(--ink)}
 .city-section{margin-top:20px}
 .city-section h4{margin:0;font-size:1em}
 .city-section article{margin:12px 0 16px}
@@ -252,12 +264,13 @@ dl.rows dd{margin:0;overflow-wrap:anywhere}
   h1{font-size:28px}
   .row{grid-template-columns:36px repeat(var(--n),minmax(0,1fr))}
   .week .ev span,.week .ev i,.week .chip .long{display:none}
-  .week .ev .org{display:block;font-size:11px;line-height:1.25}.week .ev .org .pri{display:inline-block;font-size:10px;padding:0 4px}
+  .week .ev .org{display:block;font-size:11px;line-height:1.25}.week .ev .org .pri{display:inline-block;font-size:10px;padding:0 4px}.week .ev .org .n{display:inline}
   .week .own{display:none}
   .week .ev b{overflow-wrap:anywhere;hyphens:auto}
-  .week .ev.point{height:auto!important;min-height:20px;z-index:1}.week .ev:not(.point) b{display:block}
+  .week .ev:not(.point) b{display:block}
   .week .chip{font-size:12px;padding:2px 4px}.week .chip .ct{overflow-wrap:anywhere}
   .week .ev{padding:2px 4px;font-size:12px;line-height:1.25}
+  .week .ev .fh{font-size:10px;padding:0;margin:1px 0;background:none;line-height:1.2}.week .ev .fh .ico{margin-right:.15em}
   .head .dn{font-size:15px;width:26px;height:26px}
   .cell{min-height:64px;padding:4px}
   .cell .ln,.cell .city .long{display:none}
@@ -332,6 +345,8 @@ try{localStorage.removeItem("china-trip-2026-hidden-calendars");localStorage.rem
 let CALS=T.calendars.slice();const CAL={};CALS.forEach((c)=>{CAL[c.id]=c});
 const PROMPT=__PROMPT__;
 const COLORS={xm:"#b0864f",hk:"#c2553a",sz:"#5c8c58",gz:"#b98a24",cq:"#a24d6b",cd:"#3f8a7d",sh:"#4a6fa5",bj:"#8a5a3c",tk:"#7559a6"};
+/* Area blocks ("area": true) use this one colour in the calendar, whatever the city. Keep it in step with --area in the CSS. */
+const AREA="#c026d3";
 const HOUSE='<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 1 7.6h2V14.5h3.8v-4.2h2.4v4.2H13V7.6h2z" fill="currentColor"/></svg>';
 const DOC='<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1h6l3.5 3.5V15h-9.5zM9 1.5V5h3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 const SHORT={"Asia/Taipei":"Taiwan","Australia/Sydney":"Sydney","Asia/Shanghai":"China","Asia/Hong_Kong":"Hong Kong","Asia/Tokyo":"Tokyo"};
@@ -374,7 +389,7 @@ function psub(e){const p=priv(e.priv);return p&&p.sub?p.sub.join(" · "):""}
 function trHtml(t){const i=t.lastIndexOf(" | "),zh=i<0?t:t.slice(0,i),en=i<0?"":t.slice(i+3);return '<li class="tr"><span class="zh">'+esc(zh)+"</span>"+(en?'<span class="en">'+esc(en)+"</span>":"")+"</li>"}
 /* Notes: "# Heading" starts a group, "- item" is a point inside it, anything else is a plain point. */
 function metaHtml(e){return e.meta?'<ul class="notes">'+e.meta.map((n)=>n.startsWith("# ")?'<li class="nh">'+esc(n.slice(2))+"</li>":n.startsWith("- ")?'<li class="ns">'+esc(n.slice(2))+"</li>":n.startsWith("> ")?trHtml(n.slice(2)):"<li>"+esc(n)+"</li>").join("")+"</ul>":""}
-function evColor(e){return e.kind==="transfer"?"#4b5563":e.cal!=="justin"?CAL[e.cal].color:e.seg?COLORS[e.seg]:"var(--accent)"}
+function evColor(e){return e.kind==="transfer"?"#4b5563":e.area?AREA:e.cal!=="justin"?CAL[e.cal].color:e.seg?COLORS[e.seg]:"var(--accent)"}
 function timeText(e,z){if(e.s===e.e){const own=e.tz!==z&&offsetMin(e.tz,e.s)!==offsetMin(z,e.s);return hhmm(e.s,z)+(own?" ("+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+")":"")}
   let t=hhmm(e.s,z)+"–"+hhmm(e.e,z);const a=offsetMin(e.tz,e.s)!==offsetMin(z,e.s),b=offsetMin(e.endTz||e.tz,e.e)!==offsetMin(z,e.e);
   if(a||b)t+=" ("+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+" to "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.endTz||e.tz]+")";return t}
@@ -387,7 +402,7 @@ function priTag(e){const p=pri(e);return p.tag?'<span class="pri '+p.cls+'" titl
 function bkTag(e){if(!e.organise||e.status!=="open")return "";const w=e.organiser||"",c={James:" james",Justin:" justin"}[w]||"";return '<span class="bk'+c+'">'+esc(w?w+" to book":"To be booked")+"</span>"}
 function orgLine(e){if(!e.organise)return "";const t=e.status!=="open"&&e.organiser?[e.organiser+" booked"]:[];
   if(e.people)t.unshift((e.peopleApprox?"~":"")+e.people+" ppl");
-  return '<span class="org">'+(e.priority?priTag(e)+" ":"")+bkTag(e)+(t.length?" "+esc(t.join(" · ").replace(" ppl","\u00a0ppl")):"")+"</span>"}
+  return '<span class="org">'+(e.priority?priTag(e)+" ":"")+bkTag(e)+(t.length?' <span class="n">'+esc(t.join(" · ").replace(" ppl","\u00a0ppl"))+"</span>":"")+"</span>"}
 function peopleText(e){return e.people?(e.peopleApprox?"About ":"")+e.people+" people":"Not set"}
 function orgRows(e){if(!e.organise)return "";const r=[["Who books",e.organiser||"Not set"],["People",peopleText(e)],["Priority",pri(e).full]];
   if(e.optional)r.push(["Optional","Yes, skip it if you like"]);return rowsHtml(r)}
@@ -411,10 +426,54 @@ function go(view,date){location.hash=view==="trip"?"trip":view+"-"+date}
 
 /* ---------- time grid shared by day and week ---------- */
 function hourH(){return innerWidth<600?36:44}
+/* Pixel positions come from multiplying minutes by a fraction, so one block's bottom and the next one's top can differ
+   by a hair when they share a clock time. TOUCH is the slack that keeps back-to-back blocks from counting as overlapping. */
+const TOUCH=0.01;
 function layout(items){items.sort((a,b)=>a.top-b.top);let cluster=[],end=-1;const out=[];
-  function flush(){const lanes=[];cluster.forEach((it)=>{let i=lanes.findIndex((b)=>b<=it.top);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=it.bot;it.lane=i});
-    cluster.forEach((it)=>{it.lanes=lanes.length;out.push(it)});cluster=[]}
-  items.forEach((it)=>{if(it.top>=end&&cluster.length)flush();cluster.push(it);end=Math.max(end,it.bot)});if(cluster.length)flush();return out}
+  function flush(){const lanes=[];cluster.forEach((it)=>{let i=lanes.findIndex((b)=>b<=it.top+TOUCH);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=it.bot;it.lane=i});
+    cluster.forEach((it)=>{it.lanes=lanes.length;it.group=cluster;out.push(it)});cluster=[]}
+  items.forEach((it)=>{if(it.top>=end-TOUCH&&cluster.length)flush();cluster.push(it);end=Math.max(end,it.bot)});if(cluster.length)flush();return out}
+/* Area blocks are backdrops: full width, with the events that happen inside them drawn on top and inset from the left,
+   so a strip of the area stays visible. An event that starts near the area's top would cover the area's name, so it is
+   marked "under": fitGrid() then measures the area's name and from-hotel line and starts the event's box just below them.
+   Two areas that overlap each other fall back to side-by-side lanes, and so does an area that an earlier event runs into.
+   In a phone's narrow week columns a point event (check-in, check-out) gets the room up to the next block, at most three
+   lines, and its label is cut with an ellipsis there, so it never covers the name of the block after it. */
+const LABEL=70;
+function layoutAreas(items,narrow){const hit=(a,it)=>a.top<it.bot-TOUCH&&it.top<a.bot-TOUCH;
+  /* An event that starts before an area and runs over its top is not inside it and would cover its name: that area takes a lane like any other block. */
+  const back=(a)=>a.e.area&&!items.some((it)=>!it.e.area&&hit(a,it)&&it.top<a.top-TOUCH);
+  const areas=layout(items.filter(back)),rest=layout(items.filter((it)=>!back(it)));
+  rest.forEach((it)=>{it.in=areas.filter((a)=>hit(a,it));it.under=it.in.some((a)=>it.top<a.top+LABEL)});
+  rest.forEach((it)=>{if(it.group.some((g)=>g.in.length))it.inset=(narrow?7:12)+"px"});
+  const all=areas.concat(rest);
+  if(narrow)all.forEach((it)=>{if(it.e.s!==it.e.e&&it.h>=34)return;let next=Infinity;all.forEach((o)=>{if(o.top>it.top+TOUCH)next=Math.min(next,o.top)});
+    it.h=Math.max(20,Math.min(next-it.top,50))-1});
+  return all}
+/* After the grid is in the page: fit each block's text to its box, by measuring.
+   1. An "under" event starts below its area's name and from-hotel line (a few pixels later than its true start).
+   2. Lines that do not fully fit are hidden whole, lowest priority first: the block's children are written in priority
+      order (name, from-hotel, booking, owner, time), so the first one that runs past the bottom goes, with all after it.
+      A line that runs past the right edge goes on its own. The name itself is cut to whole lines with an ellipsis. */
+function fitGrid(){document.querySelectorAll("#gridbody .col").forEach((col)=>{const c0=col.getBoundingClientRect().top,evs=[...col.querySelectorAll(".ev")];
+  evs.forEach((a)=>{a.querySelectorAll(".cut").forEach((x)=>x.classList.remove("cut"));const b=a.firstElementChild;if(b){b.classList.remove("clamp");b.style.removeProperty("--ln")}
+    a.classList.remove("half","halfpad");if(a.dataset.top){a.style.top=a.dataset.top+"px";a.style.height=a.dataset.h+"px"}});
+  const areas=evs.filter((a)=>a.classList.contains("area"));
+  evs.forEach((a)=>{if(!a.dataset.top)return;const top=+a.dataset.top,bot=top+ +a.dataset.h,over=[];let band=0;
+    areas.forEach((ar)=>{const r=ar.getBoundingClientRect();if(r.top-c0>top+1||r.bottom-c0<=top)return;over.push(ar);
+      ar.querySelectorAll(":scope>b,:scope>.fh").forEach((l)=>{band=Math.max(band,l.getBoundingClientRect().bottom-c0+3)})});
+    if(band<=top)return;
+    /* Too short to start below the area's name and still show a line: share the width with it instead. */
+    if(bot-band<20){a.classList.add("half");over.forEach((ar)=>ar.classList.add("halfpad"));return}
+    a.style.top=band+"px";a.style.height=(bot-band)+"px"});
+  evs.forEach((a)=>{const r=a.getBoundingClientRect(),kids=[...a.children];let gone=false;
+    kids.forEach((k,i)=>{if(i===0){const q=k.getBoundingClientRect();if(q.bottom>r.bottom-1){const lh=parseFloat(getComputedStyle(k).lineHeight)||15;
+        k.style.setProperty("--ln",Math.max(1,Math.floor((r.bottom-2-q.top)/lh)));k.classList.add("clamp")}return}
+      if(gone){k.classList.add("cut");return}const q=k.getBoundingClientRect();if(!q.height)return;
+      if(q.bottom>r.bottom-1){/* a booking line sheds its last parts first: people count, then the chip */
+        const parts=[...k.children];while(parts.length&&k.getBoundingClientRect().bottom>r.bottom-1)parts.pop().classList.add("cut");
+        if(!parts.length||k.getBoundingClientRect().bottom>r.bottom-1)k.classList.add("cut");gone=true}
+      else if(q.right>r.right-1)k.classList.add("cut")})})})}
 /* A flight that changes time zone shows each end's local times on the block: city, then times, for both cities. */
 /* Any other block whose own zone differs from the zone being viewed shows its local times first, then the viewed zone's. */
 function zoneLines(e,tip,vz){const line=(city,z)=>'<span class="zl"><em>'+esc(city)+'</em>'+hhmm(e.s,z)+"–"+hhmm(e.e,z)+"</span>";
@@ -424,11 +483,12 @@ function zoneLines(e,tip,vz){const line=(city,z)=>'<span class="zl"><em>'+esc(ci
 function column(iso,H,narrow){const w=windowOf(iso),pxMin=H/60,items=[];
   timedOn(iso).forEach((e)=>{const s=Math.max(e.s,w.ws),en=Math.min(e.e,w.we),top=(s-w.ws)/6e4*pxMin;
     const h=Math.max((en-s)/6e4*pxMin,narrow?20:40);items.push({e,top,bot:top+h,h})});
-  let html=layout(items).map((it)=>{const e=it.e,wd=100/it.lanes;
+  let html=layoutAreas(items,narrow).map((it)=>{const e=it.e,wd=100/it.lanes;
+    const box=it.inset?'left:calc('+it.inset+' + (100% - '+it.inset+')*'+(it.lane/it.lanes)+' + 2px);width:calc((100% - '+it.inset+')/'+it.lanes+' - 4px)':'left:calc('+(it.lane*wd)+'% + 2px);width:calc('+wd+'% - 4px)';
     const label=(e.kind==="flight"?"✈ ":e.kind==="idea"?"Idea · ":"")+e.short,ps=psub(e);
     const tip=e.s===e.e?hhmm(e.s,w.z):hhmm(e.s,w.z)+"–"+hhmm(e.e,w.z);
-    const hi=(e.seg||e.house)?HOUSE:"",ot=ownTag(e),point=e.s===e.e||it.h<34,inner=point?'<b>'+hi+esc(label)+' <span>'+esc(tip)+'</span></b>'+ot:'<b>'+hi+esc(label)+'</b>'+orgLine(e)+(ps?'<i>'+esc(ps)+'</i>':'')+ot+zoneLines(e,tip,w.z);
-    return '<a class="ev '+esc(e.kind)+(e.status==="open"||e.optional?" open":"")+(e.organise&&pri(e).cls?" "+pri(e).cls:"")+(e.cal!=="justin"?" other":"")+(point?" point":"")+(state.sel===e.id?" sel":"")+'" href="#day-'+iso+'" data-ev="'+esc(e.id)+'" data-d="'+iso+'" style="--c:'+evColor(e)+';top:'+it.top+'px;height:'+it.h+'px;left:calc('+(it.lane*wd)+'% + 2px);width:calc('+wd+'% - 4px)" title="'+esc(e.title+", "+tip)+'">'+inner+'</a>'}).join("");
+    const hi=(e.seg||e.house)?HOUSE:"",ot=ownTag(e),point=e.s===e.e||it.h<34,fh=e.fromHotel?'<em class="fh">'+HOUSE+esc(e.fromHotel)+"</em>":"",inner=point?'<b>'+hi+esc(label)+' <span>'+esc(tip)+'</span></b>'+ot:'<b>'+hi+esc(label)+'</b>'+fh+orgLine(e)+(ps?'<i>'+esc(ps)+'</i>':'')+ot+zoneLines(e,tip,w.z);
+    return '<a class="ev '+esc(e.kind)+(e.status==="open"||e.optional?" open":"")+(e.organise&&pri(e).cls?" "+pri(e).cls:"")+(e.cal!=="justin"?" other":"")+(e.area?" area":"")+(it.inset?" in":"")+(point?" point":"")+(state.sel===e.id?" sel":"")+'" href="#day-'+iso+'" data-ev="'+esc(e.id)+'" data-d="'+iso+'" style="--c:'+evColor(e)+';top:'+it.top+'px;height:'+it.h+'px;'+box+'"'+(it.under?' data-top="'+it.top+'" data-h="'+it.h+'"':"")+' title="'+esc(e.title+", "+tip+(e.fromHotel?", from hotel: "+e.fromHotel:""))+'">'+inner+'</a>'}).join("");
   const now=Date.now();if(now>=w.ws&&now<w.we)html+='<div class="nowline" style="top:'+((now-w.ws)/6e4*pxMin)+'px"></div>';
   return '<div class="col'+(inTrip(iso)?"":" out")+'">'+html+"</div>"}
 function grid(dates,cls){const H=hourH(),narrow=dates.length>1&&innerWidth<600,today=deviceToday();
@@ -439,7 +499,7 @@ function grid(dates,cls){const H=hourH(),narrow=dates.length>1&&innerWidth<600,t
     return "<div>"+c+"</div>"}).join("");
   let hours="";for(let h=1;h<24;h++)hours+='<span style="top:'+h*H+'px">'+String(h).padStart(2,"0")+":00</span>";
   return '<div class="cal '+cls+'" style="--n:'+dates.length+';--h:'+H+'px"><div class="stick"><div class="row head"><div></div>'+head+'</div>'+'<div class="row allday"><div class="lbl">All day</div>'+allday+'</div></div>'+'<div class="body" id="gridbody"><div class="row"><div class="hours">'+hours+"</div>"+dates.map((d)=>column(d,H,narrow)).join("")+"</div></div></div>"}
-function scrollGrid(dates){const b=$("gridbody");if(!b)return;const H=hourH();let first=7;
+function scrollGrid(dates){const b=$("gridbody");if(!b)return;fitGrid();const H=hourH();let first=7;
   dates.forEach((d)=>{const w=windowOf(d);timedOn(d).forEach((e)=>{if(e.s<w.ws)return;const m=(Math.max(e.s,w.ws)-w.ws)/36e5;first=Math.min(first,Math.max(0,Math.floor(m)-1))})});
   const now=Date.now(),w0=windowOf(dates[0]);if(dates.length===1&&now>=w0.ws&&now<w0.we)first=Math.max(0,(now-w0.ws)/36e5-2);
   b.scrollTop=Math.max(0,first*H-8)}
@@ -461,12 +521,18 @@ function cityIdeasHtml(event){
   }).join("");
   return '<p class="meta">From '+esc(event.distanceOrigin)+'. Each section lists the closest places first by straight-line distance. DiDi times estimate the drive, excluding pickup and traffic delays.</p>'+sections;
 }
+/* "area": a block for wandering one district. "fromHotel": how far it is, with the way of travel, e.g. "5 min by taxi". */
+function placeTags(e){return (e.area?'<span class="tag area" title="A block of time for wandering one district">Area</span>':"")+(e.fromHotel?'<span class="tag hotel">'+HOUSE+"From hotel · "+esc(e.fromHotel)+"</span>":"")}
+function blurbHtml(e){return e.blurb?'<p class="blurb">'+esc(e.blurb)+"</p>":""}
+/* Trains, flights and transfers read "Departs … Arrives …". Area blocks and Justin's other activities read as a plain range. */
+function isTransport(e){return e.kind==="flight"||e.kind==="transfer"||/^trains\./.test(e.priv||"")||/^Train /.test(e.title)}
+function plainRange(e){return (e.area||(e.cal==="justin"&&e.kind==="activity"&&!isTransport(e)))&&(e.endTz||e.tz)===e.tz}
 function itemHtml(e,z){if(e.kind==="allday")return '<div class="item"><div class="t">All day</div><div><div class="what">'+esc(e.title)+"</div>"+srcLine(e)+'<div class="meta">'+esc(addDays(e.date,1)===e.to?dfmt(e.date,{weekday:"short",day:"numeric",month:"short"}):dfmt(e.date,{day:"numeric",month:"short"})+" to "+dfmt(addDays(e.to,-1),{day:"numeric",month:"short"}))+"</div>"+metaHtml(e)+(e.ideaSections?cityIdeasHtml(e):"")+"</div></div>";
   if(e.kind==="idea")return '<div class="item idea" id="item-'+esc(e.id)+'"><div class="t">'+hhmm(e.s,z)+"<small>to "+hhmm(e.e,z)+'<br>placeholder</small></div><div><div class="what">'+esc(e.title)+'<span class="tag idea">Idea · not locked in</span></div>'+srcLine(e)+'<div class="meta">No time set in the sheet. The time shown is a suggestion.</div>'+metaHtml(e)+"</div></div>";
     const t=hhmm(e.s,z),sub=e.s===e.e?(e.label||""):"to "+hhmm(e.e,z);
     const tt=timeText(e,z),own=tt.indexOf("(")>=0?tt.slice(tt.indexOf("(")):"";
-    return '<div class="item" id="item-'+esc(e.id)+'"><div class="t">'+t+"<small>"+esc(sub)+'</small></div><div><div class="what">'+esc(e.title)+(e.status==="open"?(bkTag(e)||'<span class="tag open">Not booked</span>'):e.status==="plan"?'<span class="tag plan">'+(e.optional?"Optional":"Plan")+'</span>':e.cal!=="justin"?"":'<span class="tag ok">Booked</span>')+'</div>'+srcLine(e)+(psub(e)?'<div class="psub">'+esc(psub(e))+"</div>":"")+
-      (e.organise?'<div class="meta">'+hhmm(e.s,e.tz)+" to "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.tz]+" time</div>"+orgRows(e):e.s!==e.e?'<div class="meta">Departs '+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+" time · Arrives "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.endTz||e.tz]+" time</div>":(own?'<div class="meta">'+esc(own.slice(1,-1))+" time</div>":""))+metaHtml(e)+privHtml(e.priv)+"</div></div>"}
+    return '<div class="item" id="item-'+esc(e.id)+'"><div class="t">'+t+"<small>"+esc(sub)+'</small></div><div><div class="what">'+esc(e.title)+(e.status==="open"?(bkTag(e)||'<span class="tag open">Not booked</span>'):e.status==="plan"?'<span class="tag plan">'+(e.optional?"Optional":"Plan")+'</span>':e.cal!=="justin"?"":'<span class="tag ok">Booked</span>')+placeTags(e)+'</div>'+srcLine(e)+(psub(e)?'<div class="psub">'+esc(psub(e))+"</div>":"")+
+      (e.organise?'<div class="meta">'+hhmm(e.s,e.tz)+" to "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.tz]+" time</div>"+orgRows(e):e.s!==e.e&&plainRange(e)?'<div class="meta">'+hhmm(e.s,e.tz)+" to "+hhmm(e.e,e.tz)+" "+SHORT[e.tz]+" time</div>":e.s!==e.e?'<div class="meta">Departs '+hhmm(e.s,e.tz)+" "+SHORT[e.tz]+" time · Arrives "+hhmm(e.e,e.endTz||e.tz)+" "+SHORT[e.endTz||e.tz]+" time</div>":(own?'<div class="meta">'+esc(own.slice(1,-1))+" time</div>":""))+blurbHtml(e)+metaHtml(e)+privHtml(e.priv)+"</div></div>"}
 function dayItems(iso){const z=zoneFor(iso);let h="";
   alldayOn(iso).forEach((e)=>{h+=itemHtml(e,z)});
   timedOn(iso).forEach((e)=>{h+=itemHtml(e,z)});
@@ -671,7 +737,7 @@ let sx=null,sy=0;$("view").addEventListener("touchstart",(ev)=>{const t=ev.touch
 $("view").addEventListener("touchend",(ev)=>{if(sx==null)return;const t=ev.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))step(dx>0?-1:1)},{passive:true});
 document.addEventListener("keydown",(ev)=>{if(ev.key!=="Escape")return;if(!$("dlg").hidden)closeCreate();else if(!$("viewer").hidden)closeDoc();else if(!$("panel").hidden)closePanel()});
 window.addEventListener("hashchange",()=>{if((location.hash||"").indexOf("cal=")>=0)takeLinkCalendar();closePanel();if(keepPos){keepPos=false;withPos(render)}else{render();window.scrollTo(0,0)}});
-let rw=innerWidth;window.addEventListener("resize",()=>{if((innerWidth<600)!==(rw<600)){rw=innerWidth;render()}});
+let rw=innerWidth;window.addEventListener("resize",()=>{if((innerWidth<600)!==(rw<600)){rw=innerWidth;render()}else fitGrid()});
 setInterval(()=>{if(state.view!=="trip")withPos(render)},300000);
 
 takeLinkCalendar();
