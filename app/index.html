@@ -370,7 +370,7 @@ function inTrip(iso){return iso>=T.start&&iso<=T.end}
 
 /* ---------- trip model ---------- */
 const SEG=T.segments;
-function segFor(iso){return SEG.find((s)=>s.from<=iso&&iso<s.to)||(iso===T.end?SEG[SEG.length-1]:null)}
+function segFor(iso){return SEG.find((s)=>s.from<=iso&&iso<s.to)||SEG.find((s)=>s.to===iso)||null}
 function dayZone(iso){const s=segFor(iso);return s?s.tz:"Asia/Shanghai"}
 function zoneFor(iso){return state.zone}
 function windowOf(iso){const z=zoneFor(iso);return {z,ws:toUTC(iso+"T00:00",z),we:toUTC(addDays(iso,1)+"T00:00",z)}}
@@ -508,7 +508,7 @@ function scrollGrid(dates){const b=$("gridbody");if(!b)return;fitGrid();const H=
 function rowsHtml(list){return '<dl class="rows">'+list.map((r)=>"<dt>"+esc(r[0])+"</dt><dd>"+esc(r[1])+"</dd>").join("")+"</dl>"}
 function docsHtml(p){if(!p.docs||!p.docs.length||!p.docs.every((d)=>d&&Array.isArray(d.pages)))return "";return '<div class="docs">'+p.docs.map((d,i)=>'<button type="button" class="doc" data-doc="'+esc(p._path)+'" data-i="'+i+'">'+DOC+esc(d.label)+'<span>'+d.pages.length+(d.pages.length===1?" page":" pages")+"</span></button>").join("")+"</div>"}
 function privHtml(path){const p=priv(path);if(!p)return "";p._path=path;return '<div class="private">'+rowsHtml(p.rows)+docsHtml(p)+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">Manage on Trip.com ↗</a>':"")+"</div>"}
-function stayCard(s,iso){if(!s)return "";const night=Math.round((Date.parse(iso)-Date.parse(s.from))/864e5)+1,total=Math.round((Date.parse(s.to)-Date.parse(s.from))/864e5);
+function stayCard(s,iso){if(!s||iso>=s.to)return "";const night=Math.round((Date.parse(iso)-Date.parse(s.from))/864e5)+1,total=Math.round((Date.parse(s.to)-Date.parse(s.from))/864e5);
   let h='<div class="card" style="border-top:3px solid '+COLORS[s.id]+'"><div class="meta">Tonight · night '+night+" of "+total+" in "+esc(s.city)+"</div>";
   if(s.hotel){h+="<h3>"+esc(s.hotel)+'</h3><div class="zh">'+esc(s.zh)+"</div>"+rowsHtml([["Address",s.addr],["地址",s.addrZh],["Phone",s.phone]])+privHtml(s.priv)}
   else h+='<h3>'+esc(s.city)+'<span class="tag open">Not booked</span></h3>';
@@ -546,7 +546,7 @@ function weekDates(){return phone()?[0,1,2].map((i)=>addDays(state.date,i)):[0,1
 function renderWeek(){const dates=weekDates(),last=dates[dates.length-1];
   $("label").textContent=dfmt(dates[0],{day:"numeric",month:"short"})+" to "+dfmt(last,{day:"numeric",month:"short"});
   $("view").innerHTML=grid(dates,"week");scrollGrid(dates)}
-function renderTrip(){$("label").textContent="12 Dec to 7 Jan";
+function renderTrip(){$("label").textContent=[T.start,T.end].map(d=>dfmt(d,{day:"numeric",month:"short"})).join(" to ");
   const nights=(s)=>Math.round((Date.parse(s.to)-Date.parse(s.from))/864e5);
   let h='<div class="ribbon">'+SEG.map((s)=>'<a href="#day-'+s.from+'" class="'+(s.status==="open"?"open":"")+'" style="--w:'+nights(s)+';--c:'+COLORS[s.id]+'" title="'+esc(s.city+", "+nights(s)+" nights")+'"><b>'+esc(s.city)+'</b><i>'+esc(s.abbr)+"</i><span>"+dfmt(s.from,{day:"numeric",month:"short"})+" · "+nights(s)+"n</span></a>").join("")+"</div>";
   const flights=EV.filter((e)=>e.kind==="flight"&&e.cal==="justin").length,booked=SEG.filter((s)=>s.status==="booked").length;
@@ -558,7 +558,7 @@ function renderTrip(){$("label").textContent="12 Dec to 7 Jan";
       const s=segFor(d),z=zoneFor(d),fl=timedOn(d).filter((e)=>e.kind==="flight"),first1=d.slice(8)==="01"||d===T.start;
       h+='<a class="cell'+(d===today?" today":"")+'" href="#day-'+d+'" style="--c:'+(s?COLORS[s.id]:"var(--line)")+'"><div class="dn"><span>'+dfmt(d,first1?{day:"numeric",month:"short"}:{day:"numeric"})+"</span></div>"+
         (s?'<div class="city">'+esc(s.abbr)+'<span class="long"> '+esc(s.city.replace(s.abbr,""))+"</span></div>":"")+
-        fl.map((e)=>'<div class="ln">✈ '+hhmm(e.s,z)+" "+esc(e.short)+"</div>").join("")+
+        fl.map((e)=>'<div class="ln">✈ '+(e.s<windowOf(d).ws?"Arr "+hhmm(e.e,z):hhmm(e.s,z))+" "+esc(e.short)+"</div>").join("")+
         '<div class="glyphs">'+(fl.length?"✈":"")+"</div></a>"}
     h+="</div>"}
   $("view").innerHTML=h+"</div>"}

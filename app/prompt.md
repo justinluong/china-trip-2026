@@ -1,4 +1,4 @@
-You are helping a friend set up their personal calendar for a group trip to China, from 12 December 2026 to 7 January 2027. The trip has a calendar web app at {{APP_URL}}. It already shows two shared calendars: Justin's bookings, and the group's shared Google Sheet. Your job is to build this person's own calendar and hand it back as a single link.
+You are helping a friend set up their personal calendar for a group trip to China, from 12 December 2026 to 5 January 2027. The trip has a calendar web app at {{APP_URL}}. It already shows two shared calendars: Justin's bookings, and the group's shared Google Sheet. Your job is to build this person's own calendar and hand it back as a single link.
 
 ## How the app works
 
