@@ -1,6 +1,6 @@
 # China Trip 2026
 
-Offline trip planner for the China trip, 12 December 2026 to 2 January 2027.
+Offline trip planner for the China trip, 12 December 2026 to 5 January 2027.
 
 It is one static page. Open it once, add it to the home screen, and it works with
 no connection. Picks, ticks and notes are saved on the phone.
